@@ -1,0 +1,344 @@
+{
+  "version": "2.0.0",
+  "unitTypes": [
+    {
+      "id": "STUDIO-A",
+      "name": "Studio Type A",
+      "category": "residential",
+      "bedrooms": 0,
+      "bathrooms": 1,
+      "dimensions": {
+        "nfa": 35,
+        "gfa": 42,
+        "width": 5,
+        "depth": 7,
+        "floorHeight": 3.0,
+        "ceilingHeight": 2.7,
+        "balconyArea": 4
+      },
+      "rooms": [
+        {"id": "living", "name": "Living/Sleeping", "type": "living", "area": 20, "naturalLight": true},
+        {"id": "kitchen", "name": "Kitchen", "type": "kitchen", "area": 6},
+        {"id": "bath", "name": "Bathroom", "type": "bathroom", "area": 4}
+      ],
+      "targetOccupancy": 1,
+      "tier": "standard"
+    },
+    {
+      "id": "STUDIO-B",
+      "name": "Studio Type B (Compact)",
+      "category": "residential",
+      "bedrooms": 0,
+      "bathrooms": 1,
+      "dimensions": {
+        "nfa": 28,
+        "gfa": 34,
+        "width": 4,
+        "depth": 7,
+        "floorHeight": 3.0,
+        "ceilingHeight": 2.7,
+        "balconyArea": 3
+      },
+      "targetOccupancy": 1,
+      "tier": "compact"
+    },
+    {
+      "id": "1BR-A",
+      "name": "1 Bedroom Type A",
+      "category": "residential",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "dimensions": {
+        "nfa": 50,
+        "gfa": 60,
+        "width": 6.5,
+        "depth": 7.7,
+        "floorHeight": 3.0,
+        "ceilingHeight": 2.7,
+        "balconyArea": 5
+      },
+      "rooms": [
+        {"id": "living", "name": "Living Room", "type": "living", "area": 18, "naturalLight": true},
+        {"id": "bedroom", "name": "Bedroom", "type": "bedroom", "area": 12, "naturalLight": true},
+        {"id": "kitchen", "name": "Kitchen", "type": "kitchen", "area": 8},
+        {"id": "bath", "name": "Bathroom", "type": "bathroom", "area": 5}
+      ],
+      "targetOccupancy": 2,
+      "tier": "standard"
+    },
+    {
+      "id": "1BR-B",
+      "name": "1 Bedroom Type B (Large)",
+      "category": "residential",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "dimensions": {
+        "nfa": 55,
+        "gfa": 66,
+        "width": 6.5,
+        "depth": 8.5,
+        "floorHeight": 3.0,
+        "ceilingHeight": 2.7,
+        "balconyArea": 6
+      },
+      "targetOccupancy": 2,
+      "tier": "premium"
+    },
+    {
+      "id": "1BR-C",
+      "name": "1 Bedroom Type C (Corner)",
+      "category": "residential",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "dimensions": {
+        "nfa": 58,
+        "gfa": 70,
+        "width": 7,
+        "depth": 8.5,
+        "floorHeight": 3.0,
+        "ceilingHeight": 2.7,
+        "balconyArea": 8
+      },
+      "targetOccupancy": 2,
+      "tier": "premium"
+    },
+    {
+      "id": "2BR-A",
+      "name": "2 Bedroom Type A",
+      "category": "residential",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "dimensions": {
+        "nfa": 70,
+        "gfa": 84,
+        "width": 8,
+        "depth": 8.75,
+        "floorHeight": 3.0,
+        "ceilingHeight": 2.7,
+        "balconyArea": 6
+      },
+      "rooms": [
+        {"id": "living", "name": "Living Room", "type": "living", "area": 22, "naturalLight": true},
+        {"id": "master", "name": "Master Bedroom", "type": "bedroom", "area": 14, "naturalLight": true},
+        {"id": "bedroom2", "name": "Bedroom 2", "type": "bedroom", "area": 10, "naturalLight": true},
+        {"id": "kitchen", "name": "Kitchen", "type": "kitchen", "area": 10},
+        {"id": "bath", "name": "Bathroom", "type": "bathroom", "area": 5}
+      ],
+      "targetOccupancy": 3,
+      "tier": "standard"
+    },
+    {
+      "id": "2BR-B",
+      "name": "2 Bedroom Type B (2 Bath)",
+      "category": "residential",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "dimensions": {
+        "nfa": 80,
+        "gfa": 96,
+        "width": 9,
+        "depth": 8.9,
+        "floorHeight": 3.0,
+        "ceilingHeight": 2.7,
+        "balconyArea": 8
+      },
+      "targetOccupancy": 4,
+      "tier": "premium"
+    },
+    {
+      "id": "2BR-C",
+      "name": "2 Bedroom Type C (Corner)",
+      "category": "residential",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "dimensions": {
+        "nfa": 85,
+        "gfa": 102,
+        "width": 10,
+        "depth": 8.5,
+        "floorHeight": 3.0,
+        "ceilingHeight": 2.7,
+        "balconyArea": 10
+      },
+      "targetOccupancy": 4,
+      "tier": "premium"
+    },
+    {
+      "id": "3BR-A",
+      "name": "3 Bedroom Type A",
+      "category": "residential",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "dimensions": {
+        "nfa": 100,
+        "gfa": 120,
+        "width": 10,
+        "depth": 10,
+        "floorHeight": 3.0,
+        "ceilingHeight": 2.7,
+        "balconyArea": 10
+      },
+      "rooms": [
+        {"id": "living", "name": "Living Room", "type": "living", "area": 28, "naturalLight": true},
+        {"id": "master", "name": "Master Bedroom", "type": "bedroom", "area": 16, "naturalLight": true},
+        {"id": "bedroom2", "name": "Bedroom 2", "type": "bedroom", "area": 12, "naturalLight": true},
+        {"id": "bedroom3", "name": "Bedroom 3", "type": "bedroom", "area": 10, "naturalLight": true},
+        {"id": "kitchen", "name": "Kitchen", "type": "kitchen", "area": 12},
+        {"id": "bath1", "name": "Master Bath", "type": "bathroom", "area": 6},
+        {"id": "bath2", "name": "Bathroom 2", "type": "bathroom", "area": 5}
+      ],
+      "targetOccupancy": 5,
+      "tier": "standard"
+    },
+    {
+      "id": "3BR-B",
+      "name": "3 Bedroom Type B (Large)",
+      "category": "residential",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "dimensions": {
+        "nfa": 115,
+        "gfa": 138,
+        "width": 11,
+        "depth": 10.5,
+        "floorHeight": 3.0,
+        "ceilingHeight": 2.7,
+        "balconyArea": 12
+      },
+      "targetOccupancy": 6,
+      "tier": "premium"
+    },
+    {
+      "id": "4BR-A",
+      "name": "4 Bedroom Type A",
+      "category": "residential",
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "dimensions": {
+        "nfa": 140,
+        "gfa": 168,
+        "width": 12,
+        "depth": 11.7,
+        "floorHeight": 3.0,
+        "ceilingHeight": 2.7,
+        "balconyArea": 15
+      },
+      "targetOccupancy": 6,
+      "tier": "premium"
+    },
+    {
+      "id": "PH-A",
+      "name": "Penthouse Type A",
+      "category": "residential",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "dimensions": {
+        "nfa": 200,
+        "gfa": 240,
+        "width": 16,
+        "depth": 12.5,
+        "floorHeight": 3.5,
+        "ceilingHeight": 3.2,
+        "balconyArea": 40
+      },
+      "targetOccupancy": 4,
+      "tier": "luxury"
+    },
+    {
+      "id": "RETAIL-SM",
+      "name": "Small Retail Unit",
+      "category": "commercial",
+      "bedrooms": 0,
+      "bathrooms": 1,
+      "dimensions": {
+        "nfa": 50,
+        "gfa": 55,
+        "width": 5,
+        "depth": 10,
+        "floorHeight": 4.0,
+        "ceilingHeight": 3.5
+      },
+      "tier": "standard"
+    },
+    {
+      "id": "RETAIL-MD",
+      "name": "Medium Retail Unit",
+      "category": "commercial",
+      "bedrooms": 0,
+      "bathrooms": 2,
+      "dimensions": {
+        "nfa": 150,
+        "gfa": 165,
+        "width": 10,
+        "depth": 15,
+        "floorHeight": 4.0,
+        "ceilingHeight": 3.5
+      },
+      "tier": "standard"
+    },
+    {
+      "id": "RETAIL-LG",
+      "name": "Large Retail Unit",
+      "category": "commercial",
+      "bedrooms": 0,
+      "bathrooms": 3,
+      "dimensions": {
+        "nfa": 300,
+        "gfa": 330,
+        "width": 15,
+        "depth": 20,
+        "floorHeight": 4.5,
+        "ceilingHeight": 4.0
+      },
+      "tier": "premium"
+    },
+    {
+      "id": "AMENITY-GYM",
+      "name": "Fitness Center",
+      "category": "amenity",
+      "bedrooms": 0,
+      "bathrooms": 2,
+      "dimensions": {
+        "nfa": 200,
+        "gfa": 220,
+        "width": 14,
+        "depth": 14.3,
+        "floorHeight": 4.0,
+        "ceilingHeight": 3.5
+      },
+      "tier": "standard"
+    },
+    {
+      "id": "AMENITY-POOL",
+      "name": "Pool & Spa",
+      "category": "amenity",
+      "bedrooms": 0,
+      "bathrooms": 4,
+      "dimensions": {
+        "nfa": 400,
+        "gfa": 450,
+        "width": 20,
+        "depth": 20,
+        "floorHeight": 5.0,
+        "ceilingHeight": 4.5
+      },
+      "tier": "luxury"
+    },
+    {
+      "id": "AMENITY-LOUNGE",
+      "name": "Resident Lounge",
+      "category": "amenity",
+      "bedrooms": 0,
+      "bathrooms": 1,
+      "dimensions": {
+        "nfa": 80,
+        "gfa": 90,
+        "width": 8,
+        "depth": 10,
+        "floorHeight": 3.5,
+        "ceilingHeight": 3.0
+      },
+      "tier": "standard"
+    }
+  ]
+}

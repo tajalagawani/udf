@@ -1,0 +1,42 @@
+{
+  "id": "wrap-affordable",
+  "name": "Affordable Housing Wrap",
+  "category": "wrap",
+  "description": "Cost-optimized U-shape with smaller units. Designed for affordable housing requirements.",
+  "applicability": {
+    "minArea": 4000,
+    "maxArea": 12000,
+    "aspectRatio": { "min": 0.5, "max": 2.0 },
+    "parcelTypes": ["TypeII", "TypeL", "TypeU"],
+    "minFar": 2.5,
+    "maxFar": 5.0
+  },
+  "massing": {
+    "baseTypology": "U",
+    "wingRatios": [0.35, 0.45],
+    "depthOptions": [13, 16],
+    "courtyard": {
+      "minRatio": 0.30,
+      "maxRatio": 0.45,
+      "minWidth": 25,
+      "minDepth": 25
+    },
+    "floors": { "min": 4, "max": 5 }
+  },
+  "parking": {
+    "strategy": "surface",
+    "ratio": 0.5,
+    "location": "internal"
+  },
+  "unitMix": {
+    "studio": 0.20,
+    "1BR": 0.45,
+    "2BR": 0.30,
+    "3BR": 0.05
+  },
+  "construction": {
+    "type": "TypeV",
+    "podiumFloors": 0,
+    "maxWoodFloors": 5
+  }
+}

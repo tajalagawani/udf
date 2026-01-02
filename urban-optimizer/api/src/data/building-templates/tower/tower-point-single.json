@@ -1,0 +1,36 @@
+{
+  "id": "tower-point-single",
+  "name": "Single Point Tower",
+  "category": "tower",
+  "description": "Compact point tower with central core, 8-20 floors. Efficient high-density solution.",
+  "applicability": {
+    "minArea": 2000,
+    "maxArea": 8000,
+    "aspectRatio": { "min": 0.7, "max": 1.5 },
+    "parcelTypes": ["TypeI", "TypeII", "TypeL", "Irregular"],
+    "minFar": 5.0,
+    "maxFar": 15.0
+  },
+  "massing": {
+    "baseTypology": "Point",
+    "wingRatios": [1.0],
+    "depthOptions": [18, 20, 22],
+    "floors": { "min": 8, "max": 20 }
+  },
+  "parking": {
+    "strategy": "underground",
+    "ratio": 0.8,
+    "levels": 2,
+    "location": "below"
+  },
+  "unitMix": {
+    "studio": 0.10,
+    "1BR": 0.35,
+    "2BR": 0.40,
+    "3BR": 0.15
+  },
+  "construction": {
+    "type": "TypeI",
+    "podiumFloors": 0
+  }
+}

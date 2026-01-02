@@ -1,0 +1,47 @@
+{
+  "id": "garden-courtyard",
+  "name": "Garden Courtyard",
+  "category": "garden",
+  "description": "Buildings arranged around a central courtyard/green space. Creates community-oriented layout.",
+  "applicability": {
+    "minArea": 2500,
+    "maxArea": 5000,
+    "aspectRatio": { "min": 0.6, "max": 1.8 },
+    "parcelTypes": ["TypeI", "TypeII", "TypeL", "TypeU", "Irregular"],
+    "maxFar": 2.5
+  },
+  "massing": {
+    "baseTypology": "Slab",
+    "wingRatios": [1.0],
+    "depthOptions": [11, 13],
+    "courtyard": {
+      "minRatio": 0.25,
+      "maxRatio": 0.35,
+      "minWidth": 20,
+      "minDepth": 20
+    },
+    "floors": { "min": 2, "max": 3 }
+  },
+  "parking": {
+    "strategy": "surface",
+    "ratio": 1.2,
+    "location": "behind"
+  },
+  "unitMix": {
+    "studio": 0.05,
+    "1BR": 0.25,
+    "2BR": 0.45,
+    "3BR": 0.25
+  },
+  "construction": {
+    "type": "TypeV",
+    "podiumFloors": 0,
+    "maxWoodFloors": 3
+  },
+  "multiBuilding": {
+    "minBuildings": 3,
+    "maxBuildings": 5,
+    "spacing": 10,
+    "arrangement": "courtyard"
+  }
+}

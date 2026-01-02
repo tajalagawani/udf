@@ -1,0 +1,43 @@
+{
+  "id": "podium-type-ia-large",
+  "name": "Podium Type I-A (Large)",
+  "category": "podium",
+  "description": "2 concrete podium floors with 5 wood frame floors above. Standard mid-rise podium.",
+  "applicability": {
+    "minArea": 6000,
+    "maxArea": 15000,
+    "aspectRatio": { "min": 0.5, "max": 2.0 },
+    "parcelTypes": ["TypeII", "TypeL", "TypeU", "TypeO"],
+    "minFar": 4.0,
+    "maxFar": 7.0
+  },
+  "massing": {
+    "baseTypology": "U",
+    "wingRatios": [0.35, 0.45, 0.55],
+    "depthOptions": [18, 20, 22],
+    "courtyard": {
+      "minRatio": 0.20,
+      "maxRatio": 0.35,
+      "minWidth": 25,
+      "minDepth": 25
+    },
+    "floors": { "min": 6, "max": 7 }
+  },
+  "parking": {
+    "strategy": "podium",
+    "ratio": 1.0,
+    "levels": 2,
+    "location": "below"
+  },
+  "unitMix": {
+    "studio": 0.12,
+    "1BR": 0.38,
+    "2BR": 0.38,
+    "3BR": 0.12
+  },
+  "construction": {
+    "type": "TypeIA",
+    "podiumFloors": 2,
+    "maxWoodFloors": 5
+  }
+}

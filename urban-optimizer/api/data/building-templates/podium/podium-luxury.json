@@ -1,0 +1,38 @@
+{
+  "id": "podium-luxury",
+  "name": "Luxury Podium",
+  "category": "podium",
+  "description": "Premium podium building with larger units and high-end amenities. Reduced parking ratio.",
+  "applicability": {
+    "minArea": 5000,
+    "maxArea": 15000,
+    "aspectRatio": { "min": 0.5, "max": 2.0 },
+    "parcelTypes": ["TypeII", "TypeL", "TypeU", "TypeO"],
+    "minFar": 4.0,
+    "maxFar": 8.0
+  },
+  "massing": {
+    "baseTypology": "L",
+    "wingRatios": [0.4, 0.5, 0.6],
+    "depthOptions": [20, 22],
+    "floors": { "min": 6, "max": 8 }
+  },
+  "parking": {
+    "strategy": "podium",
+    "ratio": 1.5,
+    "levels": 2,
+    "location": "below",
+    "efficiency": 0.85
+  },
+  "unitMix": {
+    "studio": 0.05,
+    "1BR": 0.20,
+    "2BR": 0.45,
+    "3BR": 0.30
+  },
+  "construction": {
+    "type": "TypeIA",
+    "podiumFloors": 2,
+    "maxWoodFloors": 5
+  }
+}

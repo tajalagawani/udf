@@ -1,0 +1,283 @@
+{
+  "version": "2.0.0",
+  "coreTypes": [
+    {
+      "id": "13-DL-2",
+      "name": "13m Double-Loaded Core (2 units)",
+      "category": "DL",
+      "circulationType": "double-loaded",
+      "dimensions": {
+        "width": 13,
+        "depth": 4.5,
+        "area": 58.5,
+        "spans": 2,
+        "gridModule": 6.5
+      },
+      "staircases": [
+        {
+          "id": "stair-1",
+          "type": "scissor",
+          "width": 1.2,
+          "position": {"x": 2.5, "y": 2.0, "z": 0},
+          "fireRating": "2-hour",
+          "pressurized": true
+        }
+      ],
+      "elevators": [
+        {
+          "id": "elev-1",
+          "type": "passenger",
+          "capacity": 8,
+          "speed": 1.6,
+          "shaftSize": {"width": 2.2, "depth": 2.4},
+          "position": {"x": 5.0, "y": 2.0, "z": 0}
+        }
+      ],
+      "corridor": {
+        "type": "double-loaded",
+        "width": 1.5,
+        "length": 13,
+        "naturalLight": false
+      },
+      "unitSlots": [
+        {"id": "slot-L1", "position": {"x": 0, "y": 0, "z": 0}, "orientation": 180, "viewDirection": "south"},
+        {"id": "slot-L2", "position": {"x": 6.5, "y": 0, "z": 0}, "orientation": 180, "viewDirection": "south"},
+        {"id": "slot-R1", "position": {"x": 0, "y": 4.5, "z": 0}, "orientation": 0, "viewDirection": "north"},
+        {"id": "slot-R2", "position": {"x": 6.5, "y": 4.5, "z": 0}, "orientation": 0, "viewDirection": "north"}
+      ],
+      "metrics": {
+        "grossArea": 58.5,
+        "netArea": 0,
+        "circulationArea": 58.5,
+        "efficiency": 0,
+        "maxTravelDistance": 15,
+        "unitsPerFloor": 4
+      },
+      "accessible": true
+    },
+    {
+      "id": "19-DL-3",
+      "name": "19m Double-Loaded Core (3 units)",
+      "category": "DL",
+      "circulationType": "double-loaded",
+      "dimensions": {
+        "width": 19.5,
+        "depth": 4.5,
+        "area": 87.75,
+        "spans": 3,
+        "gridModule": 6.5
+      },
+      "staircases": [
+        {
+          "id": "stair-1",
+          "type": "scissor",
+          "width": 1.2,
+          "position": {"x": 9.0, "y": 2.0, "z": 0},
+          "fireRating": "2-hour",
+          "pressurized": true
+        }
+      ],
+      "elevators": [
+        {
+          "id": "elev-1",
+          "type": "passenger",
+          "capacity": 8,
+          "speed": 1.6,
+          "shaftSize": {"width": 2.2, "depth": 2.4},
+          "position": {"x": 11.5, "y": 2.0, "z": 0}
+        }
+      ],
+      "corridor": {
+        "type": "double-loaded",
+        "width": 1.5,
+        "length": 19.5,
+        "naturalLight": false
+      },
+      "unitSlots": [
+        {"id": "slot-L1", "position": {"x": 0, "y": 0, "z": 0}, "orientation": 180},
+        {"id": "slot-L2", "position": {"x": 6.5, "y": 0, "z": 0}, "orientation": 180},
+        {"id": "slot-L3", "position": {"x": 13, "y": 0, "z": 0}, "orientation": 180},
+        {"id": "slot-R1", "position": {"x": 0, "y": 4.5, "z": 0}, "orientation": 0},
+        {"id": "slot-R2", "position": {"x": 6.5, "y": 4.5, "z": 0}, "orientation": 0},
+        {"id": "slot-R3", "position": {"x": 13, "y": 4.5, "z": 0}, "orientation": 0}
+      ],
+      "metrics": {
+        "grossArea": 87.75,
+        "netArea": 0,
+        "circulationArea": 87.75,
+        "efficiency": 0,
+        "maxTravelDistance": 20,
+        "unitsPerFloor": 6
+      },
+      "accessible": true
+    },
+    {
+      "id": "26-DL-4",
+      "name": "26m Double-Loaded Core (4 units)",
+      "category": "DL",
+      "circulationType": "double-loaded",
+      "dimensions": {
+        "width": 26,
+        "depth": 4.5,
+        "area": 117,
+        "spans": 4,
+        "gridModule": 6.5
+      },
+      "corridor": {
+        "type": "double-loaded",
+        "width": 1.5,
+        "length": 26,
+        "naturalLight": false
+      },
+      "metrics": {
+        "grossArea": 117,
+        "netArea": 0,
+        "circulationArea": 117,
+        "efficiency": 0,
+        "maxTravelDistance": 25,
+        "unitsPerFloor": 8
+      },
+      "accessible": true
+    },
+    {
+      "id": "PT-6-4",
+      "name": "Point Tower Core (4 units)",
+      "category": "PT",
+      "circulationType": "point-access",
+      "dimensions": {
+        "width": 6,
+        "depth": 6,
+        "area": 36,
+        "spans": 1,
+        "gridModule": 6
+      },
+      "staircases": [
+        {
+          "id": "stair-1",
+          "type": "scissor",
+          "width": 1.2,
+          "position": {"x": 1.5, "y": 3, "z": 0},
+          "fireRating": "2-hour",
+          "pressurized": true
+        }
+      ],
+      "elevators": [
+        {
+          "id": "elev-1",
+          "type": "passenger",
+          "capacity": 10,
+          "speed": 2.0,
+          "shaftSize": {"width": 2.2, "depth": 2.4},
+          "position": {"x": 4.0, "y": 2.0, "z": 0}
+        },
+        {
+          "id": "elev-2",
+          "type": "passenger",
+          "capacity": 10,
+          "speed": 2.0,
+          "shaftSize": {"width": 2.2, "depth": 2.4},
+          "position": {"x": 4.0, "y": 4.0, "z": 0}
+        }
+      ],
+      "unitSlots": [
+        {"id": "slot-1", "position": {"x": 0, "y": 0, "z": 0}, "orientation": 225, "corner": true},
+        {"id": "slot-2", "position": {"x": 6, "y": 0, "z": 0}, "orientation": 315, "corner": true},
+        {"id": "slot-3", "position": {"x": 6, "y": 6, "z": 0}, "orientation": 45, "corner": true},
+        {"id": "slot-4", "position": {"x": 0, "y": 6, "z": 0}, "orientation": 135, "corner": true}
+      ],
+      "metrics": {
+        "grossArea": 36,
+        "netArea": 0,
+        "circulationArea": 36,
+        "efficiency": 0,
+        "maxTravelDistance": 8,
+        "unitsPerFloor": 4
+      },
+      "accessible": true
+    },
+    {
+      "id": "SL-13-4",
+      "name": "13m Single-Loaded Core",
+      "category": "SL",
+      "circulationType": "single-loaded",
+      "dimensions": {
+        "width": 13,
+        "depth": 2.5,
+        "area": 32.5,
+        "spans": 2,
+        "gridModule": 6.5
+      },
+      "corridor": {
+        "type": "single-loaded",
+        "width": 1.8,
+        "length": 13,
+        "naturalLight": true
+      },
+      "metrics": {
+        "grossArea": 32.5,
+        "netArea": 0,
+        "circulationArea": 32.5,
+        "efficiency": 0,
+        "maxTravelDistance": 15,
+        "unitsPerFloor": 2
+      },
+      "accessible": true
+    },
+    {
+      "id": "GA-20-6",
+      "name": "20m Gallery Access Core",
+      "category": "GA",
+      "circulationType": "gallery",
+      "dimensions": {
+        "width": 20,
+        "depth": 2.0,
+        "area": 40,
+        "spans": 3,
+        "gridModule": 6.5
+      },
+      "corridor": {
+        "type": "gallery",
+        "width": 2.0,
+        "length": 20,
+        "naturalLight": true
+      },
+      "metrics": {
+        "grossArea": 40,
+        "netArea": 0,
+        "circulationArea": 40,
+        "efficiency": 0,
+        "maxTravelDistance": 25,
+        "unitsPerFloor": 6
+      },
+      "accessible": true
+    },
+    {
+      "id": "SK-26-8",
+      "name": "26m Skip-Stop Core",
+      "category": "SK",
+      "circulationType": "skip-stop",
+      "dimensions": {
+        "width": 26,
+        "depth": 4.5,
+        "area": 117,
+        "spans": 4,
+        "gridModule": 6.5
+      },
+      "corridor": {
+        "type": "skip-stop",
+        "width": 1.5,
+        "length": 26,
+        "naturalLight": false
+      },
+      "metrics": {
+        "grossArea": 117,
+        "netArea": 0,
+        "circulationArea": 117,
+        "efficiency": 0,
+        "maxTravelDistance": 30,
+        "unitsPerFloor": 8
+      },
+      "accessible": true
+    }
+  ]
+}

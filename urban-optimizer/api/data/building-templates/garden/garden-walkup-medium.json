@@ -1,0 +1,41 @@
+{
+  "id": "garden-walkup-medium",
+  "name": "Medium Garden Walk-Up",
+  "category": "garden",
+  "description": "3-4 buildings with 3 floors, surface parking. Standard garden-style apartment complex.",
+  "applicability": {
+    "minArea": 2000,
+    "maxArea": 4000,
+    "aspectRatio": { "min": 0.4, "max": 2.5 },
+    "parcelTypes": ["TypeI", "TypeII", "TypeL", "Irregular"],
+    "maxFar": 2.0
+  },
+  "massing": {
+    "baseTypology": "Slab",
+    "wingRatios": [1.0],
+    "depthOptions": [11, 13, 16],
+    "floors": { "min": 3, "max": 3 }
+  },
+  "parking": {
+    "strategy": "surface",
+    "ratio": 1.5,
+    "location": "distributed"
+  },
+  "unitMix": {
+    "studio": 0.05,
+    "1BR": 0.20,
+    "2BR": 0.50,
+    "3BR": 0.25
+  },
+  "construction": {
+    "type": "TypeV",
+    "podiumFloors": 0,
+    "maxWoodFloors": 3
+  },
+  "multiBuilding": {
+    "minBuildings": 3,
+    "maxBuildings": 4,
+    "spacing": 15,
+    "arrangement": "linear"
+  }
+}

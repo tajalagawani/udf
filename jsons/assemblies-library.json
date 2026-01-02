@@ -1,0 +1,675 @@
+{
+  "$schema": "./udf-schema-v3.json",
+  "version": "1.0.0",
+  "description": "UDF Standard Assembly Library",
+
+  "walls": {
+    "exterior": {
+      "WALL-EXT-CW-01": {
+        "name": "Curtain Wall - Standard",
+        "description": "Aluminum-framed curtain wall with low-E IGU",
+        "type": "curtain_wall",
+        "totalThickness": 0.150,
+        "uValue": 1.6,
+        "shgc": 0.35,
+        "stc": 35,
+        "fireRating": 0,
+        "layers": [
+          { "material": "MAT-GLASS-LOWE-DBL", "thickness": 0.024, "position": "glazing" }
+        ],
+        "components": {
+          "mullions": {
+            "material": "MAT-ALUM-FRAME",
+            "width": 0.075,
+            "depth": 0.150,
+            "thermalBreak": true
+          },
+          "transoms": {
+            "material": "MAT-ALUM-FRAME",
+            "height": 0.075
+          },
+          "spandrel": {
+            "material": "MAT-GLASS-SPANDREL",
+            "insulation": "MAT-INSUL-RIGID-R10",
+            "height": 0.400
+          }
+        },
+        "costPerSqm": 850
+      },
+
+      "WALL-EXT-CW-HP": {
+        "name": "Curtain Wall - High Performance",
+        "description": "Triple-glazed curtain wall for high-performance facades",
+        "type": "curtain_wall",
+        "totalThickness": 0.200,
+        "uValue": 0.9,
+        "shgc": 0.25,
+        "stc": 40,
+        "fireRating": 0,
+        "layers": [
+          { "material": "MAT-GLASS-LOWE-TRIPLE", "thickness": 0.044, "position": "glazing" }
+        ],
+        "components": {
+          "mullions": {
+            "material": "MAT-ALUM-FRAME",
+            "width": 0.100,
+            "depth": 0.200,
+            "thermalBreak": true,
+            "thermalBreakDepth": 0.030
+          }
+        },
+        "costPerSqm": 1200
+      },
+
+      "WALL-EXT-BRICK-01": {
+        "name": "Brick Veneer with Steel Stud",
+        "description": "Traditional brick veneer on metal stud backup",
+        "type": "masonry_veneer",
+        "totalThickness": 0.330,
+        "uValue": 0.35,
+        "stc": 50,
+        "fireRating": 120,
+        "layers": [
+          { "material": "MAT-BRICK", "thickness": 0.090, "position": "exterior" },
+          { "material": "MAT-AIR-CAVITY", "thickness": 0.025, "position": "drainage" },
+          { "material": "MAT-WP-MEMBRANE", "thickness": 0.002, "position": "wrb" },
+          { "material": "MAT-INSUL-RIGID-R10", "thickness": 0.050, "position": "insulation" },
+          { "material": "MAT-METAL-STUD-20", "thickness": 0.092, "position": "framing" },
+          { "material": "MAT-INSUL-BATT-R13", "thickness": 0.089, "position": "cavity_insulation" },
+          { "material": "MAT-GYP-REG-58", "thickness": 0.016, "position": "interior" }
+        ],
+        "costPerSqm": 450
+      },
+
+      "WALL-EXT-METAL-01": {
+        "name": "Metal Panel Rainscreen",
+        "description": "ACM panel rainscreen system",
+        "type": "rainscreen",
+        "totalThickness": 0.280,
+        "uValue": 0.28,
+        "stc": 45,
+        "fireRating": 60,
+        "layers": [
+          { "material": "MAT-ALUM-COMPOSITE", "thickness": 0.004, "position": "cladding" },
+          { "material": "MAT-AIR-CAVITY", "thickness": 0.025, "position": "rainscreen" },
+          { "material": "MAT-WP-MEMBRANE", "thickness": 0.002, "position": "wrb" },
+          { "material": "MAT-INSUL-RIGID-R20", "thickness": 0.076, "position": "insulation" },
+          { "material": "MAT-METAL-STUD-20", "thickness": 0.152, "position": "framing" },
+          { "material": "MAT-GYP-REG-58", "thickness": 0.016, "position": "interior" }
+        ],
+        "costPerSqm": 380
+      }
+    },
+
+    "interior": {
+      "WALL-INT-STD": {
+        "name": "Standard Interior Partition",
+        "description": "Non-rated metal stud partition",
+        "type": "partition",
+        "totalThickness": 0.125,
+        "stc": 35,
+        "fireRating": 0,
+        "layers": [
+          { "material": "MAT-GYP-REG-58", "thickness": 0.016 },
+          { "material": "MAT-METAL-STUD-25", "thickness": 0.092 },
+          { "material": "MAT-GYP-REG-58", "thickness": 0.016 }
+        ],
+        "costPerSqm": 65
+      },
+
+      "WALL-INT-ACOUSTIC": {
+        "name": "Acoustic Partition",
+        "description": "Sound-rated partition with insulation",
+        "type": "partition",
+        "totalThickness": 0.140,
+        "stc": 50,
+        "fireRating": 0,
+        "layers": [
+          { "material": "MAT-GYP-REG-58", "thickness": 0.016 },
+          { "material": "MAT-GYP-REG-58", "thickness": 0.016 },
+          { "material": "MAT-METAL-STUD-25", "thickness": 0.092 },
+          { "material": "MAT-INSUL-BATT-R13", "thickness": 0.089, "note": "fills cavity" },
+          { "material": "MAT-GYP-REG-58", "thickness": 0.016 }
+        ],
+        "costPerSqm": 95
+      },
+
+      "WALL-INT-1HR": {
+        "name": "1-Hour Fire Partition",
+        "description": "One-hour fire-rated partition",
+        "type": "fire_partition",
+        "totalThickness": 0.140,
+        "stc": 45,
+        "fireRating": 60,
+        "layers": [
+          { "material": "MAT-GYP-TYPE-X", "thickness": 0.016 },
+          { "material": "MAT-METAL-STUD-20", "thickness": 0.092 },
+          { "material": "MAT-INSUL-BATT-R13", "thickness": 0.089 },
+          { "material": "MAT-GYP-TYPE-X", "thickness": 0.016 }
+        ],
+        "costPerSqm": 85
+      },
+
+      "WALL-INT-2HR": {
+        "name": "2-Hour Fire Barrier",
+        "description": "Two-hour fire-rated barrier",
+        "type": "fire_barrier",
+        "totalThickness": 0.175,
+        "stc": 55,
+        "fireRating": 120,
+        "layers": [
+          { "material": "MAT-GYP-TYPE-X", "thickness": 0.016 },
+          { "material": "MAT-GYP-TYPE-X", "thickness": 0.016 },
+          { "material": "MAT-METAL-STUD-20", "thickness": 0.092 },
+          { "material": "MAT-INSUL-BATT-R21", "thickness": 0.089 },
+          { "material": "MAT-GYP-TYPE-X", "thickness": 0.016 },
+          { "material": "MAT-GYP-TYPE-X", "thickness": 0.016 }
+        ],
+        "costPerSqm": 125
+      },
+
+      "WALL-INT-SHAFT": {
+        "name": "Shaft Wall",
+        "description": "Two-hour shaft enclosure",
+        "type": "shaft_wall",
+        "totalThickness": 0.115,
+        "stc": 50,
+        "fireRating": 120,
+        "layers": [
+          { "material": "MAT-GYP-SHAFT", "thickness": 0.025 },
+          { "material": "MAT-METAL-C-STUD", "thickness": 0.064 },
+          { "material": "MAT-GYP-TYPE-X", "thickness": 0.016 },
+          { "material": "MAT-GYP-TYPE-X", "thickness": 0.016 }
+        ],
+        "note": "Single-sided access for shaft enclosure",
+        "costPerSqm": 110
+      },
+
+      "WALL-INT-WET": {
+        "name": "Wet Area Partition",
+        "description": "Moisture-resistant partition for bathrooms",
+        "type": "partition",
+        "totalThickness": 0.130,
+        "stc": 40,
+        "fireRating": 0,
+        "moistureResistant": true,
+        "layers": [
+          { "material": "MAT-GYP-CEMENT", "thickness": 0.013 },
+          { "material": "MAT-WP-MEMBRANE", "thickness": 0.001 },
+          { "material": "MAT-METAL-STUD-25", "thickness": 0.092 },
+          { "material": "MAT-GYP-MOLD", "thickness": 0.016 }
+        ],
+        "costPerSqm": 95
+      }
+    },
+
+    "structural": {
+      "WALL-CORE-CONC": {
+        "name": "Concrete Core Wall",
+        "description": "Cast-in-place concrete shear wall",
+        "type": "shear_wall",
+        "totalThickness": 0.450,
+        "fireRating": 240,
+        "layers": [
+          { "material": "MAT-CONC-6000", "thickness": 0.450, "reinforcement": "MAT-REBAR-60" }
+        ],
+        "reinforcement": {
+          "vertical": "#8@200 EF",
+          "horizontal": "#6@300 EF"
+        },
+        "costPerSqm": 650
+      }
+    }
+  },
+
+  "floors": {
+    "elevated": {
+      "FLOOR-OFFICE-TYP": {
+        "name": "Typical Office Floor",
+        "description": "Post-tensioned concrete slab with raised floor",
+        "type": "concrete",
+        "totalThickness": 0.500,
+        "fireRating": 120,
+        "loadCapacity": 4.8,
+        "layers": [
+          { "material": "MAT-CARPET-TILE", "thickness": 0.007, "position": "finish" },
+          { "material": "MAT-RAISED-FLOOR", "thickness": 0.150, "position": "access_floor" },
+          { "material": "MAT-CONC-5000", "thickness": 0.250, "position": "structure", "type": "post_tensioned" },
+          { "material": "MAT-SPRAY-FIRE", "thickness": 0.025, "position": "fireproofing" }
+        ],
+        "plenum": {
+          "height": 0.350,
+          "usage": ["hvac_supply", "electrical", "data", "sprinkler"]
+        },
+        "raisedFloor": {
+          "enabled": true,
+          "height": 0.150,
+          "gridSize": 0.600,
+          "loadRating": "CISCA_Grade_3"
+        },
+        "costPerSqm": 380
+      },
+
+      "FLOOR-RESI-TYP": {
+        "name": "Typical Residential Floor",
+        "description": "Concrete slab with acoustic underlayment",
+        "type": "concrete",
+        "totalThickness": 0.350,
+        "fireRating": 120,
+        "stc": 55,
+        "iic": 55,
+        "loadCapacity": 2.0,
+        "layers": [
+          { "material": "MAT-WOOD-HARDWOOD", "thickness": 0.019, "position": "finish" },
+          { "material": "MAT-ACOUSTIC-UNDERLAY", "thickness": 0.010, "position": "acoustic" },
+          { "material": "MAT-SCREED", "thickness": 0.050, "position": "topping" },
+          { "material": "MAT-CONC-4000", "thickness": 0.200, "position": "structure" },
+          { "material": "MAT-GYP-TYPE-X", "thickness": 0.016, "position": "ceiling" }
+        ],
+        "costPerSqm": 320
+      },
+
+      "FLOOR-HOTEL-TYP": {
+        "name": "Typical Hotel Floor",
+        "description": "Enhanced acoustic performance for hotel guestrooms",
+        "type": "concrete",
+        "totalThickness": 0.380,
+        "fireRating": 120,
+        "stc": 60,
+        "iic": 60,
+        "layers": [
+          { "material": "MAT-CARPET-TILE", "thickness": 0.010, "position": "finish" },
+          { "material": "MAT-ACOUSTIC-MAT", "thickness": 0.012, "position": "acoustic" },
+          { "material": "MAT-SCREED", "thickness": 0.050, "position": "topping" },
+          { "material": "MAT-ACOUSTIC-BARRIER", "thickness": 0.006, "position": "mass_layer" },
+          { "material": "MAT-CONC-4000", "thickness": 0.200, "position": "structure" },
+          { "material": "MAT-RESILIENT-CHANNEL", "thickness": 0.025, "position": "decoupler" },
+          { "material": "MAT-GYP-TYPE-X", "thickness": 0.016, "position": "ceiling" }
+        ],
+        "costPerSqm": 380
+      },
+
+      "FLOOR-RETAIL-TYP": {
+        "name": "Retail/Lobby Floor",
+        "description": "High-traffic durable flooring",
+        "type": "concrete",
+        "totalThickness": 0.320,
+        "fireRating": 120,
+        "loadCapacity": 4.8,
+        "layers": [
+          { "material": "MAT-TERRAZZO", "thickness": 0.016, "position": "finish" },
+          { "material": "MAT-SCREED", "thickness": 0.050, "position": "topping" },
+          { "material": "MAT-CONC-4000", "thickness": 0.250, "position": "structure" }
+        ],
+        "costPerSqm": 420
+      },
+
+      "FLOOR-PARKING": {
+        "name": "Parking Garage Floor",
+        "description": "Reinforced slab with drainage",
+        "type": "concrete",
+        "totalThickness": 0.300,
+        "fireRating": 120,
+        "loadCapacity": 7.5,
+        "layers": [
+          { "material": "MAT-EPOXY-FLOOR", "thickness": 0.003, "position": "finish" },
+          { "material": "MAT-CONC-4000", "thickness": 0.250, "position": "structure" },
+          { "material": "MAT-WP-MEMBRANE", "thickness": 0.002, "position": "waterproofing" }
+        ],
+        "drainage": {
+          "slope": 0.015,
+          "drainType": "trench_drain",
+          "drainSpacing": 12.0
+        },
+        "costPerSqm": 280
+      },
+
+      "FLOOR-MECH": {
+        "name": "Mechanical Floor",
+        "description": "Heavy-duty slab for mechanical equipment",
+        "type": "concrete",
+        "totalThickness": 0.400,
+        "fireRating": 120,
+        "loadCapacity": 12.0,
+        "layers": [
+          { "material": "MAT-EPOXY-FLOOR", "thickness": 0.003, "position": "finish" },
+          { "material": "MAT-CONC-5000", "thickness": 0.350, "position": "structure" },
+          { "material": "MAT-VIBRATION-PAD", "thickness": 0.025, "position": "isolation" }
+        ],
+        "equipmentPads": true,
+        "costPerSqm": 350
+      }
+    },
+
+    "ground": {
+      "FLOOR-SOG": {
+        "name": "Slab on Grade",
+        "description": "Ground floor slab with vapor barrier",
+        "type": "slab_on_grade",
+        "totalThickness": 0.200,
+        "layers": [
+          { "material": "MAT-CONCRETE-POLISH", "thickness": 0.150, "position": "slab" },
+          { "material": "MAT-VAPOR-BARRIER", "thickness": 0.0002, "position": "vapor" },
+          { "material": "MAT-GRAVEL", "thickness": 0.150, "position": "base" }
+        ],
+        "reinforcement": "WWF 6x6-W2.9xW2.9",
+        "costPerSqm": 180
+      }
+    }
+  },
+
+  "ceilings": {
+    "suspended": {
+      "CEIL-ACT-STD": {
+        "name": "Standard Acoustic Tile",
+        "description": "2x2 lay-in acoustic ceiling",
+        "type": "acoustic_tile",
+        "suspensionHeight": 0.400,
+        "nrc": 0.70,
+        "cac": 35,
+        "lightReflectance": 0.83,
+        "grid": {
+          "type": "exposed_tee",
+          "mainSpacing": 1.200,
+          "crossSpacing": 0.600,
+          "profile": "15mm"
+        },
+        "tiles": {
+          "size": [0.600, 0.600],
+          "thickness": 0.019,
+          "edge": "tegular",
+          "material": "MAT-ACT-TILE"
+        },
+        "costPerSqm": 55
+      },
+
+      "CEIL-ACT-PREMIUM": {
+        "name": "Premium Acoustic Tile",
+        "description": "High-NRC ceiling for conference rooms",
+        "type": "acoustic_tile",
+        "suspensionHeight": 0.350,
+        "nrc": 0.90,
+        "cac": 40,
+        "lightReflectance": 0.90,
+        "grid": {
+          "type": "concealed",
+          "mainSpacing": 1.200,
+          "crossSpacing": 0.600
+        },
+        "tiles": {
+          "size": [0.600, 0.600],
+          "thickness": 0.025,
+          "edge": "concealed",
+          "material": "MAT-ACT-TILE-PREMIUM"
+        },
+        "costPerSqm": 95
+      },
+
+      "CEIL-GYP-FLAT": {
+        "name": "Flat Gypsum Ceiling",
+        "description": "Level 5 finish gypsum board ceiling",
+        "type": "gypsum",
+        "suspensionHeight": 0.300,
+        "nrc": 0.05,
+        "fireRating": 60,
+        "layers": [
+          { "material": "MAT-GYP-TYPE-X", "thickness": 0.016 }
+        ],
+        "finish": "level_5",
+        "costPerSqm": 75
+      },
+
+      "CEIL-GYP-SOFFIT": {
+        "name": "Gypsum Soffit (2-HR)",
+        "description": "Fire-rated soffit at corridors",
+        "type": "gypsum",
+        "suspensionHeight": 0.200,
+        "fireRating": 120,
+        "layers": [
+          { "material": "MAT-GYP-TYPE-X", "thickness": 0.016 },
+          { "material": "MAT-GYP-TYPE-X", "thickness": 0.016 }
+        ],
+        "finish": "level_4",
+        "costPerSqm": 95
+      }
+    },
+
+    "specialty": {
+      "CEIL-WOOD-LINEAR": {
+        "name": "Linear Wood Ceiling",
+        "description": "Wood slat ceiling system",
+        "type": "wood_linear",
+        "suspensionHeight": 0.300,
+        "nrc": 0.65,
+        "slats": {
+          "width": 0.100,
+          "depth": 0.050,
+          "gap": 0.012,
+          "material": "oak"
+        },
+        "costPerSqm": 280
+      },
+
+      "CEIL-METAL-LINEAR": {
+        "name": "Metal Linear Ceiling",
+        "description": "Aluminum linear ceiling",
+        "type": "metal_linear",
+        "suspensionHeight": 0.250,
+        "nrc": 0.45,
+        "panels": {
+          "width": 0.150,
+          "depth": 0.080,
+          "gap": 0.006,
+          "material": "aluminum"
+        },
+        "costPerSqm": 180
+      },
+
+      "CEIL-OPEN": {
+        "name": "Open Ceiling (Exposed)",
+        "description": "Exposed structure with painted services",
+        "type": "exposed",
+        "treatment": {
+          "structure": "painted_black",
+          "ductwork": "painted_black",
+          "sprinklers": "painted_black"
+        },
+        "costPerSqm": 35
+      }
+    }
+  },
+
+  "roofs": {
+    "flat": {
+      "ROOF-EPDM": {
+        "name": "EPDM Membrane Roof",
+        "description": "Single-ply EPDM roofing system",
+        "type": "membrane",
+        "totalThickness": 0.280,
+        "rValue": 30,
+        "layers": [
+          { "material": "MAT-EPDM-60", "thickness": 0.0015, "position": "membrane" },
+          { "material": "MAT-COVERBOARD", "thickness": 0.012, "position": "coverboard" },
+          { "material": "MAT-INSUL-RIGID-R20", "thickness": 0.100, "position": "insulation" },
+          { "material": "MAT-INSUL-RIGID-R10", "thickness": 0.050, "position": "tapered" },
+          { "material": "MAT-VAPOR-BARRIER", "thickness": 0.001, "position": "vapor" },
+          { "material": "MAT-METAL-DECK-B", "thickness": 0.076, "position": "deck" }
+        ],
+        "drainage": {
+          "slope": 0.02,
+          "type": "internal_drains"
+        },
+        "warranty": 20,
+        "costPerSqm": 180
+      },
+
+      "ROOF-TPO": {
+        "name": "TPO Membrane Roof",
+        "description": "Reflective TPO roofing for cool roof",
+        "type": "membrane",
+        "totalThickness": 0.280,
+        "rValue": 30,
+        "solarReflectance": 0.78,
+        "layers": [
+          { "material": "MAT-TPO-60", "thickness": 0.0015, "position": "membrane" },
+          { "material": "MAT-COVERBOARD", "thickness": 0.012, "position": "coverboard" },
+          { "material": "MAT-INSUL-RIGID-R20", "thickness": 0.100, "position": "insulation" },
+          { "material": "MAT-VAPOR-BARRIER", "thickness": 0.001, "position": "vapor" },
+          { "material": "MAT-METAL-DECK-B", "thickness": 0.076, "position": "deck" }
+        ],
+        "warranty": 20,
+        "costPerSqm": 195
+      },
+
+      "ROOF-GREEN": {
+        "name": "Extensive Green Roof",
+        "description": "Vegetated roof with sedum",
+        "type": "green_roof",
+        "totalThickness": 0.450,
+        "rValue": 35,
+        "stormwaterRetention": 0.50,
+        "layers": [
+          { "material": "MAT-VEGETATION", "thickness": 0.100, "position": "planting" },
+          { "material": "MAT-GROWING-MEDIUM", "thickness": 0.100, "position": "media" },
+          { "material": "MAT-FILTER-FABRIC", "thickness": 0.002, "position": "filter" },
+          { "material": "MAT-DRAINAGE-MAT", "thickness": 0.025, "position": "drainage" },
+          { "material": "MAT-ROOT-BARRIER", "thickness": 0.001, "position": "root_barrier" },
+          { "material": "MAT-TPO-60", "thickness": 0.0015, "position": "membrane" },
+          { "material": "MAT-INSUL-RIGID-R20", "thickness": 0.100, "position": "insulation" },
+          { "material": "MAT-CONC-LW", "thickness": 0.100, "position": "structure" }
+        ],
+        "maintenance": "2x_annual",
+        "costPerSqm": 350
+      }
+    }
+  },
+
+  "doors": {
+    "interior": {
+      "DOOR-WOOD-SOLID": {
+        "name": "Solid Core Wood Door",
+        "description": "Standard interior wood door",
+        "type": "single_swing",
+        "material": "solid_core_wood",
+        "thickness": 0.045,
+        "sizes": {
+          "standard": { "width": 0.900, "height": 2.100 },
+          "accessible": { "width": 1.000, "height": 2.100 }
+        },
+        "frame": {
+          "material": "hollow_metal",
+          "width": 0.115
+        },
+        "fireRating": 0,
+        "stc": 28,
+        "costEach": 650
+      },
+
+      "DOOR-WOOD-20MIN": {
+        "name": "20-Minute Fire Door",
+        "description": "Corridor door with 20-min rating",
+        "type": "single_swing",
+        "material": "solid_core_wood",
+        "fireRating": 20,
+        "stc": 30,
+        "glazing": {
+          "allowed": true,
+          "maxArea": 0.650,
+          "type": "fire_rated"
+        },
+        "hardware": {
+          "closer": true,
+          "latching": true
+        },
+        "costEach": 950
+      },
+
+      "DOOR-HM-90MIN": {
+        "name": "90-Minute Fire Door",
+        "description": "Stair/exit enclosure door",
+        "type": "single_swing",
+        "material": "hollow_metal",
+        "thickness": 0.045,
+        "fireRating": 90,
+        "stc": 35,
+        "glazing": {
+          "allowed": true,
+          "maxArea": 0.093,
+          "type": "fire_rated_wired"
+        },
+        "hardware": {
+          "closer": true,
+          "latching": true,
+          "panicHardware": true
+        },
+        "costEach": 1800
+      }
+    },
+
+    "exterior": {
+      "DOOR-STOREFRONT": {
+        "name": "Aluminum Storefront Door",
+        "description": "Glass storefront entrance",
+        "type": "pair_swing",
+        "material": "aluminum_glass",
+        "width": 1.800,
+        "height": 2.400,
+        "glazing": "tempered",
+        "hardware": {
+          "closer": true,
+          "threshold": "ada_compliant"
+        },
+        "costEach": 4500
+      },
+
+      "DOOR-REVOLVING": {
+        "name": "Revolving Door",
+        "description": "4-wing revolving entrance",
+        "type": "revolving",
+        "diameter": 3.000,
+        "height": 2.400,
+        "wings": 4,
+        "speedControl": true,
+        "costEach": 85000
+      }
+    }
+  },
+
+  "windows": {
+    "WINDOW-FIXED": {
+      "name": "Fixed Window Unit",
+      "description": "Non-operable window in curtain wall",
+      "type": "fixed",
+      "operability": "none",
+      "glazing": "MAT-GLASS-LOWE-DBL",
+      "frame": "aluminum_thermally_broken",
+      "costPerSqm": 450
+    },
+
+    "WINDOW-AWNING": {
+      "name": "Awning Window",
+      "description": "Top-hinged operable window",
+      "type": "awning",
+      "operability": "manual",
+      "maxOpeningAngle": 45,
+      "glazing": "MAT-GLASS-LOWE-DBL",
+      "frame": "aluminum_thermally_broken",
+      "hardware": {
+        "operator": "crank",
+        "screen": true
+      },
+      "costPerSqm": 650
+    },
+
+    "WINDOW-CASEMENT": {
+      "name": "Casement Window",
+      "description": "Side-hinged operable window",
+      "type": "casement",
+      "operability": "manual",
+      "maxOpeningAngle": 90,
+      "glazing": "MAT-GLASS-LOWE-DBL",
+      "frame": "aluminum_thermally_broken",
+      "costPerSqm": 600
+    }
+  }
+}

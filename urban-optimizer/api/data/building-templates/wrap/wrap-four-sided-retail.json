@@ -1,0 +1,45 @@
+{
+  "id": "wrap-four-sided-retail",
+  "name": "Four-Sided Wrap with Retail",
+  "category": "wrap",
+  "description": "Texas Donut with ground floor retail on street frontages. Mixed-use urban development.",
+  "applicability": {
+    "minArea": 10000,
+    "maxArea": 30000,
+    "aspectRatio": { "min": 0.6, "max": 1.7 },
+    "parcelTypes": ["TypeU", "TypeO"],
+    "minWidth": 80,
+    "minFar": 4.0,
+    "maxFar": 8.0
+  },
+  "massing": {
+    "baseTypology": "O",
+    "wingRatios": [1.0],
+    "depthOptions": [18, 20, 22],
+    "courtyard": {
+      "minRatio": 0.28,
+      "maxRatio": 0.38,
+      "minWidth": 45,
+      "minDepth": 45
+    },
+    "floors": { "min": 6, "max": 7 }
+  },
+  "parking": {
+    "strategy": "wrapped",
+    "ratio": 0.8,
+    "levels": 5,
+    "location": "internal",
+    "efficiency": 0.85
+  },
+  "unitMix": {
+    "studio": 0.18,
+    "1BR": 0.42,
+    "2BR": 0.32,
+    "3BR": 0.08
+  },
+  "construction": {
+    "type": "TypeIA",
+    "podiumFloors": 2,
+    "maxWoodFloors": 5
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "tower-point-multiple",
+  "name": "Multiple Point Towers",
+  "category": "tower",
+  "description": "2-4 point towers on large sites. Maximum density with good daylight access.",
+  "applicability": {
+    "minArea": 15000,
+    "maxArea": 100000,
+    "aspectRatio": { "min": 0.5, "max": 2.0 },
+    "parcelTypes": ["TypeU", "TypeO", "Irregular"],
+    "minFar": 6.0,
+    "maxFar": 20.0
+  },
+  "massing": {
+    "baseTypology": "Point",
+    "wingRatios": [1.0],
+    "depthOptions": [20, 22, 24],
+    "floors": { "min": 12, "max": 30 }
+  },
+  "parking": {
+    "strategy": "structured",
+    "ratio": 0.7,
+    "levels": 4,
+    "location": "below",
+    "efficiency": 0.85
+  },
+  "unitMix": {
+    "studio": 0.10,
+    "1BR": 0.35,
+    "2BR": 0.40,
+    "3BR": 0.15
+  },
+  "construction": {
+    "type": "TypeI",
+    "podiumFloors": 0
+  },
+  "multiBuilding": {
+    "minBuildings": 2,
+    "maxBuildings": 4,
+    "spacing": 25,
+    "arrangement": "grid"
+  }
+}

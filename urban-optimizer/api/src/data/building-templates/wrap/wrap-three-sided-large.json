@@ -1,0 +1,44 @@
+{
+  "id": "wrap-three-sided-large",
+  "name": "Three-Sided Wrap (Large)",
+  "category": "wrap",
+  "description": "U-shaped building with 5-6 floors, podium parking. Higher density urban multifamily.",
+  "applicability": {
+    "minArea": 6000,
+    "maxArea": 15000,
+    "aspectRatio": { "min": 0.5, "max": 2.0 },
+    "parcelTypes": ["TypeII", "TypeL", "TypeU", "TypeO"],
+    "minWidth": 50,
+    "minFar": 3.0,
+    "maxFar": 6.0
+  },
+  "massing": {
+    "baseTypology": "U",
+    "wingRatios": [0.3, 0.4, 0.5],
+    "depthOptions": [16, 18, 20],
+    "courtyard": {
+      "minRatio": 0.30,
+      "maxRatio": 0.45,
+      "minWidth": 30,
+      "minDepth": 30
+    },
+    "floors": { "min": 5, "max": 6 }
+  },
+  "parking": {
+    "strategy": "podium",
+    "ratio": 1.0,
+    "levels": 1,
+    "location": "below"
+  },
+  "unitMix": {
+    "studio": 0.15,
+    "1BR": 0.40,
+    "2BR": 0.35,
+    "3BR": 0.10
+  },
+  "construction": {
+    "type": "TypeIA",
+    "podiumFloors": 1,
+    "maxWoodFloors": 5
+  }
+}

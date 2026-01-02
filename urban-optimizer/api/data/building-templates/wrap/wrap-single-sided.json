@@ -1,0 +1,36 @@
+{
+  "id": "wrap-single-sided",
+  "name": "Single-Sided Wrap",
+  "category": "wrap",
+  "description": "Linear building along one parcel edge with parking behind. Good for narrow sites.",
+  "applicability": {
+    "minArea": 2000,
+    "maxArea": 8000,
+    "aspectRatio": { "min": 2.0, "max": 5.0 },
+    "parcelTypes": ["TypeI", "TypeII"],
+    "minWidth": 20,
+    "maxFar": 4.0
+  },
+  "massing": {
+    "baseTypology": "Slab",
+    "wingRatios": [1.0],
+    "depthOptions": [13, 16, 18],
+    "floors": { "min": 4, "max": 5 }
+  },
+  "parking": {
+    "strategy": "surface",
+    "ratio": 1.0,
+    "location": "behind"
+  },
+  "unitMix": {
+    "studio": 0.15,
+    "1BR": 0.40,
+    "2BR": 0.35,
+    "3BR": 0.10
+  },
+  "construction": {
+    "type": "TypeVA",
+    "podiumFloors": 0,
+    "maxWoodFloors": 5
+  }
+}

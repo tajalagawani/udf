@@ -1,0 +1,38 @@
+{
+  "id": "podium-parking",
+  "name": "Podium with Above-Grade Parking",
+  "category": "podium",
+  "description": "2-3 above-grade parking levels with residential above. Cost-effective parking solution.",
+  "applicability": {
+    "minArea": 5000,
+    "maxArea": 15000,
+    "aspectRatio": { "min": 0.5, "max": 2.0 },
+    "parcelTypes": ["TypeII", "TypeL", "TypeU", "TypeO"],
+    "minFar": 3.0,
+    "maxFar": 6.0
+  },
+  "massing": {
+    "baseTypology": "Slab",
+    "wingRatios": [1.0],
+    "depthOptions": [18, 20, 22],
+    "floors": { "min": 6, "max": 8 }
+  },
+  "parking": {
+    "strategy": "podium",
+    "ratio": 1.2,
+    "levels": 3,
+    "location": "below",
+    "efficiency": 0.80
+  },
+  "unitMix": {
+    "studio": 0.10,
+    "1BR": 0.35,
+    "2BR": 0.40,
+    "3BR": 0.15
+  },
+  "construction": {
+    "type": "TypeIA",
+    "podiumFloors": 3,
+    "maxWoodFloors": 5
+  }
+}

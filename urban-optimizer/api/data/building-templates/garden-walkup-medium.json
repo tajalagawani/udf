@@ -1,0 +1,43 @@
+{
+  "id": "garden-walkup-medium",
+  "name": "Medium Garden Walkup",
+  "category": "garden",
+  "description": "3-4 buildings with 3 floors, surface parking, good for suburban contexts",
+  "applicability": {
+    "minArea": 2500,
+    "maxArea": 5000,
+    "aspectRatio": { "min": 0.6, "max": 2.0 },
+    "parcelTypes": ["TypeI", "TypeII", "TypeL", "TypeU"],
+    "minFar": 1.0,
+    "maxFar": 2.5
+  },
+  "massing": {
+    "baseTypology": "Slab",
+    "wingRatios": [0.4, 0.5, 0.6],
+    "depthOptions": [11.0, 13.0, 16.0],
+    "courtyard": null,
+    "floors": { "min": 3, "max": 3 }
+  },
+  "parking": {
+    "strategy": "surface",
+    "ratio": 1.2,
+    "levels": 1,
+    "efficiency": 0.65
+  },
+  "unitMix": {
+    "studio": 0.05,
+    "1BR": 0.35,
+    "2BR": 0.45,
+    "3BR": 0.15
+  },
+  "construction": {
+    "type": "TypeV",
+    "podiumFloors": 0,
+    "costMultiplier": 0.85
+  },
+  "multiBuilding": {
+    "count": { "min": 2, "max": 4 },
+    "arrangement": "cluster",
+    "spacing": 12.0
+  }
+}

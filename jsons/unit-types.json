@@ -1,0 +1,2995 @@
+{
+  "$schema": "../schemas/udf-schema.json#/definitions/Libraries/properties/unitTypes",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "Standard Unit Type Library",
+    "description": "Comprehensive residential and commercial unit types for urban development",
+    "author": "UDF System",
+    "created": "2024-12-25",
+    "units": "metric",
+    "currency": "USD"
+  },
+  "categories": {
+    "residential": {
+      "studio": { "minArea": 25, "maxArea": 45, "bedrooms": 0 },
+      "1BR": { "minArea": 40, "maxArea": 65, "bedrooms": 1 },
+      "2BR": { "minArea": 60, "maxArea": 95, "bedrooms": 2 },
+      "3BR": { "minArea": 85, "maxArea": 140, "bedrooms": 3 },
+      "4BR": { "minArea": 110, "maxArea": 180, "bedrooms": 4 },
+      "5BR": { "minArea": 150, "maxArea": 250, "bedrooms": 5 },
+      "penthouse": { "minArea": 150, "maxArea": 500, "bedrooms": "3-6" }
+    },
+    "commercial": {
+      "retail": { "minArea": 50, "maxArea": 500 },
+      "office": { "minArea": 100, "maxArea": 2000 },
+      "restaurant": { "minArea": 100, "maxArea": 400 }
+    },
+    "amenity": {
+      "gym": { "minArea": 100, "maxArea": 500 },
+      "lounge": { "minArea": 50, "maxArea": 200 },
+      "coworking": { "minArea": 100, "maxArea": 400 }
+    }
+  },
+  "unitTypes": {
+    "STUDIO-A": {
+      "id": "STUDIO-A",
+      "name": "Studio Type A - Compact",
+      "description": "Efficient studio for single occupancy, open plan living",
+      "category": "studio",
+      "marketSegment": "affordable",
+      "dimensions": {
+        "width": 5.0,
+        "depth": 6.0,
+        "ceilingHeight": 2.7,
+        "windowHeight": 2.1
+      },
+      "area": {
+        "gross": 30,
+        "net": 27,
+        "livable": 25,
+        "balcony": 0,
+        "storage": 1.5
+      },
+      "rooms": [
+        {
+          "id": "living-kitchen",
+          "name": "Living/Kitchen",
+          "type": "living",
+          "area": 18,
+          "dimensions": { "width": 5.0, "depth": 3.6 },
+          "minWidth": 3.5,
+          "features": ["kitchenette", "sleeping-area"],
+          "finishes": {
+            "floor": "vinyl-plank",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "fixed", "width": 1.8, "height": 2.1, "sillHeight": 0.0 }
+          ],
+          "electrical": {
+            "outlets": 6,
+            "switches": 2,
+            "dataPoints": 2
+          }
+        },
+        {
+          "id": "bathroom",
+          "name": "Bathroom",
+          "type": "bathroom",
+          "area": 4,
+          "dimensions": { "width": 2.0, "depth": 2.0 },
+          "features": ["shower", "toilet", "vanity"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "ceramic-tile",
+            "ceiling": "moisture-resistant"
+          },
+          "fixtures": [
+            { "type": "shower", "dimensions": { "width": 0.9, "depth": 0.9 } },
+            { "type": "toilet", "dimensions": { "width": 0.4, "depth": 0.7 } },
+            { "type": "vanity", "dimensions": { "width": 0.6, "depth": 0.5 } }
+          ],
+          "ventilation": { "type": "mechanical", "cfm": 50 }
+        },
+        {
+          "id": "entry",
+          "name": "Entry",
+          "type": "circulation",
+          "area": 2,
+          "dimensions": { "width": 1.2, "depth": 1.7 },
+          "features": ["closet"],
+          "finishes": {
+            "floor": "vinyl-plank",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          }
+        },
+        {
+          "id": "storage",
+          "name": "Storage Closet",
+          "type": "storage",
+          "area": 1.5,
+          "dimensions": { "width": 1.0, "depth": 1.5 },
+          "features": ["shelving", "rod"]
+        }
+      ],
+      "features": {
+        "bedrooms": 0,
+        "bathrooms": 1,
+        "halfBaths": 0,
+        "balcony": null,
+        "storage": {
+          "closets": 1,
+          "totalArea": 1.5,
+          "hasExternalStorage": false
+        },
+        "laundry": {
+          "type": "shared",
+          "inUnit": false,
+          "hookups": false
+        },
+        "kitchen": {
+          "type": "kitchenette",
+          "layout": "linear",
+          "length": 2.4,
+          "appliances": ["cooktop-2", "under-counter-fridge", "microwave", "sink"]
+        },
+        "hvac": {
+          "heating": "electric-baseboard",
+          "cooling": "window-ac",
+          "ventilation": "natural"
+        },
+        "parking": {
+          "included": 0,
+          "optional": 1
+        }
+      },
+      "aspects": ["single"],
+      "possibleOrientations": ["N", "S", "E", "W"],
+      "accessibility": {
+        "level": "standard",
+        "adaptable": true,
+        "clearances": {
+          "doorway": 0.81,
+          "hallway": 0.91,
+          "turningRadius": 1.5
+        }
+      },
+      "compliance": {
+        "minRoomArea": true,
+        "minWindowArea": true,
+        "naturalLight": true,
+        "ventilation": true
+      },
+      "economics": {
+        "constructionCostPerSqm": 1800,
+        "totalConstructionCost": 54000,
+        "marketRentPerMonth": 1200,
+        "marketSalePrice": 180000,
+        "pricePerSqm": 6000
+      },
+      "sustainability": {
+        "energyRating": "B",
+        "waterEfficiency": "standard",
+        "materials": "conventional"
+      }
+    },
+
+    "STUDIO-B": {
+      "id": "STUDIO-B",
+      "name": "Studio Type B - Standard",
+      "description": "Standard studio with dedicated sleeping alcove and balcony",
+      "category": "studio",
+      "marketSegment": "market",
+      "dimensions": {
+        "width": 5.5,
+        "depth": 7.0,
+        "ceilingHeight": 2.7,
+        "windowHeight": 2.1
+      },
+      "area": {
+        "gross": 38.5,
+        "net": 35,
+        "livable": 32,
+        "balcony": 4,
+        "storage": 2
+      },
+      "rooms": [
+        {
+          "id": "living",
+          "name": "Living Area",
+          "type": "living",
+          "area": 16,
+          "dimensions": { "width": 4.0, "depth": 4.0 },
+          "minWidth": 3.5,
+          "features": [],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "sliding-door", "width": 1.8, "height": 2.1, "sillHeight": 0.0, "accessTo": "balcony" }
+          ],
+          "electrical": {
+            "outlets": 6,
+            "switches": 2,
+            "dataPoints": 2
+          }
+        },
+        {
+          "id": "sleeping-alcove",
+          "name": "Sleeping Alcove",
+          "type": "bedroom",
+          "area": 9,
+          "dimensions": { "width": 3.0, "depth": 3.0 },
+          "minWidth": 2.7,
+          "features": ["closet"],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "furniture": {
+            "bed": { "size": "queen", "dimensions": { "width": 1.6, "length": 2.0 } }
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "type": "kitchen",
+          "area": 6,
+          "dimensions": { "width": 2.0, "depth": 3.0 },
+          "features": ["full-appliances"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "appliances": ["range", "refrigerator", "dishwasher", "microwave", "sink"],
+          "countertop": { "material": "quartz", "length": 3.5 }
+        },
+        {
+          "id": "bathroom",
+          "name": "Bathroom",
+          "type": "bathroom",
+          "area": 5,
+          "dimensions": { "width": 2.0, "depth": 2.5 },
+          "features": ["tub-shower", "toilet", "vanity"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "ceramic-tile",
+            "ceiling": "moisture-resistant"
+          },
+          "fixtures": [
+            { "type": "tub-shower", "dimensions": { "width": 0.76, "depth": 1.52 } },
+            { "type": "toilet", "dimensions": { "width": 0.4, "depth": 0.7 } },
+            { "type": "vanity", "dimensions": { "width": 0.76, "depth": 0.55 } }
+          ],
+          "ventilation": { "type": "mechanical", "cfm": 50 }
+        },
+        {
+          "id": "entry",
+          "name": "Entry/Closet",
+          "type": "circulation",
+          "area": 3,
+          "dimensions": { "width": 1.5, "depth": 2.0 },
+          "features": ["coat-closet"],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          }
+        },
+        {
+          "id": "balcony",
+          "name": "Balcony",
+          "type": "outdoor",
+          "area": 4,
+          "dimensions": { "width": 2.0, "depth": 2.0 },
+          "features": ["railing"],
+          "finishes": {
+            "floor": "concrete-paver"
+          }
+        }
+      ],
+      "features": {
+        "bedrooms": 0,
+        "bathrooms": 1,
+        "halfBaths": 0,
+        "balcony": {
+          "type": "projecting",
+          "area": 4,
+          "depth": 2.0,
+          "railing": "glass"
+        },
+        "storage": {
+          "closets": 2,
+          "totalArea": 2,
+          "hasExternalStorage": true,
+          "externalStorageArea": 3
+        },
+        "laundry": {
+          "type": "in-unit",
+          "inUnit": true,
+          "hookups": true,
+          "stackable": true
+        },
+        "kitchen": {
+          "type": "galley",
+          "layout": "galley",
+          "length": 3.0,
+          "appliances": ["range", "refrigerator", "dishwasher", "microwave", "sink"]
+        },
+        "hvac": {
+          "heating": "forced-air",
+          "cooling": "central",
+          "ventilation": "mechanical"
+        },
+        "parking": {
+          "included": 0,
+          "optional": 1
+        }
+      },
+      "aspects": ["single", "dual"],
+      "possibleOrientations": ["N", "S", "E", "W", "NE", "NW", "SE", "SW"],
+      "accessibility": {
+        "level": "adaptable",
+        "adaptable": true,
+        "clearances": {
+          "doorway": 0.86,
+          "hallway": 1.07,
+          "turningRadius": 1.5
+        }
+      },
+      "compliance": {
+        "minRoomArea": true,
+        "minWindowArea": true,
+        "naturalLight": true,
+        "ventilation": true
+      },
+      "economics": {
+        "constructionCostPerSqm": 2000,
+        "totalConstructionCost": 77000,
+        "marketRentPerMonth": 1600,
+        "marketSalePrice": 260000,
+        "pricePerSqm": 6750
+      },
+      "sustainability": {
+        "energyRating": "A",
+        "waterEfficiency": "high",
+        "materials": "sustainable"
+      }
+    },
+
+    "STUDIO-C": {
+      "id": "STUDIO-C",
+      "name": "Studio Type C - Premium Loft",
+      "description": "High-ceiling loft studio with mezzanine sleeping area",
+      "category": "studio",
+      "marketSegment": "luxury",
+      "dimensions": {
+        "width": 6.0,
+        "depth": 8.0,
+        "ceilingHeight": 4.5,
+        "windowHeight": 3.0
+      },
+      "area": {
+        "gross": 48,
+        "net": 44,
+        "livable": 40,
+        "mezzanine": 12,
+        "balcony": 6,
+        "storage": 3
+      },
+      "rooms": [
+        {
+          "id": "living",
+          "name": "Living Area",
+          "type": "living",
+          "area": 24,
+          "dimensions": { "width": 6.0, "depth": 4.0 },
+          "minWidth": 4.0,
+          "doubleHeight": true,
+          "features": ["floor-to-ceiling-windows"],
+          "finishes": {
+            "floor": "polished-concrete",
+            "wall": "exposed-brick",
+            "ceiling": "exposed-structure"
+          },
+          "windows": [
+            { "type": "curtain-wall", "width": 5.0, "height": 3.0, "sillHeight": 0.0 }
+          ],
+          "electrical": {
+            "outlets": 10,
+            "switches": 4,
+            "dataPoints": 4
+          }
+        },
+        {
+          "id": "mezzanine",
+          "name": "Mezzanine Bedroom",
+          "type": "bedroom",
+          "area": 12,
+          "dimensions": { "width": 4.0, "depth": 3.0 },
+          "level": 1,
+          "floorElevation": 2.4,
+          "ceilingHeight": 2.1,
+          "features": ["open-to-below", "stair-access"],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "furniture": {
+            "bed": { "size": "king", "dimensions": { "width": 1.93, "length": 2.03 } }
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "type": "kitchen",
+          "area": 10,
+          "dimensions": { "width": 2.5, "depth": 4.0 },
+          "features": ["island", "premium-appliances"],
+          "finishes": {
+            "floor": "polished-concrete",
+            "wall": "painted-drywall",
+            "ceiling": "exposed-structure"
+          },
+          "appliances": ["induction-range", "french-door-refrigerator", "dishwasher", "wine-cooler", "microwave-drawer", "sink"],
+          "countertop": { "material": "marble", "length": 6.0 },
+          "island": { "dimensions": { "width": 1.2, "depth": 2.0 }, "seating": 3 }
+        },
+        {
+          "id": "bathroom",
+          "name": "Bathroom",
+          "type": "bathroom",
+          "area": 7,
+          "dimensions": { "width": 2.5, "depth": 2.8 },
+          "features": ["walk-in-shower", "double-vanity", "toilet"],
+          "finishes": {
+            "floor": "large-format-tile",
+            "wall": "large-format-tile",
+            "ceiling": "moisture-resistant"
+          },
+          "fixtures": [
+            { "type": "walk-in-shower", "dimensions": { "width": 1.2, "depth": 1.5 }, "features": ["rain-head", "hand-shower"] },
+            { "type": "toilet", "dimensions": { "width": 0.4, "depth": 0.7 }, "type": "wall-hung" },
+            { "type": "double-vanity", "dimensions": { "width": 1.5, "depth": 0.6 } }
+          ],
+          "ventilation": { "type": "mechanical", "cfm": 80 }
+        },
+        {
+          "id": "entry",
+          "name": "Entry Gallery",
+          "type": "circulation",
+          "area": 4,
+          "dimensions": { "width": 2.0, "depth": 2.0 },
+          "features": ["coat-closet", "bench"],
+          "finishes": {
+            "floor": "polished-concrete",
+            "wall": "painted-drywall",
+            "ceiling": "exposed-structure"
+          }
+        },
+        {
+          "id": "balcony",
+          "name": "Terrace",
+          "type": "outdoor",
+          "area": 6,
+          "dimensions": { "width": 3.0, "depth": 2.0 },
+          "features": ["planter", "outdoor-seating"],
+          "finishes": {
+            "floor": "ipe-decking"
+          }
+        }
+      ],
+      "features": {
+        "bedrooms": 0,
+        "bathrooms": 1,
+        "halfBaths": 0,
+        "mezzanine": {
+          "area": 12,
+          "headroom": 2.1,
+          "access": "open-stair"
+        },
+        "balcony": {
+          "type": "terrace",
+          "area": 6,
+          "depth": 2.0,
+          "railing": "glass"
+        },
+        "storage": {
+          "closets": 2,
+          "totalArea": 3,
+          "hasExternalStorage": true,
+          "externalStorageArea": 5
+        },
+        "laundry": {
+          "type": "in-unit",
+          "inUnit": true,
+          "hookups": true,
+          "fullSize": true,
+          "location": "closet"
+        },
+        "kitchen": {
+          "type": "open",
+          "layout": "island",
+          "length": 4.0,
+          "appliances": ["induction-range", "french-door-refrigerator", "dishwasher", "wine-cooler", "microwave-drawer", "sink"]
+        },
+        "hvac": {
+          "heating": "radiant-floor",
+          "cooling": "central",
+          "ventilation": "hrv"
+        },
+        "parking": {
+          "included": 1,
+          "optional": 1
+        },
+        "smartHome": {
+          "lighting": true,
+          "thermostat": true,
+          "locks": true,
+          "shades": true
+        }
+      },
+      "aspects": ["dual", "corner"],
+      "possibleOrientations": ["N", "S", "E", "W", "NE", "NW", "SE", "SW"],
+      "accessibility": {
+        "level": "standard",
+        "adaptable": false,
+        "notes": "Mezzanine not accessible"
+      },
+      "compliance": {
+        "minRoomArea": true,
+        "minWindowArea": true,
+        "naturalLight": true,
+        "ventilation": true
+      },
+      "economics": {
+        "constructionCostPerSqm": 3000,
+        "totalConstructionCost": 144000,
+        "marketRentPerMonth": 3200,
+        "marketSalePrice": 480000,
+        "pricePerSqm": 10000
+      },
+      "sustainability": {
+        "energyRating": "A+",
+        "waterEfficiency": "high",
+        "materials": "premium-sustainable"
+      }
+    },
+
+    "1BR-A": {
+      "id": "1BR-A",
+      "name": "1-Bedroom Type A - Compact",
+      "description": "Efficient one-bedroom for affordable housing",
+      "category": "1BR",
+      "marketSegment": "affordable",
+      "dimensions": {
+        "width": 6.0,
+        "depth": 7.5,
+        "ceilingHeight": 2.7,
+        "windowHeight": 2.1
+      },
+      "area": {
+        "gross": 45,
+        "net": 41,
+        "livable": 38,
+        "balcony": 0,
+        "storage": 2.5
+      },
+      "rooms": [
+        {
+          "id": "living",
+          "name": "Living Room",
+          "type": "living",
+          "area": 16,
+          "dimensions": { "width": 4.0, "depth": 4.0 },
+          "minWidth": 3.5,
+          "finishes": {
+            "floor": "vinyl-plank",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "casement", "width": 1.5, "height": 1.5, "sillHeight": 0.6 }
+          ],
+          "electrical": {
+            "outlets": 6,
+            "switches": 2,
+            "dataPoints": 2
+          }
+        },
+        {
+          "id": "bedroom",
+          "name": "Bedroom",
+          "type": "bedroom",
+          "area": 12,
+          "dimensions": { "width": 3.0, "depth": 4.0 },
+          "minWidth": 2.7,
+          "features": ["closet"],
+          "finishes": {
+            "floor": "vinyl-plank",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "casement", "width": 1.2, "height": 1.5, "sillHeight": 0.6 }
+          ],
+          "closet": {
+            "type": "reach-in",
+            "width": 1.8,
+            "depth": 0.6
+          },
+          "furniture": {
+            "bed": { "size": "queen", "dimensions": { "width": 1.6, "length": 2.0 } }
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "type": "kitchen",
+          "area": 7,
+          "dimensions": { "width": 2.3, "depth": 3.0 },
+          "features": ["full-appliances"],
+          "finishes": {
+            "floor": "vinyl-plank",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "appliances": ["range", "refrigerator", "dishwasher", "microwave", "sink"],
+          "countertop": { "material": "laminate", "length": 4.0 }
+        },
+        {
+          "id": "bathroom",
+          "name": "Bathroom",
+          "type": "bathroom",
+          "area": 5,
+          "dimensions": { "width": 2.0, "depth": 2.5 },
+          "features": ["tub-shower", "toilet", "vanity"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "ceramic-tile",
+            "ceiling": "moisture-resistant"
+          },
+          "fixtures": [
+            { "type": "tub-shower", "dimensions": { "width": 0.76, "depth": 1.52 } },
+            { "type": "toilet", "dimensions": { "width": 0.4, "depth": 0.7 } },
+            { "type": "vanity", "dimensions": { "width": 0.6, "depth": 0.5 } }
+          ],
+          "ventilation": { "type": "mechanical", "cfm": 50 }
+        },
+        {
+          "id": "entry",
+          "name": "Entry",
+          "type": "circulation",
+          "area": 2.5,
+          "dimensions": { "width": 1.2, "depth": 2.0 },
+          "features": ["coat-closet"],
+          "finishes": {
+            "floor": "vinyl-plank",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          }
+        }
+      ],
+      "features": {
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "halfBaths": 0,
+        "balcony": null,
+        "storage": {
+          "closets": 2,
+          "totalArea": 2.5,
+          "hasExternalStorage": false
+        },
+        "laundry": {
+          "type": "shared",
+          "inUnit": false,
+          "hookups": false
+        },
+        "kitchen": {
+          "type": "galley",
+          "layout": "L-shaped",
+          "length": 4.0,
+          "appliances": ["range", "refrigerator", "dishwasher", "microwave", "sink"]
+        },
+        "hvac": {
+          "heating": "electric-baseboard",
+          "cooling": "window-ac",
+          "ventilation": "natural"
+        },
+        "parking": {
+          "included": 0,
+          "optional": 1
+        }
+      },
+      "aspects": ["single"],
+      "possibleOrientations": ["N", "S", "E", "W"],
+      "accessibility": {
+        "level": "standard",
+        "adaptable": true,
+        "clearances": {
+          "doorway": 0.81,
+          "hallway": 0.91,
+          "turningRadius": 1.5
+        }
+      },
+      "compliance": {
+        "minRoomArea": true,
+        "minWindowArea": true,
+        "naturalLight": true,
+        "ventilation": true
+      },
+      "economics": {
+        "constructionCostPerSqm": 1800,
+        "totalConstructionCost": 81000,
+        "marketRentPerMonth": 1400,
+        "marketSalePrice": 225000,
+        "pricePerSqm": 5000
+      },
+      "sustainability": {
+        "energyRating": "B",
+        "waterEfficiency": "standard",
+        "materials": "conventional"
+      }
+    },
+
+    "1BR-B": {
+      "id": "1BR-B",
+      "name": "1-Bedroom Type B - Standard",
+      "description": "Standard one-bedroom with separate bedroom, balcony, in-unit laundry",
+      "category": "1BR",
+      "marketSegment": "market",
+      "dimensions": {
+        "width": 7.0,
+        "depth": 8.0,
+        "ceilingHeight": 2.7,
+        "windowHeight": 2.1
+      },
+      "area": {
+        "gross": 56,
+        "net": 51,
+        "livable": 47,
+        "balcony": 5,
+        "storage": 3
+      },
+      "rooms": [
+        {
+          "id": "living-dining",
+          "name": "Living/Dining Room",
+          "type": "living",
+          "area": 22,
+          "dimensions": { "width": 5.5, "depth": 4.0 },
+          "minWidth": 3.5,
+          "features": ["dining-area"],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "sliding-door", "width": 1.8, "height": 2.1, "sillHeight": 0.0, "accessTo": "balcony" }
+          ],
+          "electrical": {
+            "outlets": 8,
+            "switches": 3,
+            "dataPoints": 3
+          }
+        },
+        {
+          "id": "bedroom",
+          "name": "Master Bedroom",
+          "type": "bedroom",
+          "area": 14,
+          "dimensions": { "width": 3.5, "depth": 4.0 },
+          "minWidth": 3.0,
+          "features": ["walk-in-closet"],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "casement", "width": 1.5, "height": 1.8, "sillHeight": 0.6 }
+          ],
+          "closet": {
+            "type": "walk-in",
+            "area": 3,
+            "dimensions": { "width": 1.5, "depth": 2.0 }
+          },
+          "furniture": {
+            "bed": { "size": "queen", "dimensions": { "width": 1.6, "length": 2.0 } },
+            "nightstands": 2,
+            "dresser": true
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "type": "kitchen",
+          "area": 9,
+          "dimensions": { "width": 3.0, "depth": 3.0 },
+          "features": ["full-appliances", "breakfast-bar"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "appliances": ["range", "refrigerator", "dishwasher", "microwave", "sink", "range-hood"],
+          "countertop": { "material": "quartz", "length": 5.0 },
+          "breakfastBar": { "length": 1.2, "seating": 2 }
+        },
+        {
+          "id": "bathroom",
+          "name": "Bathroom",
+          "type": "bathroom",
+          "area": 6,
+          "dimensions": { "width": 2.4, "depth": 2.5 },
+          "features": ["tub-shower", "toilet", "vanity", "linen-closet"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "ceramic-tile",
+            "ceiling": "moisture-resistant"
+          },
+          "fixtures": [
+            { "type": "tub-shower", "dimensions": { "width": 0.76, "depth": 1.52 } },
+            { "type": "toilet", "dimensions": { "width": 0.4, "depth": 0.7 } },
+            { "type": "vanity", "dimensions": { "width": 0.9, "depth": 0.55 } }
+          ],
+          "ventilation": { "type": "mechanical", "cfm": 50 }
+        },
+        {
+          "id": "entry",
+          "name": "Entry/Hall",
+          "type": "circulation",
+          "area": 4,
+          "dimensions": { "width": 1.2, "depth": 3.3 },
+          "features": ["coat-closet"],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          }
+        },
+        {
+          "id": "laundry",
+          "name": "Laundry Closet",
+          "type": "utility",
+          "area": 1.5,
+          "dimensions": { "width": 0.75, "depth": 2.0 },
+          "features": ["washer", "dryer", "stackable"],
+          "finishes": {
+            "floor": "vinyl",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          }
+        },
+        {
+          "id": "balcony",
+          "name": "Balcony",
+          "type": "outdoor",
+          "area": 5,
+          "dimensions": { "width": 2.5, "depth": 2.0 },
+          "features": ["railing"],
+          "finishes": {
+            "floor": "concrete-paver"
+          }
+        }
+      ],
+      "features": {
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "halfBaths": 0,
+        "balcony": {
+          "type": "projecting",
+          "area": 5,
+          "depth": 2.0,
+          "railing": "glass"
+        },
+        "storage": {
+          "closets": 3,
+          "totalArea": 5,
+          "hasExternalStorage": true,
+          "externalStorageArea": 4
+        },
+        "laundry": {
+          "type": "in-unit",
+          "inUnit": true,
+          "hookups": true,
+          "stackable": true
+        },
+        "kitchen": {
+          "type": "galley",
+          "layout": "L-shaped",
+          "length": 5.0,
+          "appliances": ["range", "refrigerator", "dishwasher", "microwave", "sink", "range-hood"]
+        },
+        "hvac": {
+          "heating": "forced-air",
+          "cooling": "central",
+          "ventilation": "mechanical"
+        },
+        "parking": {
+          "included": 1,
+          "optional": 0
+        }
+      },
+      "aspects": ["dual"],
+      "possibleOrientations": ["N", "S", "E", "W", "NE", "NW", "SE", "SW"],
+      "accessibility": {
+        "level": "adaptable",
+        "adaptable": true,
+        "clearances": {
+          "doorway": 0.86,
+          "hallway": 1.07,
+          "turningRadius": 1.5
+        }
+      },
+      "compliance": {
+        "minRoomArea": true,
+        "minWindowArea": true,
+        "naturalLight": true,
+        "ventilation": true
+      },
+      "economics": {
+        "constructionCostPerSqm": 2000,
+        "totalConstructionCost": 112000,
+        "marketRentPerMonth": 1900,
+        "marketSalePrice": 340000,
+        "pricePerSqm": 6070
+      },
+      "sustainability": {
+        "energyRating": "A",
+        "waterEfficiency": "high",
+        "materials": "sustainable"
+      }
+    },
+
+    "1BR-C": {
+      "id": "1BR-C",
+      "name": "1-Bedroom Type C - Corner Premium",
+      "description": "Corner one-bedroom with dual aspect, large balcony, premium finishes",
+      "category": "1BR",
+      "marketSegment": "luxury",
+      "dimensions": {
+        "width": 8.0,
+        "depth": 8.5,
+        "ceilingHeight": 2.9,
+        "windowHeight": 2.4
+      },
+      "area": {
+        "gross": 68,
+        "net": 62,
+        "livable": 56,
+        "balcony": 10,
+        "storage": 4
+      },
+      "rooms": [
+        {
+          "id": "living-dining",
+          "name": "Living/Dining Room",
+          "type": "living",
+          "area": 28,
+          "dimensions": { "width": 7.0, "depth": 4.0 },
+          "minWidth": 4.0,
+          "features": ["corner-windows", "dining-area"],
+          "finishes": {
+            "floor": "wide-plank-oak",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "floor-to-ceiling", "width": 3.0, "height": 2.4, "sillHeight": 0.0 },
+            { "type": "floor-to-ceiling", "width": 2.5, "height": 2.4, "sillHeight": 0.0 }
+          ],
+          "electrical": {
+            "outlets": 10,
+            "switches": 4,
+            "dataPoints": 4
+          }
+        },
+        {
+          "id": "bedroom",
+          "name": "Master Bedroom",
+          "type": "bedroom",
+          "area": 16,
+          "dimensions": { "width": 4.0, "depth": 4.0 },
+          "minWidth": 3.5,
+          "features": ["walk-in-closet", "corner-windows"],
+          "finishes": {
+            "floor": "wide-plank-oak",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "floor-to-ceiling", "width": 2.0, "height": 2.4, "sillHeight": 0.0 }
+          ],
+          "closet": {
+            "type": "walk-in",
+            "area": 4,
+            "dimensions": { "width": 2.0, "depth": 2.0 }
+          },
+          "furniture": {
+            "bed": { "size": "king", "dimensions": { "width": 1.93, "length": 2.03 } },
+            "nightstands": 2,
+            "dresser": true,
+            "seating": true
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "type": "kitchen",
+          "area": 12,
+          "dimensions": { "width": 3.0, "depth": 4.0 },
+          "features": ["full-appliances", "island", "wine-storage"],
+          "finishes": {
+            "floor": "large-format-tile",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "appliances": ["induction-range", "french-door-refrigerator", "dishwasher", "microwave-drawer", "wine-cooler", "sink", "range-hood"],
+          "countertop": { "material": "marble", "length": 6.0 },
+          "island": { "dimensions": { "width": 1.0, "depth": 1.5 }, "seating": 2 }
+        },
+        {
+          "id": "bathroom",
+          "name": "En-suite Bathroom",
+          "type": "bathroom",
+          "area": 8,
+          "dimensions": { "width": 2.5, "depth": 3.2 },
+          "features": ["walk-in-shower", "soaking-tub", "double-vanity", "toilet"],
+          "finishes": {
+            "floor": "marble-tile",
+            "wall": "marble-tile",
+            "ceiling": "moisture-resistant"
+          },
+          "fixtures": [
+            { "type": "walk-in-shower", "dimensions": { "width": 1.2, "depth": 1.2 }, "features": ["rain-head", "body-jets"] },
+            { "type": "soaking-tub", "dimensions": { "width": 0.8, "depth": 1.7 } },
+            { "type": "toilet", "dimensions": { "width": 0.4, "depth": 0.7 }, "type": "wall-hung" },
+            { "type": "double-vanity", "dimensions": { "width": 1.5, "depth": 0.6 } }
+          ],
+          "ventilation": { "type": "mechanical", "cfm": 80 },
+          "radiantFloor": true
+        },
+        {
+          "id": "entry",
+          "name": "Entry Gallery",
+          "type": "circulation",
+          "area": 5,
+          "dimensions": { "width": 1.5, "depth": 3.3 },
+          "features": ["coat-closet", "art-wall"],
+          "finishes": {
+            "floor": "wide-plank-oak",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          }
+        },
+        {
+          "id": "laundry",
+          "name": "Laundry Room",
+          "type": "utility",
+          "area": 3,
+          "dimensions": { "width": 1.5, "depth": 2.0 },
+          "features": ["full-size-washer", "full-size-dryer", "utility-sink", "storage"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          }
+        },
+        {
+          "id": "balcony",
+          "name": "Wrap-around Terrace",
+          "type": "outdoor",
+          "area": 10,
+          "dimensions": { "width": 5.0, "depth": 2.0 },
+          "features": ["corner-wrap", "planter", "outdoor-dining"],
+          "finishes": {
+            "floor": "ipe-decking"
+          }
+        }
+      ],
+      "features": {
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "halfBaths": 0,
+        "balcony": {
+          "type": "wrap-around",
+          "area": 10,
+          "depth": 2.0,
+          "railing": "glass",
+          "corner": true
+        },
+        "storage": {
+          "closets": 4,
+          "totalArea": 6,
+          "hasExternalStorage": true,
+          "externalStorageArea": 6
+        },
+        "laundry": {
+          "type": "in-unit",
+          "inUnit": true,
+          "fullSize": true,
+          "utilitySink": true
+        },
+        "kitchen": {
+          "type": "open",
+          "layout": "island",
+          "length": 6.0,
+          "appliances": ["induction-range", "french-door-refrigerator", "dishwasher", "microwave-drawer", "wine-cooler", "sink", "range-hood"]
+        },
+        "hvac": {
+          "heating": "radiant-floor",
+          "cooling": "central",
+          "ventilation": "hrv"
+        },
+        "parking": {
+          "included": 1,
+          "optional": 1
+        },
+        "smartHome": {
+          "lighting": true,
+          "thermostat": true,
+          "locks": true,
+          "shades": true,
+          "audio": true
+        }
+      },
+      "aspects": ["corner"],
+      "possibleOrientations": ["NE", "NW", "SE", "SW"],
+      "accessibility": {
+        "level": "adaptable",
+        "adaptable": true,
+        "clearances": {
+          "doorway": 0.91,
+          "hallway": 1.2,
+          "turningRadius": 1.5
+        }
+      },
+      "compliance": {
+        "minRoomArea": true,
+        "minWindowArea": true,
+        "naturalLight": true,
+        "ventilation": true
+      },
+      "economics": {
+        "constructionCostPerSqm": 2800,
+        "totalConstructionCost": 190400,
+        "marketRentPerMonth": 3500,
+        "marketSalePrice": 550000,
+        "pricePerSqm": 8088
+      },
+      "sustainability": {
+        "energyRating": "A+",
+        "waterEfficiency": "high",
+        "materials": "premium-sustainable"
+      }
+    },
+
+    "1BR-ACC": {
+      "id": "1BR-ACC",
+      "name": "1-Bedroom Accessible",
+      "description": "Fully accessible one-bedroom meeting ADA/universal design standards",
+      "category": "1BR",
+      "marketSegment": "market",
+      "dimensions": {
+        "width": 8.0,
+        "depth": 9.0,
+        "ceilingHeight": 2.7,
+        "windowHeight": 2.1
+      },
+      "area": {
+        "gross": 72,
+        "net": 66,
+        "livable": 60,
+        "balcony": 6,
+        "storage": 4
+      },
+      "rooms": [
+        {
+          "id": "living-dining",
+          "name": "Living/Dining Room",
+          "type": "living",
+          "area": 28,
+          "dimensions": { "width": 7.0, "depth": 4.0 },
+          "minWidth": 4.0,
+          "features": ["wheelchair-clearance"],
+          "finishes": {
+            "floor": "non-slip-vinyl",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "sliding-door", "width": 1.8, "height": 2.1, "sillHeight": 0.0, "accessTo": "balcony", "accessible": true }
+          ],
+          "clearances": {
+            "turningRadius": 1.5,
+            "pathWidth": 1.2
+          }
+        },
+        {
+          "id": "bedroom",
+          "name": "Accessible Bedroom",
+          "type": "bedroom",
+          "area": 18,
+          "dimensions": { "width": 4.5, "depth": 4.0 },
+          "minWidth": 3.5,
+          "features": ["roll-in-closet", "transfer-space"],
+          "finishes": {
+            "floor": "non-slip-vinyl",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "casement", "width": 1.5, "height": 1.8, "sillHeight": 0.6, "accessible": true }
+          ],
+          "closet": {
+            "type": "roll-in",
+            "area": 4,
+            "dimensions": { "width": 2.0, "depth": 2.0 },
+            "features": ["adjustable-rod", "pull-down-rod", "accessible-shelving"]
+          },
+          "clearances": {
+            "bedside": 1.2,
+            "turningRadius": 1.5
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Accessible Kitchen",
+          "type": "kitchen",
+          "area": 12,
+          "dimensions": { "width": 3.0, "depth": 4.0 },
+          "features": ["roll-under-sink", "side-by-side-appliances", "lowered-counters"],
+          "finishes": {
+            "floor": "non-slip-vinyl",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "appliances": [
+            { "type": "range", "accessible": true, "features": ["front-controls"] },
+            { "type": "refrigerator", "accessible": true, "type": "side-by-side" },
+            { "type": "dishwasher", "accessible": true, "features": ["raised"] },
+            { "type": "microwave", "accessible": true, "features": ["countertop"] },
+            { "type": "sink", "accessible": true, "features": ["roll-under", "lever-faucet"] }
+          ],
+          "countertop": {
+            "material": "quartz",
+            "length": 5.0,
+            "height": 0.86,
+            "rollUnderSection": { "length": 0.9, "height": 0.76 }
+          },
+          "clearances": {
+            "turningRadius": 1.5,
+            "approachClearance": 1.2
+          }
+        },
+        {
+          "id": "bathroom",
+          "name": "Roll-in Bathroom",
+          "type": "bathroom",
+          "area": 10,
+          "dimensions": { "width": 2.5, "depth": 4.0 },
+          "features": ["roll-in-shower", "grab-bars", "accessible-vanity", "comfort-height-toilet"],
+          "finishes": {
+            "floor": "non-slip-tile",
+            "wall": "ceramic-tile",
+            "ceiling": "moisture-resistant"
+          },
+          "fixtures": [
+            {
+              "type": "roll-in-shower",
+              "dimensions": { "width": 1.5, "depth": 1.5 },
+              "features": ["fold-down-seat", "grab-bars", "hand-held-shower", "no-threshold"],
+              "accessible": true
+            },
+            {
+              "type": "toilet",
+              "dimensions": { "width": 0.5, "depth": 0.7 },
+              "features": ["comfort-height", "grab-bars", "side-clearance"],
+              "height": 0.48,
+              "sideClearance": 0.9,
+              "accessible": true
+            },
+            {
+              "type": "vanity",
+              "dimensions": { "width": 0.9, "depth": 0.55 },
+              "features": ["roll-under", "lever-faucet", "tilting-mirror"],
+              "height": 0.76,
+              "kneeClearance": 0.68,
+              "accessible": true
+            }
+          ],
+          "clearances": {
+            "turningRadius": 1.5,
+            "showerEntry": 0.9
+          },
+          "ventilation": { "type": "mechanical", "cfm": 80 }
+        },
+        {
+          "id": "entry",
+          "name": "Accessible Entry",
+          "type": "circulation",
+          "area": 6,
+          "dimensions": { "width": 2.0, "depth": 3.0 },
+          "features": ["wide-door", "lever-handle", "lowered-peephole", "accessible-closet"],
+          "finishes": {
+            "floor": "non-slip-vinyl",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "door": {
+            "width": 0.91,
+            "type": "lever-handle",
+            "threshold": "flush",
+            "peepholeHeight": 1.2
+          },
+          "clearances": {
+            "turningRadius": 1.5,
+            "pullSide": 0.6,
+            "pushSide": 0.3
+          }
+        },
+        {
+          "id": "laundry",
+          "name": "Accessible Laundry",
+          "type": "utility",
+          "area": 4,
+          "dimensions": { "width": 2.0, "depth": 2.0 },
+          "features": ["front-load", "side-by-side", "accessible-controls"],
+          "finishes": {
+            "floor": "non-slip-vinyl",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "appliances": [
+            { "type": "washer", "accessible": true, "type": "front-load", "pedestal": true },
+            { "type": "dryer", "accessible": true, "type": "front-load", "pedestal": true }
+          ],
+          "clearances": {
+            "turningRadius": 1.5,
+            "approachClearance": 1.2
+          }
+        },
+        {
+          "id": "balcony",
+          "name": "Accessible Balcony",
+          "type": "outdoor",
+          "area": 6,
+          "dimensions": { "width": 3.0, "depth": 2.0 },
+          "features": ["flush-threshold", "wheelchair-clearance"],
+          "finishes": {
+            "floor": "non-slip-paver"
+          },
+          "clearances": {
+            "turningRadius": 1.5
+          }
+        }
+      ],
+      "features": {
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "halfBaths": 0,
+        "balcony": {
+          "type": "projecting",
+          "area": 6,
+          "depth": 2.0,
+          "railing": "42-inch",
+          "accessible": true,
+          "flushThreshold": true
+        },
+        "storage": {
+          "closets": 3,
+          "totalArea": 6,
+          "hasExternalStorage": true,
+          "externalStorageArea": 4,
+          "accessible": true
+        },
+        "laundry": {
+          "type": "in-unit",
+          "inUnit": true,
+          "frontLoad": true,
+          "accessible": true
+        },
+        "kitchen": {
+          "type": "open",
+          "layout": "U-shaped",
+          "length": 5.0,
+          "accessible": true,
+          "rollUnderSink": true,
+          "loweredCounters": true
+        },
+        "hvac": {
+          "heating": "forced-air",
+          "cooling": "central",
+          "ventilation": "mechanical",
+          "accessibleControls": true,
+          "thermostatHeight": 1.2
+        },
+        "parking": {
+          "included": 1,
+          "accessible": true,
+          "vanAccessible": true
+        },
+        "accessibility": {
+          "full": true,
+          "adaCompliant": true,
+          "universalDesign": true,
+          "visitableByAll": true
+        }
+      },
+      "aspects": ["dual"],
+      "possibleOrientations": ["N", "S", "E", "W", "NE", "NW", "SE", "SW"],
+      "accessibility": {
+        "level": "accessible",
+        "adaCompliant": true,
+        "fairHousingCompliant": true,
+        "clearances": {
+          "doorway": 0.91,
+          "hallway": 1.2,
+          "turningRadius": 1.5,
+          "bedsideClearance": 1.2,
+          "kitchenApproach": 1.2,
+          "bathroomApproach": 1.5
+        },
+        "features": [
+          "zero-threshold-entry",
+          "roll-in-shower",
+          "grab-bars",
+          "lever-handles",
+          "lowered-controls",
+          "roll-under-surfaces",
+          "visual-doorbell",
+          "strobe-alarm"
+        ]
+      },
+      "compliance": {
+        "minRoomArea": true,
+        "minWindowArea": true,
+        "naturalLight": true,
+        "ventilation": true,
+        "adaCompliant": true,
+        "fairHousingType": "A"
+      },
+      "economics": {
+        "constructionCostPerSqm": 2400,
+        "totalConstructionCost": 172800,
+        "marketRentPerMonth": 2200,
+        "marketSalePrice": 400000,
+        "pricePerSqm": 5556
+      },
+      "sustainability": {
+        "energyRating": "A",
+        "waterEfficiency": "high",
+        "materials": "sustainable"
+      }
+    },
+
+    "2BR-A": {
+      "id": "2BR-A",
+      "name": "2-Bedroom Type A - Compact",
+      "description": "Efficient two-bedroom for families, affordable segment",
+      "category": "2BR",
+      "marketSegment": "affordable",
+      "dimensions": {
+        "width": 8.0,
+        "depth": 8.5,
+        "ceilingHeight": 2.7,
+        "windowHeight": 2.1
+      },
+      "area": {
+        "gross": 68,
+        "net": 62,
+        "livable": 57,
+        "balcony": 0,
+        "storage": 4
+      },
+      "rooms": [
+        {
+          "id": "living-dining",
+          "name": "Living/Dining Room",
+          "type": "living",
+          "area": 22,
+          "dimensions": { "width": 5.5, "depth": 4.0 },
+          "minWidth": 3.5,
+          "finishes": {
+            "floor": "vinyl-plank",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          }
+        },
+        {
+          "id": "master-bedroom",
+          "name": "Master Bedroom",
+          "type": "bedroom",
+          "area": 14,
+          "dimensions": { "width": 3.5, "depth": 4.0 },
+          "minWidth": 3.0,
+          "features": ["closet"],
+          "finishes": {
+            "floor": "vinyl-plank",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "closet": {
+            "type": "reach-in",
+            "width": 2.4,
+            "depth": 0.6
+          }
+        },
+        {
+          "id": "bedroom-2",
+          "name": "Bedroom 2",
+          "type": "bedroom",
+          "area": 10,
+          "dimensions": { "width": 2.9, "depth": 3.5 },
+          "minWidth": 2.7,
+          "features": ["closet"],
+          "finishes": {
+            "floor": "vinyl-plank",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "closet": {
+            "type": "reach-in",
+            "width": 1.5,
+            "depth": 0.6
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "type": "kitchen",
+          "area": 8,
+          "dimensions": { "width": 2.5, "depth": 3.2 },
+          "features": ["full-appliances"],
+          "finishes": {
+            "floor": "vinyl-plank",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "appliances": ["range", "refrigerator", "dishwasher", "microwave", "sink"],
+          "countertop": { "material": "laminate", "length": 4.5 }
+        },
+        {
+          "id": "bathroom",
+          "name": "Full Bathroom",
+          "type": "bathroom",
+          "area": 5.5,
+          "dimensions": { "width": 2.2, "depth": 2.5 },
+          "features": ["tub-shower", "toilet", "vanity"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "ceramic-tile",
+            "ceiling": "moisture-resistant"
+          }
+        },
+        {
+          "id": "entry",
+          "name": "Entry/Hall",
+          "type": "circulation",
+          "area": 5,
+          "dimensions": { "width": 1.2, "depth": 4.2 },
+          "features": ["coat-closet"],
+          "finishes": {
+            "floor": "vinyl-plank",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          }
+        }
+      ],
+      "features": {
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "halfBaths": 0,
+        "balcony": null,
+        "storage": {
+          "closets": 3,
+          "totalArea": 4,
+          "hasExternalStorage": false
+        },
+        "laundry": {
+          "type": "shared",
+          "inUnit": false,
+          "hookups": true
+        },
+        "kitchen": {
+          "type": "galley",
+          "layout": "galley",
+          "length": 4.5,
+          "appliances": ["range", "refrigerator", "dishwasher", "microwave", "sink"]
+        },
+        "hvac": {
+          "heating": "electric-baseboard",
+          "cooling": "window-ac",
+          "ventilation": "natural"
+        },
+        "parking": {
+          "included": 0,
+          "optional": 1
+        }
+      },
+      "aspects": ["single", "dual"],
+      "possibleOrientations": ["N", "S", "E", "W"],
+      "accessibility": {
+        "level": "standard",
+        "adaptable": true
+      },
+      "economics": {
+        "constructionCostPerSqm": 1800,
+        "totalConstructionCost": 122400,
+        "marketRentPerMonth": 1800,
+        "marketSalePrice": 300000,
+        "pricePerSqm": 4412
+      }
+    },
+
+    "2BR-B": {
+      "id": "2BR-B",
+      "name": "2-Bedroom Type B - Standard",
+      "description": "Standard two-bedroom with dual aspect, balcony, in-unit laundry",
+      "category": "2BR",
+      "marketSegment": "market",
+      "dimensions": {
+        "width": 9.0,
+        "depth": 9.5,
+        "ceilingHeight": 2.7,
+        "windowHeight": 2.1
+      },
+      "area": {
+        "gross": 85.5,
+        "net": 78,
+        "livable": 71,
+        "balcony": 7,
+        "storage": 5
+      },
+      "rooms": [
+        {
+          "id": "living-dining",
+          "name": "Living/Dining Room",
+          "type": "living",
+          "area": 28,
+          "dimensions": { "width": 7.0, "depth": 4.0 },
+          "minWidth": 4.0,
+          "features": ["dining-area"],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "sliding-door", "width": 2.4, "height": 2.1, "sillHeight": 0.0, "accessTo": "balcony" }
+          ]
+        },
+        {
+          "id": "master-bedroom",
+          "name": "Master Bedroom",
+          "type": "bedroom",
+          "area": 16,
+          "dimensions": { "width": 4.0, "depth": 4.0 },
+          "minWidth": 3.5,
+          "features": ["walk-in-closet", "en-suite"],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "closet": {
+            "type": "walk-in",
+            "area": 4,
+            "dimensions": { "width": 2.0, "depth": 2.0 }
+          },
+          "furniture": {
+            "bed": { "size": "king", "dimensions": { "width": 1.93, "length": 2.03 } }
+          }
+        },
+        {
+          "id": "bedroom-2",
+          "name": "Bedroom 2",
+          "type": "bedroom",
+          "area": 12,
+          "dimensions": { "width": 3.0, "depth": 4.0 },
+          "minWidth": 2.9,
+          "features": ["closet"],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "closet": {
+            "type": "reach-in",
+            "width": 2.0,
+            "depth": 0.6
+          },
+          "furniture": {
+            "bed": { "size": "full", "dimensions": { "width": 1.37, "length": 1.91 } }
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "type": "kitchen",
+          "area": 11,
+          "dimensions": { "width": 2.75, "depth": 4.0 },
+          "features": ["full-appliances", "breakfast-bar"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "appliances": ["range", "refrigerator", "dishwasher", "microwave", "sink", "range-hood"],
+          "countertop": { "material": "quartz", "length": 6.0 },
+          "breakfastBar": { "length": 1.5, "seating": 3 }
+        },
+        {
+          "id": "master-bath",
+          "name": "Master Bathroom",
+          "type": "bathroom",
+          "area": 6,
+          "dimensions": { "width": 2.0, "depth": 3.0 },
+          "features": ["shower", "toilet", "vanity"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "ceramic-tile",
+            "ceiling": "moisture-resistant"
+          },
+          "fixtures": [
+            { "type": "shower", "dimensions": { "width": 0.9, "depth": 1.2 } },
+            { "type": "toilet", "dimensions": { "width": 0.4, "depth": 0.7 } },
+            { "type": "vanity", "dimensions": { "width": 0.9, "depth": 0.55 } }
+          ]
+        },
+        {
+          "id": "bathroom-2",
+          "name": "Bathroom 2",
+          "type": "bathroom",
+          "area": 5,
+          "dimensions": { "width": 2.0, "depth": 2.5 },
+          "features": ["tub-shower", "toilet", "vanity"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "ceramic-tile",
+            "ceiling": "moisture-resistant"
+          }
+        },
+        {
+          "id": "entry-hall",
+          "name": "Entry/Hall",
+          "type": "circulation",
+          "area": 6,
+          "dimensions": { "width": 1.2, "depth": 5.0 },
+          "features": ["coat-closet"],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          }
+        },
+        {
+          "id": "laundry",
+          "name": "Laundry Closet",
+          "type": "utility",
+          "area": 2,
+          "dimensions": { "width": 0.8, "depth": 2.5 },
+          "features": ["stackable-washer-dryer"]
+        },
+        {
+          "id": "balcony",
+          "name": "Balcony",
+          "type": "outdoor",
+          "area": 7,
+          "dimensions": { "width": 3.5, "depth": 2.0 },
+          "features": ["outdoor-dining"],
+          "finishes": {
+            "floor": "concrete-paver"
+          }
+        }
+      ],
+      "features": {
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "halfBaths": 0,
+        "balcony": {
+          "type": "projecting",
+          "area": 7,
+          "depth": 2.0,
+          "railing": "glass"
+        },
+        "storage": {
+          "closets": 4,
+          "totalArea": 7,
+          "hasExternalStorage": true,
+          "externalStorageArea": 5
+        },
+        "laundry": {
+          "type": "in-unit",
+          "inUnit": true,
+          "hookups": true,
+          "stackable": true
+        },
+        "kitchen": {
+          "type": "galley",
+          "layout": "galley",
+          "length": 6.0,
+          "appliances": ["range", "refrigerator", "dishwasher", "microwave", "sink", "range-hood"]
+        },
+        "hvac": {
+          "heating": "forced-air",
+          "cooling": "central",
+          "ventilation": "mechanical"
+        },
+        "parking": {
+          "included": 1,
+          "optional": 1
+        }
+      },
+      "aspects": ["dual"],
+      "possibleOrientations": ["N-S", "E-W", "NE-SW", "NW-SE"],
+      "accessibility": {
+        "level": "adaptable",
+        "adaptable": true
+      },
+      "economics": {
+        "constructionCostPerSqm": 2000,
+        "totalConstructionCost": 171000,
+        "marketRentPerMonth": 2600,
+        "marketSalePrice": 475000,
+        "pricePerSqm": 5556
+      }
+    },
+
+    "2BR-C": {
+      "id": "2BR-C",
+      "name": "2-Bedroom Type C - Corner Premium",
+      "description": "Premium corner two-bedroom with triple aspect, large terrace",
+      "category": "2BR",
+      "marketSegment": "luxury",
+      "dimensions": {
+        "width": 10.0,
+        "depth": 10.5,
+        "ceilingHeight": 2.9,
+        "windowHeight": 2.4
+      },
+      "area": {
+        "gross": 105,
+        "net": 96,
+        "livable": 86,
+        "balcony": 15,
+        "storage": 8
+      },
+      "rooms": [
+        {
+          "id": "living-dining",
+          "name": "Living/Dining Room",
+          "type": "living",
+          "area": 36,
+          "dimensions": { "width": 9.0, "depth": 4.0 },
+          "minWidth": 5.0,
+          "features": ["corner-windows", "dining-area", "floor-to-ceiling"],
+          "finishes": {
+            "floor": "wide-plank-oak",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "floor-to-ceiling", "width": 4.0, "height": 2.4, "sillHeight": 0.0 },
+            { "type": "floor-to-ceiling", "width": 3.0, "height": 2.4, "sillHeight": 0.0 }
+          ]
+        },
+        {
+          "id": "master-bedroom",
+          "name": "Master Suite",
+          "type": "bedroom",
+          "area": 20,
+          "dimensions": { "width": 5.0, "depth": 4.0 },
+          "minWidth": 4.0,
+          "features": ["walk-in-closet", "en-suite", "sitting-area"],
+          "finishes": {
+            "floor": "wide-plank-oak",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "closet": {
+            "type": "walk-in",
+            "area": 6,
+            "dimensions": { "width": 3.0, "depth": 2.0 }
+          },
+          "furniture": {
+            "bed": { "size": "king", "dimensions": { "width": 1.93, "length": 2.03 } },
+            "nightstands": 2,
+            "dresser": true,
+            "sittingArea": true
+          }
+        },
+        {
+          "id": "bedroom-2",
+          "name": "Bedroom 2",
+          "type": "bedroom",
+          "area": 14,
+          "dimensions": { "width": 3.5, "depth": 4.0 },
+          "minWidth": 3.0,
+          "features": ["walk-in-closet"],
+          "finishes": {
+            "floor": "wide-plank-oak",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "closet": {
+            "type": "walk-in",
+            "area": 3,
+            "dimensions": { "width": 1.5, "depth": 2.0 }
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Gourmet Kitchen",
+          "type": "kitchen",
+          "area": 14,
+          "dimensions": { "width": 3.5, "depth": 4.0 },
+          "features": ["island", "premium-appliances", "wine-storage", "walk-in-pantry"],
+          "finishes": {
+            "floor": "large-format-tile",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "appliances": ["induction-range", "french-door-refrigerator", "dishwasher-x2", "microwave-drawer", "wine-cooler", "built-in-coffee", "sink", "prep-sink", "range-hood"],
+          "countertop": { "material": "marble", "length": 8.0 },
+          "island": { "dimensions": { "width": 1.2, "depth": 2.0 }, "seating": 4, "hasSink": true }
+        },
+        {
+          "id": "master-bath",
+          "name": "Master Bathroom",
+          "type": "bathroom",
+          "area": 10,
+          "dimensions": { "width": 2.5, "depth": 4.0 },
+          "features": ["walk-in-shower", "freestanding-tub", "double-vanity", "water-closet"],
+          "finishes": {
+            "floor": "marble-tile",
+            "wall": "marble-tile",
+            "ceiling": "moisture-resistant"
+          },
+          "fixtures": [
+            { "type": "walk-in-shower", "dimensions": { "width": 1.5, "depth": 1.5 }, "features": ["rain-head", "body-jets", "steam"] },
+            { "type": "freestanding-tub", "dimensions": { "width": 0.85, "depth": 1.7 } },
+            { "type": "double-vanity", "dimensions": { "width": 1.8, "depth": 0.6 } },
+            { "type": "water-closet", "dimensions": { "width": 0.9, "depth": 1.2 }, "features": ["bidet", "enclosed"] }
+          ],
+          "radiantFloor": true
+        },
+        {
+          "id": "bathroom-2",
+          "name": "Bathroom 2",
+          "type": "bathroom",
+          "area": 6,
+          "dimensions": { "width": 2.0, "depth": 3.0 },
+          "features": ["tub-shower", "toilet", "vanity"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "ceramic-tile",
+            "ceiling": "moisture-resistant"
+          }
+        },
+        {
+          "id": "entry-gallery",
+          "name": "Entry Gallery",
+          "type": "circulation",
+          "area": 8,
+          "dimensions": { "width": 2.0, "depth": 4.0 },
+          "features": ["coat-closet", "art-lighting"],
+          "finishes": {
+            "floor": "wide-plank-oak",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          }
+        },
+        {
+          "id": "laundry",
+          "name": "Laundry Room",
+          "type": "utility",
+          "area": 4,
+          "dimensions": { "width": 2.0, "depth": 2.0 },
+          "features": ["full-size-washer", "full-size-dryer", "utility-sink", "storage"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          }
+        },
+        {
+          "id": "terrace",
+          "name": "Wrap-around Terrace",
+          "type": "outdoor",
+          "area": 15,
+          "dimensions": { "width": 7.5, "depth": 2.0 },
+          "features": ["corner-wrap", "outdoor-kitchen", "planter", "pergola"],
+          "finishes": {
+            "floor": "ipe-decking"
+          }
+        }
+      ],
+      "features": {
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "halfBaths": 0,
+        "balcony": {
+          "type": "wrap-around-terrace",
+          "area": 15,
+          "depth": 2.0,
+          "railing": "glass",
+          "corner": true,
+          "outdoorKitchen": true
+        },
+        "storage": {
+          "closets": 5,
+          "totalArea": 12,
+          "hasExternalStorage": true,
+          "externalStorageArea": 8
+        },
+        "laundry": {
+          "type": "in-unit",
+          "inUnit": true,
+          "fullSize": true,
+          "utilitySink": true
+        },
+        "kitchen": {
+          "type": "open",
+          "layout": "island",
+          "length": 8.0,
+          "appliances": ["induction-range", "french-door-refrigerator", "dishwasher-x2", "microwave-drawer", "wine-cooler", "built-in-coffee", "sink", "prep-sink", "range-hood"],
+          "walkInPantry": { "area": 2 }
+        },
+        "hvac": {
+          "heating": "radiant-floor",
+          "cooling": "central-zoned",
+          "ventilation": "hrv"
+        },
+        "parking": {
+          "included": 2,
+          "optional": 1
+        },
+        "smartHome": {
+          "lighting": true,
+          "thermostat": true,
+          "locks": true,
+          "shades": true,
+          "audio": true,
+          "security": true
+        }
+      },
+      "aspects": ["corner", "triple"],
+      "possibleOrientations": ["NE", "NW", "SE", "SW"],
+      "accessibility": {
+        "level": "adaptable",
+        "adaptable": true
+      },
+      "economics": {
+        "constructionCostPerSqm": 3000,
+        "totalConstructionCost": 315000,
+        "marketRentPerMonth": 5500,
+        "marketSalePrice": 950000,
+        "pricePerSqm": 9048
+      }
+    },
+
+    "2BR-TH": {
+      "id": "2BR-TH",
+      "name": "2-Bedroom Through Unit",
+      "description": "Through-unit with cross ventilation, dual aspect on opposite facades",
+      "category": "2BR",
+      "marketSegment": "market",
+      "dimensions": {
+        "width": 6.5,
+        "depth": 13.0,
+        "ceilingHeight": 2.7,
+        "windowHeight": 2.1
+      },
+      "area": {
+        "gross": 84.5,
+        "net": 77,
+        "livable": 70,
+        "balcony": 8,
+        "storage": 5
+      },
+      "rooms": [
+        {
+          "id": "living",
+          "name": "Living Room",
+          "type": "living",
+          "area": 20,
+          "dimensions": { "width": 5.0, "depth": 4.0 },
+          "minWidth": 4.0,
+          "features": ["cross-ventilation"],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "sliding-door", "width": 2.0, "height": 2.1, "sillHeight": 0.0, "accessTo": "balcony-front" }
+          ]
+        },
+        {
+          "id": "dining",
+          "name": "Dining Room",
+          "type": "dining",
+          "area": 12,
+          "dimensions": { "width": 3.0, "depth": 4.0 },
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "type": "kitchen",
+          "area": 10,
+          "dimensions": { "width": 2.5, "depth": 4.0 },
+          "features": ["full-appliances"],
+          "finishes": {
+            "floor": "ceramic-tile",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "appliances": ["range", "refrigerator", "dishwasher", "microwave", "sink", "range-hood"],
+          "countertop": { "material": "quartz", "length": 5.5 }
+        },
+        {
+          "id": "master-bedroom",
+          "name": "Master Bedroom",
+          "type": "bedroom",
+          "area": 15,
+          "dimensions": { "width": 3.75, "depth": 4.0 },
+          "minWidth": 3.5,
+          "features": ["walk-in-closet", "en-suite"],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "windows": [
+            { "type": "sliding-door", "width": 1.8, "height": 2.1, "sillHeight": 0.0, "accessTo": "balcony-rear" }
+          ],
+          "closet": {
+            "type": "walk-in",
+            "area": 3.5,
+            "dimensions": { "width": 1.75, "depth": 2.0 }
+          }
+        },
+        {
+          "id": "bedroom-2",
+          "name": "Bedroom 2",
+          "type": "bedroom",
+          "area": 12,
+          "dimensions": { "width": 3.0, "depth": 4.0 },
+          "minWidth": 2.9,
+          "features": ["closet"],
+          "finishes": {
+            "floor": "engineered-hardwood",
+            "wall": "painted-drywall",
+            "ceiling": "painted-drywall"
+          },
+          "closet": {
+            "type": "reach-in",
+            "width": 2.0,
+            "depth": 0.6
+          }
+        },
+        {
+          "id": "master-bath",
+          "name": "En-suite Bathroom",
+          "type": "bathroom",
+          "area": 5.5,
+          "dimensions": { "width": 2.0, "depth": 2.75 },
+          "features": ["shower", "toilet", "vanity"]
+        },
+        {
+          "id": "bathroom-2",
+          "name": "Main Bathroom",
+          "type": "bathroom",
+          "area": 5,
+          "dimensions": { "width": 2.0, "depth": 2.5 },
+          "features": ["tub-shower", "toilet", "vanity"]
+        },
+        {
+          "id": "hall",
+          "name": "Central Hall",
+          "type": "circulation",
+          "area": 8,
+          "dimensions": { "width": 1.2, "depth": 6.7 },
+          "features": ["coat-closet", "linen-closet"]
+        },
+        {
+          "id": "laundry",
+          "name": "Laundry Closet",
+          "type": "utility",
+          "area": 2,
+          "dimensions": { "width": 0.8, "depth": 2.5 }
+        },
+        {
+          "id": "balcony-front",
+          "name": "Front Balcony",
+          "type": "outdoor",
+          "area": 4,
+          "dimensions": { "width": 2.0, "depth": 2.0 }
+        },
+        {
+          "id": "balcony-rear",
+          "name": "Rear Balcony",
+          "type": "outdoor",
+          "area": 4,
+          "dimensions": { "width": 2.0, "depth": 2.0 }
+        }
+      ],
+      "features": {
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "halfBaths": 0,
+        "balcony": {
+          "type": "dual",
+          "totalArea": 8,
+          "front": { "area": 4, "depth": 2.0 },
+          "rear": { "area": 4, "depth": 2.0 }
+        },
+        "crossVentilation": true,
+        "storage": {
+          "closets": 4,
+          "totalArea": 6,
+          "hasExternalStorage": true,
+          "externalStorageArea": 5
+        },
+        "laundry": {
+          "type": "in-unit",
+          "inUnit": true,
+          "stackable": true
+        },
+        "hvac": {
+          "heating": "forced-air",
+          "cooling": "central",
+          "ventilation": "natural-cross"
+        },
+        "parking": {
+          "included": 1,
+          "optional": 1
+        }
+      },
+      "aspects": ["through"],
+      "possibleOrientations": ["N-S", "E-W"],
+      "accessibility": {
+        "level": "adaptable",
+        "adaptable": true
+      },
+      "economics": {
+        "constructionCostPerSqm": 2100,
+        "totalConstructionCost": 177450,
+        "marketRentPerMonth": 2800,
+        "marketSalePrice": 490000,
+        "pricePerSqm": 5799
+      }
+    },
+
+    "3BR-A": {
+      "id": "3BR-A",
+      "name": "3-Bedroom Type A - Standard",
+      "description": "Standard three-bedroom family unit with two bathrooms",
+      "category": "3BR",
+      "marketSegment": "market",
+      "dimensions": {
+        "width": 10.0,
+        "depth": 10.0,
+        "ceilingHeight": 2.7,
+        "windowHeight": 2.1
+      },
+      "area": {
+        "gross": 100,
+        "net": 92,
+        "livable": 84,
+        "balcony": 8,
+        "storage": 6
+      },
+      "rooms": [
+        {
+          "id": "living-dining",
+          "name": "Living/Dining Room",
+          "type": "living",
+          "area": 32,
+          "dimensions": { "width": 8.0, "depth": 4.0 },
+          "minWidth": 4.5
+        },
+        {
+          "id": "master-bedroom",
+          "name": "Master Bedroom",
+          "type": "bedroom",
+          "area": 16,
+          "dimensions": { "width": 4.0, "depth": 4.0 },
+          "minWidth": 3.5,
+          "features": ["walk-in-closet", "en-suite"]
+        },
+        {
+          "id": "bedroom-2",
+          "name": "Bedroom 2",
+          "type": "bedroom",
+          "area": 12,
+          "dimensions": { "width": 3.0, "depth": 4.0 },
+          "minWidth": 2.9
+        },
+        {
+          "id": "bedroom-3",
+          "name": "Bedroom 3",
+          "type": "bedroom",
+          "area": 10,
+          "dimensions": { "width": 2.9, "depth": 3.5 },
+          "minWidth": 2.7
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "type": "kitchen",
+          "area": 12,
+          "dimensions": { "width": 3.0, "depth": 4.0 }
+        },
+        {
+          "id": "master-bath",
+          "name": "Master Bathroom",
+          "type": "bathroom",
+          "area": 6,
+          "dimensions": { "width": 2.0, "depth": 3.0 }
+        },
+        {
+          "id": "bathroom-2",
+          "name": "Main Bathroom",
+          "type": "bathroom",
+          "area": 5,
+          "dimensions": { "width": 2.0, "depth": 2.5 }
+        },
+        {
+          "id": "hall",
+          "name": "Hall",
+          "type": "circulation",
+          "area": 8,
+          "dimensions": { "width": 1.2, "depth": 6.7 }
+        },
+        {
+          "id": "laundry",
+          "name": "Laundry",
+          "type": "utility",
+          "area": 3,
+          "dimensions": { "width": 1.5, "depth": 2.0 }
+        },
+        {
+          "id": "balcony",
+          "name": "Balcony",
+          "type": "outdoor",
+          "area": 8,
+          "dimensions": { "width": 4.0, "depth": 2.0 }
+        }
+      ],
+      "features": {
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "halfBaths": 0,
+        "balcony": {
+          "type": "projecting",
+          "area": 8,
+          "depth": 2.0
+        },
+        "storage": {
+          "closets": 5,
+          "totalArea": 8
+        },
+        "laundry": {
+          "type": "in-unit",
+          "inUnit": true,
+          "fullSize": true
+        },
+        "parking": {
+          "included": 1,
+          "optional": 1
+        }
+      },
+      "aspects": ["dual", "corner"],
+      "possibleOrientations": ["N", "S", "E", "W", "NE", "NW", "SE", "SW"],
+      "economics": {
+        "constructionCostPerSqm": 2000,
+        "totalConstructionCost": 200000,
+        "marketRentPerMonth": 3200,
+        "marketSalePrice": 575000,
+        "pricePerSqm": 5750
+      }
+    },
+
+    "3BR-B": {
+      "id": "3BR-B",
+      "name": "3-Bedroom Type B - Premium Corner",
+      "description": "Premium three-bedroom corner unit with family room and large terrace",
+      "category": "3BR",
+      "marketSegment": "luxury",
+      "dimensions": {
+        "width": 12.0,
+        "depth": 11.0,
+        "ceilingHeight": 2.9,
+        "windowHeight": 2.4
+      },
+      "area": {
+        "gross": 132,
+        "net": 120,
+        "livable": 108,
+        "balcony": 18,
+        "storage": 10
+      },
+      "rooms": [
+        {
+          "id": "living",
+          "name": "Living Room",
+          "type": "living",
+          "area": 30,
+          "dimensions": { "width": 6.0, "depth": 5.0 },
+          "minWidth": 5.0,
+          "features": ["corner-windows", "fireplace"]
+        },
+        {
+          "id": "dining",
+          "name": "Dining Room",
+          "type": "dining",
+          "area": 16,
+          "dimensions": { "width": 4.0, "depth": 4.0 },
+          "features": ["formal"]
+        },
+        {
+          "id": "family",
+          "name": "Family Room",
+          "type": "living",
+          "area": 18,
+          "dimensions": { "width": 4.5, "depth": 4.0 },
+          "features": ["adjacent-to-kitchen", "casual"]
+        },
+        {
+          "id": "master-suite",
+          "name": "Master Suite",
+          "type": "bedroom",
+          "area": 22,
+          "dimensions": { "width": 5.5, "depth": 4.0 },
+          "minWidth": 4.5,
+          "features": ["walk-in-closet", "en-suite", "sitting-area"]
+        },
+        {
+          "id": "bedroom-2",
+          "name": "Bedroom 2",
+          "type": "bedroom",
+          "area": 14,
+          "dimensions": { "width": 3.5, "depth": 4.0 },
+          "minWidth": 3.0
+        },
+        {
+          "id": "bedroom-3",
+          "name": "Bedroom 3",
+          "type": "bedroom",
+          "area": 14,
+          "dimensions": { "width": 3.5, "depth": 4.0 },
+          "minWidth": 3.0
+        },
+        {
+          "id": "kitchen",
+          "name": "Gourmet Kitchen",
+          "type": "kitchen",
+          "area": 16,
+          "dimensions": { "width": 4.0, "depth": 4.0 },
+          "features": ["island", "butler-pantry", "premium-appliances"]
+        },
+        {
+          "id": "master-bath",
+          "name": "Master Bathroom",
+          "type": "bathroom",
+          "area": 12,
+          "dimensions": { "width": 3.0, "depth": 4.0 },
+          "features": ["walk-in-shower", "freestanding-tub", "double-vanity", "water-closet"]
+        },
+        {
+          "id": "bathroom-2",
+          "name": "Jack-and-Jill Bathroom",
+          "type": "bathroom",
+          "area": 7,
+          "dimensions": { "width": 2.8, "depth": 2.5 },
+          "features": ["shared-between-bedrooms"]
+        },
+        {
+          "id": "powder",
+          "name": "Powder Room",
+          "type": "bathroom",
+          "area": 3,
+          "dimensions": { "width": 1.5, "depth": 2.0 },
+          "features": ["guest"]
+        },
+        {
+          "id": "entry-foyer",
+          "name": "Entry Foyer",
+          "type": "circulation",
+          "area": 6,
+          "dimensions": { "width": 2.0, "depth": 3.0 }
+        },
+        {
+          "id": "hall",
+          "name": "Gallery Hall",
+          "type": "circulation",
+          "area": 8,
+          "dimensions": { "width": 1.5, "depth": 5.3 }
+        },
+        {
+          "id": "laundry",
+          "name": "Laundry Room",
+          "type": "utility",
+          "area": 5,
+          "dimensions": { "width": 2.5, "depth": 2.0 },
+          "features": ["full-size", "utility-sink", "folding-area"]
+        },
+        {
+          "id": "terrace",
+          "name": "Wrap-around Terrace",
+          "type": "outdoor",
+          "area": 18,
+          "dimensions": { "width": 9.0, "depth": 2.0 },
+          "features": ["outdoor-kitchen", "dining", "lounge"]
+        }
+      ],
+      "features": {
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "halfBaths": 1,
+        "balcony": {
+          "type": "wrap-around-terrace",
+          "area": 18,
+          "depth": 2.0,
+          "outdoorKitchen": true
+        },
+        "storage": {
+          "closets": 7,
+          "totalArea": 14
+        },
+        "laundry": {
+          "type": "in-unit",
+          "inUnit": true,
+          "fullSize": true,
+          "utilitySink": true
+        },
+        "parking": {
+          "included": 2,
+          "optional": 1
+        },
+        "smartHome": {
+          "full": true
+        }
+      },
+      "aspects": ["corner", "triple"],
+      "possibleOrientations": ["NE", "NW", "SE", "SW"],
+      "economics": {
+        "constructionCostPerSqm": 3000,
+        "totalConstructionCost": 396000,
+        "marketRentPerMonth": 7500,
+        "marketSalePrice": 1350000,
+        "pricePerSqm": 10227
+      }
+    },
+
+    "4BR-A": {
+      "id": "4BR-A",
+      "name": "4-Bedroom Type A - Family",
+      "description": "Large four-bedroom family unit",
+      "category": "4BR",
+      "marketSegment": "luxury",
+      "dimensions": {
+        "width": 14.0,
+        "depth": 12.0,
+        "ceilingHeight": 2.9,
+        "windowHeight": 2.4
+      },
+      "area": {
+        "gross": 168,
+        "net": 154,
+        "livable": 140,
+        "balcony": 20,
+        "storage": 12
+      },
+      "features": {
+        "bedrooms": 4,
+        "bathrooms": 3,
+        "halfBaths": 1,
+        "balcony": {
+          "type": "large-terrace",
+          "area": 20
+        },
+        "storage": {
+          "closets": 8,
+          "totalArea": 16
+        },
+        "laundry": {
+          "type": "in-unit",
+          "fullSize": true,
+          "utilitySink": true
+        },
+        "parking": {
+          "included": 2,
+          "optional": 1
+        }
+      },
+      "aspects": ["corner", "through"],
+      "economics": {
+        "constructionCostPerSqm": 3200,
+        "totalConstructionCost": 537600,
+        "marketRentPerMonth": 9000,
+        "marketSalePrice": 1750000,
+        "pricePerSqm": 10417
+      }
+    },
+
+    "PH-A": {
+      "id": "PH-A",
+      "name": "Penthouse Type A",
+      "description": "Full-floor penthouse with private elevator, rooftop terrace",
+      "category": "penthouse",
+      "marketSegment": "ultra-luxury",
+      "dimensions": {
+        "width": 20.0,
+        "depth": 15.0,
+        "ceilingHeight": 3.2,
+        "windowHeight": 2.8
+      },
+      "area": {
+        "gross": 300,
+        "net": 275,
+        "livable": 250,
+        "balcony": 60,
+        "roofTerrace": 100,
+        "storage": 20
+      },
+      "features": {
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "halfBaths": 1,
+        "balcony": {
+          "type": "wrap-around",
+          "area": 60
+        },
+        "roofTerrace": {
+          "area": 100,
+          "features": ["pool", "outdoor-kitchen", "hot-tub", "pergola"]
+        },
+        "privateElevator": true,
+        "doubleHeight": {
+          "spaces": ["living-room"],
+          "height": 6.4
+        },
+        "parking": {
+          "included": 3,
+          "privateGarage": true
+        },
+        "smartHome": {
+          "full": true,
+          "features": ["lutron", "crestron", "whole-home-audio", "security", "climate-zones"]
+        }
+      },
+      "aspects": ["360-degree"],
+      "economics": {
+        "constructionCostPerSqm": 5000,
+        "totalConstructionCost": 1500000,
+        "marketRentPerMonth": 25000,
+        "marketSalePrice": 5000000,
+        "pricePerSqm": 16667
+      }
+    },
+
+    "PH-DUPLEX": {
+      "id": "PH-DUPLEX",
+      "name": "Duplex Penthouse",
+      "description": "Two-level penthouse with internal staircase, private roof deck",
+      "category": "penthouse",
+      "marketSegment": "ultra-luxury",
+      "dimensions": {
+        "width": 18.0,
+        "depth": 14.0,
+        "ceilingHeight": 3.0,
+        "windowHeight": 2.6
+      },
+      "area": {
+        "gross": 400,
+        "net": 365,
+        "livable": 330,
+        "lowerLevel": 200,
+        "upperLevel": 165,
+        "balcony": 40,
+        "roofDeck": 120,
+        "storage": 25
+      },
+      "levels": [
+        {
+          "level": 0,
+          "name": "Lower Level - Living",
+          "area": 200,
+          "rooms": ["living", "dining", "kitchen", "family", "guest-suite", "powder", "terrace"]
+        },
+        {
+          "level": 1,
+          "name": "Upper Level - Private",
+          "area": 165,
+          "rooms": ["master-suite", "bedroom-2", "bedroom-3", "office", "laundry", "roof-deck"]
+        }
+      ],
+      "features": {
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "halfBaths": 1,
+        "duplex": true,
+        "internalStair": {
+          "type": "sculptural",
+          "material": "steel-and-glass"
+        },
+        "privateElevator": true,
+        "roofDeck": {
+          "area": 120,
+          "features": ["infinity-pool", "outdoor-kitchen", "fire-pit", "landscaped"]
+        },
+        "parking": {
+          "included": 4,
+          "privateGarage": true
+        }
+      },
+      "aspects": ["360-degree"],
+      "economics": {
+        "constructionCostPerSqm": 5500,
+        "totalConstructionCost": 2200000,
+        "marketRentPerMonth": 35000,
+        "marketSalePrice": 8000000,
+        "pricePerSqm": 20000
+      }
+    },
+
+    "RETAIL-A": {
+      "id": "RETAIL-A",
+      "name": "Ground Floor Retail - Small",
+      "description": "Small ground floor retail space",
+      "category": "retail",
+      "marketSegment": "commercial",
+      "dimensions": {
+        "width": 6.0,
+        "depth": 12.0,
+        "ceilingHeight": 4.0,
+        "storefrontHeight": 3.5
+      },
+      "area": {
+        "gross": 72,
+        "net": 65,
+        "salesFloor": 55,
+        "backOfHouse": 10
+      },
+      "features": {
+        "storefront": {
+          "width": 6.0,
+          "height": 3.5,
+          "type": "full-glass"
+        },
+        "backOfHouse": {
+          "office": 4,
+          "storage": 4,
+          "bathroom": 2
+        },
+        "mep": {
+          "electrical": "200A",
+          "hvac": "rooftop-unit",
+          "greaseTrap": false
+        }
+      },
+      "economics": {
+        "constructionCostPerSqm": 1500,
+        "totalConstructionCost": 108000,
+        "marketRentPerSqmPerYear": 400,
+        "annualRent": 28800
+      }
+    },
+
+    "RETAIL-B": {
+      "id": "RETAIL-B",
+      "name": "Ground Floor Retail - Restaurant",
+      "description": "Restaurant-ready retail with grease trap and exhaust",
+      "category": "restaurant",
+      "marketSegment": "commercial",
+      "dimensions": {
+        "width": 10.0,
+        "depth": 15.0,
+        "ceilingHeight": 4.5,
+        "storefrontHeight": 4.0
+      },
+      "area": {
+        "gross": 150,
+        "net": 135,
+        "diningArea": 80,
+        "kitchen": 35,
+        "backOfHouse": 20
+      },
+      "features": {
+        "storefront": {
+          "width": 10.0,
+          "height": 4.0,
+          "type": "operable-glass"
+        },
+        "kitchen": {
+          "area": 35,
+          "type": "full-commercial",
+          "features": ["hood", "ansul", "grease-trap", "walk-in-cooler", "walk-in-freezer"]
+        },
+        "mep": {
+          "electrical": "400A",
+          "gas": true,
+          "hvac": "dedicated-rooftop",
+          "greaseTrap": true,
+          "exhaustCfm": 2000
+        },
+        "seating": {
+          "indoor": 60,
+          "outdoor": 20
+        }
+      },
+      "economics": {
+        "constructionCostPerSqm": 2500,
+        "totalConstructionCost": 375000,
+        "marketRentPerSqmPerYear": 500,
+        "annualRent": 75000
+      }
+    },
+
+    "AMENITY-GYM": {
+      "id": "AMENITY-GYM",
+      "name": "Fitness Center",
+      "description": "Building fitness center with cardio, weights, and studio",
+      "category": "amenity",
+      "marketSegment": "amenity",
+      "dimensions": {
+        "width": 15.0,
+        "depth": 20.0,
+        "ceilingHeight": 3.5
+      },
+      "area": {
+        "gross": 300,
+        "net": 275,
+        "cardio": 80,
+        "weights": 100,
+        "studio": 50,
+        "lockers": 30,
+        "reception": 15
+      },
+      "features": {
+        "cardioEquipment": 20,
+        "weightMachines": 15,
+        "freeWeights": true,
+        "studio": {
+          "area": 50,
+          "features": ["mirrors", "sound-system", "wood-floor"]
+        },
+        "lockers": {
+          "male": 20,
+          "female": 20,
+          "showers": 6,
+          "sauna": true
+        }
+      }
+    },
+
+    "AMENITY-LOUNGE": {
+      "id": "AMENITY-LOUNGE",
+      "name": "Resident Lounge",
+      "description": "Multi-use resident lounge with kitchen and seating areas",
+      "category": "amenity",
+      "marketSegment": "amenity",
+      "dimensions": {
+        "width": 12.0,
+        "depth": 15.0,
+        "ceilingHeight": 3.2
+      },
+      "area": {
+        "gross": 180,
+        "net": 165,
+        "lounge": 100,
+        "kitchen": 25,
+        "privateRoom": 30,
+        "bathroom": 10
+      },
+      "features": {
+        "seating": 40,
+        "kitchen": {
+          "type": "catering",
+          "features": ["refrigerator", "dishwasher", "warming-drawer", "sink"]
+        },
+        "privateRoom": {
+          "capacity": 12,
+          "av": true,
+          "reservable": true
+        },
+        "fireplace": true,
+        "bar": true
+      }
+    },
+
+    "AMENITY-COWORK": {
+      "id": "AMENITY-COWORK",
+      "name": "Coworking Space",
+      "description": "Work-from-home amenity with private offices and hot desks",
+      "category": "amenity",
+      "marketSegment": "amenity",
+      "dimensions": {
+        "width": 15.0,
+        "depth": 12.0,
+        "ceilingHeight": 3.0
+      },
+      "area": {
+        "gross": 180,
+        "net": 165,
+        "openDesk": 60,
+        "privateOffice": 50,
+        "conferenceRoom": 25,
+        "phoneBooths": 15,
+        "lounge": 15
+      },
+      "features": {
+        "hotDesks": 12,
+        "privateOffices": 4,
+        "conferenceRoom": {
+          "capacity": 10,
+          "av": true,
+          "videoConference": true
+        },
+        "phoneBooths": 3,
+        "printing": true,
+        "coffee": true,
+        "highSpeedInternet": true
+      }
+    }
+  },
+  "unitMixes": {
+    "affordable-housing": {
+      "description": "Typical affordable housing unit mix",
+      "mix": {
+        "STUDIO-A": 0.15,
+        "1BR-A": 0.35,
+        "2BR-A": 0.35,
+        "3BR-A": 0.15
+      }
+    },
+    "market-rate-rental": {
+      "description": "Typical market-rate rental building",
+      "mix": {
+        "STUDIO-B": 0.20,
+        "1BR-B": 0.35,
+        "2BR-B": 0.30,
+        "3BR-A": 0.15
+      }
+    },
+    "luxury-condo": {
+      "description": "Luxury condominium building",
+      "mix": {
+        "1BR-C": 0.15,
+        "2BR-C": 0.35,
+        "3BR-B": 0.30,
+        "4BR-A": 0.15,
+        "PH-A": 0.05
+      }
+    },
+    "mixed-income": {
+      "description": "80/20 mixed-income development",
+      "mix": {
+        "STUDIO-A": 0.05,
+        "1BR-A": 0.10,
+        "2BR-A": 0.05,
+        "STUDIO-B": 0.15,
+        "1BR-B": 0.30,
+        "2BR-B": 0.25,
+        "3BR-A": 0.10
+      }
+    }
+  }
+}

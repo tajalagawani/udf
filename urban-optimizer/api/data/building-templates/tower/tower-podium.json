@@ -1,0 +1,37 @@
+{
+  "id": "tower-podium",
+  "name": "Tower on Podium",
+  "category": "tower",
+  "description": "High-rise tower above retail/parking podium. Premium mixed-use urban development.",
+  "applicability": {
+    "minArea": 5000,
+    "maxArea": 20000,
+    "aspectRatio": { "min": 0.6, "max": 1.8 },
+    "parcelTypes": ["TypeII", "TypeL", "TypeU", "TypeO"],
+    "minFar": 6.0,
+    "maxFar": 18.0
+  },
+  "massing": {
+    "baseTypology": "Point",
+    "wingRatios": [1.0],
+    "depthOptions": [20, 22, 24],
+    "floors": { "min": 15, "max": 35 }
+  },
+  "parking": {
+    "strategy": "podium",
+    "ratio": 0.7,
+    "levels": 3,
+    "location": "below",
+    "efficiency": 0.80
+  },
+  "unitMix": {
+    "studio": 0.08,
+    "1BR": 0.32,
+    "2BR": 0.42,
+    "3BR": 0.18
+  },
+  "construction": {
+    "type": "TypeI",
+    "podiumFloors": 4
+  }
+}

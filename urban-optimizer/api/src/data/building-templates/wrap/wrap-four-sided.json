@@ -1,0 +1,45 @@
+{
+  "id": "wrap-four-sided",
+  "name": "Four-Sided Wrap (Texas Donut)",
+  "category": "wrap",
+  "description": "Full perimeter building with central parking structure. Classic urban courtyard design.",
+  "applicability": {
+    "minArea": 8000,
+    "maxArea": 25000,
+    "aspectRatio": { "min": 0.6, "max": 1.7 },
+    "parcelTypes": ["TypeU", "TypeO"],
+    "minWidth": 70,
+    "minFar": 3.5,
+    "maxFar": 7.0
+  },
+  "massing": {
+    "baseTypology": "O",
+    "wingRatios": [1.0],
+    "depthOptions": [16, 18, 20],
+    "courtyard": {
+      "minRatio": 0.30,
+      "maxRatio": 0.40,
+      "minWidth": 40,
+      "minDepth": 40
+    },
+    "floors": { "min": 5, "max": 7 }
+  },
+  "parking": {
+    "strategy": "wrapped",
+    "ratio": 1.0,
+    "levels": 4,
+    "location": "internal",
+    "efficiency": 0.85
+  },
+  "unitMix": {
+    "studio": 0.15,
+    "1BR": 0.40,
+    "2BR": 0.35,
+    "3BR": 0.10
+  },
+  "construction": {
+    "type": "TypeIA",
+    "podiumFloors": 1,
+    "maxWoodFloors": 5
+  }
+}

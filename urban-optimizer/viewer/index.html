@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Urban Optimizer - 3D Viewer</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viewer-canvas"></canvas>
+
+      <!-- Top Toolbar -->
+      <div id="toolbar">
+        <div class="toolbar-group">
+          <button id="btn-select" class="tool-btn active" title="Select (V)">
+            <span class="icon">&#9654;</span>
+          </button>
+          <button id="btn-draw" class="tool-btn" title="Draw Parcel (P)">
+            <span class="icon">&#9998;</span>
+          </button>
+          <button id="btn-edit" class="tool-btn" title="Edit Building (E)">
+            <span class="icon">&#9881;</span>
+          </button>
+        </div>
+        <div class="toolbar-divider"></div>
+        <div class="toolbar-group">
+          <button id="btn-translate" class="tool-btn" title="Move (G)">
+            <span class="icon">&#8644;</span>
+          </button>
+          <button id="btn-rotate" class="tool-btn" title="Rotate (R)">
+            <span class="icon">&#8635;</span>
+          </button>
+          <button id="btn-scale" class="tool-btn" title="Scale (S)">
+            <span class="icon">&#8596;</span>
+          </button>
+        </div>
+        <div class="toolbar-divider"></div>
+        <div class="toolbar-group">
+          <button id="btn-undo" class="tool-btn" title="Undo (Ctrl+Z)">
+            <span class="icon">&#8630;</span>
+          </button>
+          <button id="btn-redo" class="tool-btn" title="Redo (Ctrl+Y)">
+            <span class="icon">&#8631;</span>
+          </button>
+        </div>
+        <div class="toolbar-spacer"></div>
+        <div class="toolbar-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="chk-grid" checked />
+            Grid
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chk-dimensions" checked />
+            Dimensions
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chk-metrics" checked />
+            Metrics
+          </label>
+        </div>
+      </div>
+
+      <!-- Metrics Panel -->
+      <div id="metrics-panel">
+        <h3>Project Metrics</h3>
+        <div class="metric-row">
+          <span class="metric-label">Site Area</span>
+          <span id="metric-area" class="metric-value">— m²</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">GFA</span>
+          <span id="metric-gfa" class="metric-value">— m²</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">FAR</span>
+          <span id="metric-far" class="metric-value">—</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">SCR</span>
+          <span id="metric-scr" class="metric-value">—</span>
+        </div>
+        <hr />
+        <div class="metric-row">
+          <span class="metric-label">Total Units</span>
+          <span id="metric-units" class="metric-value highlight">0</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Floors</span>
+          <span id="metric-floors" class="metric-value">0</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Parking</span>
+          <span id="metric-parking" class="metric-value">0</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Efficiency</span>
+          <span id="metric-efficiency" class="metric-value">—</span>
+        </div>
+        <hr />
+        <h4>Unit Mix</h4>
+        <div id="unit-mix-container">
+          <div class="metric-row muted">
+            <span class="metric-label">Loading...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Bar -->
+      <div id="status-bar">
+        <span id="status-mode">Select Mode</span>
+        <span id="status-coords"></span>
+        <span id="status-optimization"></span>
+        <span id="status-fps"></span>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div id="loading-overlay">
+        <div class="loader"></div>
+        <span>Optimizing...</span>
+      </div>
+
+      <!-- Tooltip -->
+      <div id="tooltip"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

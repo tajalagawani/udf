@@ -1,0 +1,36 @@
+{
+  "id": "tower-transit",
+  "name": "Transit-Oriented Tower",
+  "category": "tower",
+  "description": "High-density tower near transit with minimal parking. Maximum units per site.",
+  "applicability": {
+    "minArea": 3000,
+    "maxArea": 15000,
+    "aspectRatio": { "min": 0.6, "max": 1.8 },
+    "parcelTypes": ["TypeI", "TypeII", "TypeL", "TypeU", "TypeO"],
+    "minFar": 8.0,
+    "maxFar": 25.0
+  },
+  "massing": {
+    "baseTypology": "Point",
+    "wingRatios": [1.0],
+    "depthOptions": [20, 22, 24],
+    "floors": { "min": 15, "max": 40 }
+  },
+  "parking": {
+    "strategy": "underground",
+    "ratio": 0.3,
+    "levels": 1,
+    "location": "below"
+  },
+  "unitMix": {
+    "studio": 0.20,
+    "1BR": 0.45,
+    "2BR": 0.30,
+    "3BR": 0.05
+  },
+  "construction": {
+    "type": "TypeI",
+    "podiumFloors": 0
+  }
+}

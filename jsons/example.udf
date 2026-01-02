@@ -1,0 +1,1374 @@
+{
+  "version": "3.0.0",
+  "lod": {
+    "current": 300,
+    "supported": [100, 200, 300]
+  },
+  "references": {
+    "materials": "./materials-library.json",
+    "assemblies": "./assemblies-library.json"
+  },
+  "project": {
+    "id": "mixed-use-tower-001",
+    "name": "Harbor Point Tower",
+    "description": "A 45-story mixed-use development featuring luxury residential units, Class A office space, ground-floor retail, and a boutique hotel.",
+    "type": "mixed_use",
+    "status": "design_development",
+    "client": "Harbor Development Group",
+    "architect": "Urban Studio Architects",
+    "created": "2024-06-15T10:00:00Z",
+    "modified": "2024-12-20T15:30:00Z"
+  },
+  "location": {
+    "address": {
+      "street": "100 Harbor Boulevard",
+      "city": "San Francisco",
+      "state": "CA",
+      "country": "USA",
+      "postalCode": "94111"
+    },
+    "coordinates": [-122.3894, 37.7949],
+    "elevation": 2.5,
+    "timezone": "America/Los_Angeles",
+    "coordinateSystem": {
+      "type": "WGS84",
+      "epsg": 4326
+    },
+    "climate": {
+      "zone": "3C",
+      "annualRainfall": 508,
+      "avgTemperature": 14.5,
+      "heatingDegreeDays": 1650,
+      "coolingDegreeDays": 150
+    }
+  },
+  "site": {
+    "id": "site-001",
+    "name": "Harbor Point Site",
+    "area": 8500,
+    "geometry": {
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [[[-60, -40], [60, -40], [60, 40], [-60, 40], [-60, -40]]]
+      }
+    },
+    "terrain": {
+      "type": "flat",
+      "slope": 0.5,
+      "soilType": "clay"
+    },
+    "setbacks": {
+      "front": 3,
+      "rear": 5,
+      "left": 3,
+      "right": 3
+    },
+    "zoning": {
+      "code": "C-3-O(SD)",
+      "maxHeight": 180,
+      "maxFar": 9.0,
+      "maxCoverage": 0.85
+    },
+    "utilities": {
+      "water": true,
+      "sewer": true,
+      "gas": true,
+      "electric": true,
+      "telecom": true
+    },
+    "access": {
+      "vehicular": [
+        {
+          "id": "entry-main",
+          "location": { "type": "Point", "coordinates": [0, -40] },
+          "width": 8,
+          "type": "driveway"
+        }
+      ],
+      "pedestrian": [
+        {
+          "id": "entry-lobby",
+          "location": { "type": "Point", "coordinates": [-20, -40] },
+          "width": 4,
+          "type": "entrance"
+        },
+        {
+          "id": "entry-retail",
+          "location": { "type": "Point", "coordinates": [20, -40] },
+          "width": 3,
+          "type": "entrance"
+        }
+      ]
+    }
+  },
+  "parcels": [
+    {
+      "id": "parcel-001",
+      "name": "Main Development Parcel",
+      "geometry": {
+        "boundary": {
+          "type": "Polygon",
+          "coordinates": [[[-55, -35], [55, -35], [55, 35], [-55, 35], [-55, -35]]]
+        }
+      },
+      "area": 7700,
+      "zoning": "C-3-O(SD)",
+      "far": 9.0,
+      "maxHeight": 180,
+      "owner": "Harbor Development Group"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "tower-001",
+      "name": "Harbor Point Tower",
+      "parcelId": "parcel-001",
+      "classification": {
+        "typology": "mixed_use",
+        "pricePoint": "luxury",
+        "occupancyType": "R-2/B/M",
+        "constructionType": "Type I-A"
+      },
+      "geometry": {
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [[[-35, -30], [35, -30], [35, 30], [-35, 30], [-35, -30]]]
+        },
+        "height": 180,
+        "rotation": 0
+      },
+      "floors": {
+        "belowGrade": 3,
+        "aboveGrade": 45,
+        "levels": [
+          {
+            "level": -3,
+            "name": "Parking P3",
+            "elevation": -9.0,
+            "height": 3.0,
+            "usage": "parking",
+            "gfa": 2000
+          },
+          {
+            "level": -2,
+            "name": "Parking P2",
+            "elevation": -6.0,
+            "height": 3.0,
+            "usage": "parking",
+            "gfa": 2000
+          },
+          {
+            "level": -1,
+            "name": "Parking P1",
+            "elevation": -3.0,
+            "height": 3.0,
+            "usage": "parking",
+            "gfa": 2000
+          },
+          {
+            "level": 0,
+            "name": "Ground Floor",
+            "elevation": 0,
+            "height": 5.5,
+            "usage": "retail",
+            "gfa": 1800,
+
+            "lod200": {
+              "floorAssembly": "FLOOR-RETAIL-TYP",
+              "ceilingAssembly": "CEIL-GYP-FLAT",
+              "ceilingHeight": 4.5,
+              "exteriorWalls": "WALL-EXT-CW-01"
+            },
+
+            "lod300": {
+              "rooms": [
+                {
+                  "id": "lobby",
+                  "name": "Main Lobby",
+                  "area": 400,
+                  "usage": "lobby",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-20, -30], [0, -30], [0, -10], [-20, -10], [-20, -30]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-TERRAZZO",
+                    "ceiling": "CEIL-GYP-FLAT",
+                    "walls": "WALL-INT-STD"
+                  },
+                  "requirements": {
+                    "lighting": 300,
+                    "hvac": "lobby_unit"
+                  }
+                },
+                {
+                  "id": "retail-1",
+                  "name": "Retail Space A",
+                  "area": 600,
+                  "usage": "retail",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[0, -30], [25, -30], [25, -10], [0, -10], [0, -30]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-CONCRETE-POLISH",
+                    "ceiling": "CEIL-OPEN",
+                    "walls": "WALL-INT-STD"
+                  },
+                  "requirements": {
+                    "lighting": 500,
+                    "power": 25
+                  }
+                },
+                {
+                  "id": "retail-2",
+                  "name": "Retail Space B",
+                  "area": 500,
+                  "usage": "retail",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-35, -10], [-10, -10], [-10, 15], [-35, 15], [-35, -10]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-CONCRETE-POLISH",
+                    "ceiling": "CEIL-OPEN",
+                    "walls": "WALL-INT-STD"
+                  }
+                },
+                {
+                  "id": "boh",
+                  "name": "Back of House",
+                  "area": 300,
+                  "usage": "service",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[15, 15], [35, 15], [35, 30], [15, 30], [15, 15]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-EPOXY-FLOOR",
+                    "ceiling": "CEIL-OPEN",
+                    "walls": "WALL-INT-1HR"
+                  }
+                }
+              ],
+
+              "walls": [
+                {
+                  "id": "wall-lobby-retail",
+                  "assembly": "WALL-INT-STD",
+                  "geometry": { "type": "LineString", "coordinates": [[0, -30], [0, -10]] },
+                  "height": 4.5,
+                  "doors": ["door-001"]
+                },
+                {
+                  "id": "wall-boh",
+                  "assembly": "WALL-INT-1HR",
+                  "geometry": { "type": "LineString", "coordinates": [[15, 15], [35, 15]] },
+                  "height": 4.5,
+                  "fireRated": true,
+                  "doors": ["door-002"]
+                }
+              ],
+
+              "doors": [
+                {
+                  "id": "door-001",
+                  "type": "DOOR-STOREFRONT",
+                  "wallId": "wall-lobby-retail",
+                  "position": 0.5,
+                  "width": 1.8,
+                  "height": 2.4
+                },
+                {
+                  "id": "door-002",
+                  "type": "DOOR-HM-90MIN",
+                  "wallId": "wall-boh",
+                  "position": 0.3,
+                  "width": 1.0,
+                  "height": 2.1,
+                  "hardware": {
+                    "closer": true,
+                    "panicHardware": false
+                  }
+                },
+                {
+                  "id": "door-main-entry",
+                  "type": "DOOR-REVOLVING",
+                  "facade": "south",
+                  "position": { "x": 0, "y": -30 },
+                  "diameter": 3.0,
+                  "height": 2.4
+                }
+              ]
+            }
+          },
+          {
+            "level": 1,
+            "name": "Level 2 - Retail Mezzanine",
+            "elevation": 5.5,
+            "height": 4.5,
+            "usage": "retail",
+            "gfa": 1600
+          },
+          {
+            "level": 2,
+            "name": "Level 3 - Fitness Amenity",
+            "elevation": 10.0,
+            "height": 4.0,
+            "usage": "amenity",
+            "gfa": 1800,
+            "rooms": [
+              { "id": "fitness", "name": "Fitness Center", "area": 500, "usage": "gym" },
+              { "id": "pool", "name": "Pool Area", "area": 400, "usage": "pool" },
+              { "id": "lounge", "name": "Resident Lounge", "area": 600, "usage": "lounge" }
+            ]
+          },
+          {
+            "level": 3,
+            "name": "Level 4-15 Office (Typical)",
+            "elevation": 14.0,
+            "height": 3.8,
+            "usage": "office",
+            "gfa": 1700,
+            "repeatCount": 12,
+
+            "lod200": {
+              "floorAssembly": "FLOOR-OFFICE-TYP",
+              "ceilingAssembly": "CEIL-ACT-STD",
+              "ceilingHeight": 2.7,
+              "plenumHeight": 0.35,
+              "raisedFloor": true,
+              "raisedFloorHeight": 0.15,
+              "exteriorWalls": "WALL-EXT-CW-01"
+            },
+
+            "lod300": {
+              "rooms": [
+                {
+                  "id": "open-office",
+                  "name": "Open Office",
+                  "area": 1200,
+                  "usage": "open_office",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-30, -25], [25, -25], [25, 20], [-30, 20], [-30, -25]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-CARPET-TILE",
+                    "ceiling": "CEIL-ACT-STD",
+                    "walls": "WALL-INT-STD"
+                  },
+                  "requirements": {
+                    "lighting": 500,
+                    "power": 15,
+                    "data": 2
+                  },
+                  "workstations": 48
+                },
+                {
+                  "id": "conf-A",
+                  "name": "Conference Room A",
+                  "area": 40,
+                  "usage": "conference",
+                  "occupancy": 12,
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[25, -25], [35, -25], [35, -15], [25, -15], [25, -25]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-CARPET-TILE",
+                    "ceiling": "CEIL-ACT-PREMIUM",
+                    "walls": "WALL-INT-ACOUSTIC"
+                  },
+                  "requirements": {
+                    "lighting": 400,
+                    "av": true,
+                    "acousticPrivacy": "high"
+                  }
+                },
+                {
+                  "id": "conf-B",
+                  "name": "Conference Room B",
+                  "area": 25,
+                  "usage": "conference",
+                  "occupancy": 8,
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[25, -15], [35, -15], [35, -5], [25, -5], [25, -15]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-CARPET-TILE",
+                    "ceiling": "CEIL-ACT-PREMIUM",
+                    "walls": "WALL-INT-ACOUSTIC"
+                  }
+                },
+                {
+                  "id": "break-room",
+                  "name": "Break Room",
+                  "area": 60,
+                  "usage": "break_room",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[25, 10], [35, 10], [35, 25], [25, 25], [25, 10]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-LVT",
+                    "ceiling": "CEIL-ACT-STD",
+                    "walls": "WALL-INT-STD"
+                  },
+                  "equipment": ["sink", "refrigerator", "microwave", "dishwasher"]
+                },
+                {
+                  "id": "restroom-m",
+                  "name": "Men's Restroom",
+                  "area": 35,
+                  "usage": "restroom",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-35, 20], [-30, 20], [-30, 30], [-35, 30], [-35, 20]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-PORCELAIN-TILE",
+                    "ceiling": "CEIL-GYP-FLAT",
+                    "walls": "WALL-INT-WET"
+                  },
+                  "fixtures": {
+                    "wc": 2,
+                    "urinal": 2,
+                    "lavatory": 2
+                  }
+                },
+                {
+                  "id": "restroom-w",
+                  "name": "Women's Restroom",
+                  "area": 40,
+                  "usage": "restroom",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-35, 10], [-30, 10], [-30, 20], [-35, 20], [-35, 10]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-PORCELAIN-TILE",
+                    "ceiling": "CEIL-GYP-FLAT",
+                    "walls": "WALL-INT-WET"
+                  },
+                  "fixtures": {
+                    "wc": 4,
+                    "lavatory": 3
+                  }
+                }
+              ],
+
+              "walls": [
+                {
+                  "id": "wall-conf-A",
+                  "assembly": "WALL-INT-ACOUSTIC",
+                  "geometry": { "type": "LineString", "coordinates": [[25, -25], [25, -5]] },
+                  "height": 2.7,
+                  "toStructure": false,
+                  "doors": ["door-conf-A", "door-conf-B"]
+                },
+                {
+                  "id": "wall-restrooms",
+                  "assembly": "WALL-INT-WET",
+                  "geometry": { "type": "LineString", "coordinates": [[-30, 10], [-30, 30]] },
+                  "height": 2.7,
+                  "doors": ["door-restroom-m", "door-restroom-w"]
+                }
+              ],
+
+              "doors": [
+                {
+                  "id": "door-conf-A",
+                  "type": "DOOR-WOOD-SOLID",
+                  "wallId": "wall-conf-A",
+                  "position": 0.3,
+                  "width": 0.9,
+                  "height": 2.1,
+                  "glazing": { "type": "sidelite", "width": 0.3 }
+                },
+                {
+                  "id": "door-conf-B",
+                  "type": "DOOR-WOOD-SOLID",
+                  "wallId": "wall-conf-A",
+                  "position": 0.7,
+                  "width": 0.9,
+                  "height": 2.1
+                },
+                {
+                  "id": "door-restroom-m",
+                  "type": "DOOR-WOOD-SOLID",
+                  "wallId": "wall-restrooms",
+                  "position": 0.75,
+                  "width": 0.9,
+                  "height": 2.1
+                },
+                {
+                  "id": "door-restroom-w",
+                  "type": "DOOR-WOOD-SOLID",
+                  "wallId": "wall-restrooms",
+                  "position": 0.4,
+                  "width": 0.9,
+                  "height": 2.1
+                }
+              ]
+            }
+          },
+          {
+            "level": 15,
+            "name": "Level 16-18 Hotel (Typical)",
+            "elevation": 59.6,
+            "height": 3.5,
+            "usage": "hotel",
+            "gfa": 1600,
+            "repeatCount": 3
+          },
+          {
+            "level": 18,
+            "name": "Level 19 - Sky Lobby",
+            "elevation": 70.1,
+            "height": 5.0,
+            "usage": "amenity",
+            "gfa": 1700
+          },
+          {
+            "level": 19,
+            "name": "Level 20-42 Residential (Typical)",
+            "elevation": 75.1,
+            "height": 3.2,
+            "usage": "residential",
+            "gfa": 1500,
+            "repeatCount": 23
+          },
+          {
+            "level": 42,
+            "name": "Level 43-44 Penthouse",
+            "elevation": 148.7,
+            "height": 4.0,
+            "usage": "residential",
+            "gfa": 1400,
+            "repeatCount": 2
+          },
+          {
+            "level": 44,
+            "name": "Level 45 - Rooftop",
+            "elevation": 156.7,
+            "height": 5.3,
+            "usage": "mechanical",
+            "gfa": 1200
+          }
+        ]
+      },
+      "facade": {
+        "type": "curtain_wall",
+        "sides": {
+          "north": { "type": "curtain_wall" },
+          "south": { "type": "curtain_wall" },
+          "east": { "type": "curtain_wall" },
+          "west": { "type": "curtain_wall" }
+        },
+        "materials": {
+          "primary": {
+            "type": "glass",
+            "name": "Blue Crystal Glass",
+            "color": "#0066FF",
+            "uValue": 0.9,
+            "solarHeatGain": 0.25,
+            "visibleTransmittance": 0.65
+          },
+          "secondary": {
+            "type": "metal",
+            "name": "Brushed Aluminum",
+            "color": "#C0C0C0",
+            "finish": "brushed"
+          },
+          "accent": {
+            "type": "metal",
+            "name": "Champagne Bronze",
+            "color": "#C9A962",
+            "finish": "anodized"
+          }
+        },
+        "windows": {
+          "style": "floor_to_ceiling",
+          "width": 1.5,
+          "height": 2.8,
+          "sillHeight": 0.1,
+          "frame": {
+            "material": "aluminum",
+            "color": "#333333",
+            "width": 0.05
+          },
+          "glass": {
+            "type": "triple_low_e",
+            "tint": "light_blue",
+            "reflectivity": 0.15
+          },
+          "shading": {
+            "type": "internal_blinds",
+            "automated": true
+          }
+        },
+        "windowPattern": {
+          "horizontalSpacing": 1.8,
+          "verticalSpacing": 3.2,
+          "offset": 0.3
+        },
+        "curtainWall": {
+          "mullionWidth": 0.075,
+          "mullionDepth": 0.15,
+          "mullionColor": "#2C3E50",
+          "transomHeight": 0.8,
+          "spandrelHeight": 0.4,
+          "spandrelMaterial": {
+            "type": "glass",
+            "name": "Shadow Box Spandrel",
+            "color": "#1A1A2E",
+            "opacity": 1.0
+          },
+          "visionGlassRatio": 0.75
+        },
+        "doors": {
+          "main": {
+            "type": "revolving",
+            "width": 3.0,
+            "height": 3.5,
+            "material": "glass_aluminum",
+            "count": 2,
+            "location": { "side": "south", "position": 0.5 }
+          },
+          "retail": [
+            {
+              "type": "storefront",
+              "width": 2.0,
+              "height": 3.0,
+              "material": "glass_aluminum",
+              "count": 4,
+              "location": { "side": "south", "position": 0.2 }
+            }
+          ],
+          "service": {
+            "type": "solid",
+            "width": 1.8,
+            "height": 2.4,
+            "material": "steel",
+            "count": 2,
+            "location": { "side": "east", "position": 0.9 }
+          }
+        },
+        "groundFloor": {
+          "height": 5.5,
+          "treatment": "storefront",
+          "storefrontHeight": 4.0,
+          "bulkheadHeight": 0.6,
+          "signageBand": 0.9,
+          "canopy": {
+            "type": "glass_steel",
+            "depth": 2.5,
+            "height": 4.5
+          }
+        },
+        "parapet": {
+          "height": 1.2,
+          "material": {
+            "type": "metal",
+            "name": "Aluminum Cladding",
+            "color": "#333333"
+          },
+          "coping": "metal"
+        },
+        "balconies": {
+          "type": "juliet",
+          "width": 3.0,
+          "depth": 0.15,
+          "railing": {
+            "type": "glass",
+            "height": 1.1,
+            "material": "tempered_glass"
+          },
+          "floors": "residential",
+          "spacing": 2
+        },
+        "louvers": [
+          {
+            "location": "mechanical",
+            "width": 2.0,
+            "height": 1.5,
+            "material": "aluminum",
+            "color": "#666666"
+          }
+        ],
+        "signage": [
+          {
+            "type": "channel_letters",
+            "text": "HARBOR POINT",
+            "location": { "side": "south", "elevation": 4.0 },
+            "size": { "width": 8, "height": 0.6 },
+            "illuminated": true
+          }
+        ]
+      },
+      "structure": {
+        "system": "concrete_core_outrigger",
+        "foundation": "mat_with_piles",
+        "grid": {
+          "xSpacing": 10,
+          "ySpacing": 10,
+          "gridLines": {
+            "x": ["A", "B", "C", "D", "E", "F"],
+            "y": ["1", "2", "3", "4", "5"]
+          }
+        },
+        "columns": {
+          "typical": {
+            "shape": "rectangular",
+            "width": 0.8,
+            "depth": 0.8,
+            "material": "reinforced_concrete",
+            "strength": 60
+          },
+          "transfer": {
+            "shape": "rectangular",
+            "width": 1.2,
+            "depth": 1.2,
+            "material": "reinforced_concrete",
+            "strength": 80
+          },
+          "locations": [
+            { "grid": ["A", "1"], "type": "typical" },
+            { "grid": ["A", "5"], "type": "typical" },
+            { "grid": ["F", "1"], "type": "typical" },
+            { "grid": ["F", "5"], "type": "typical" }
+          ]
+        },
+        "beams": {
+          "typical": {
+            "width": 0.4,
+            "depth": 0.6,
+            "material": "reinforced_concrete"
+          },
+          "transfer": {
+            "width": 0.8,
+            "depth": 1.2,
+            "material": "post_tensioned_concrete"
+          }
+        },
+        "slabs": {
+          "typical": {
+            "thickness": 0.25,
+            "type": "post_tensioned",
+            "material": "concrete"
+          },
+          "podium": {
+            "thickness": 0.35,
+            "type": "post_tensioned",
+            "material": "concrete"
+          }
+        },
+        "coreWalls": {
+          "thickness": 0.45,
+          "material": "reinforced_concrete",
+          "strength": 70,
+          "reinforcementRatio": 0.015
+        },
+        "seismic": {
+          "zone": "D",
+          "system": "special_moment_frame_with_shear_walls",
+          "importanceFactor": 1.25,
+          "responseModificationFactor": 6.0
+        }
+      },
+      "circulation": {
+        "elevators": [
+          {
+            "id": "elev-bank-1",
+            "name": "Low-Rise Passenger",
+            "type": "passenger",
+            "count": 4,
+            "capacity": 2000,
+            "speed": 3.0,
+            "floors": { "from": -3, "to": 15 },
+            "location": { "x": -10, "y": 0 }
+          },
+          {
+            "id": "elev-bank-2",
+            "name": "High-Rise Passenger",
+            "type": "passenger",
+            "count": 4,
+            "capacity": 2000,
+            "speed": 6.0,
+            "floors": { "from": 15, "to": 45 },
+            "location": { "x": 10, "y": 0 }
+          },
+          {
+            "id": "elev-service",
+            "name": "Service Elevator",
+            "type": "freight",
+            "count": 2,
+            "capacity": 4000,
+            "speed": 2.0,
+            "floors": { "from": -3, "to": 45 },
+            "location": { "x": 20, "y": 15 }
+          }
+        ],
+        "stairs": [
+          {
+            "id": "stair-1",
+            "name": "Stair A - Exit",
+            "type": "exit",
+            "width": 1.4,
+            "floors": { "from": -3, "to": 45 },
+            "location": { "x": -20, "y": -15 },
+            "pressurized": true
+          },
+          {
+            "id": "stair-2",
+            "name": "Stair B - Exit",
+            "type": "exit",
+            "width": 1.4,
+            "floors": { "from": -3, "to": 45 },
+            "location": { "x": 20, "y": -15 },
+            "pressurized": true
+          }
+        ]
+      },
+      "mep": {
+        "hvac": {
+          "system": "vrf_with_doas",
+          "heatingCapacity": 2500,
+          "coolingCapacity": 3000,
+          "ventilationRate": 15,
+          "energyRecovery": true
+        },
+        "electrical": {
+          "serviceSize": 4000,
+          "voltage": "480/277V",
+          "emergencyGenerator": true,
+          "generatorCapacity": 2000,
+          "solarReady": true
+        },
+        "plumbing": {
+          "waterServiceSize": 200,
+          "domesticHotWater": "central_boiler",
+          "fixtureCount": 850,
+          "greyWaterRecycling": true
+        },
+        "fireProtection": {
+          "system": "wet_sprinkler",
+          "classification": "Light Hazard",
+          "standpipeType": "Class III",
+          "fireCommandCenter": true
+        }
+      },
+      "metrics": {
+        "gfa": 78000,
+        "nla": 62400,
+        "efficiency": 0.80,
+        "far": 7.8,
+        "coverage": 0.52,
+        "unitCount": 180,
+        "parkingSpaces": 200,
+        "avgUnitSize": 95
+      },
+      "costs": {
+        "total": 425000000,
+        "breakdown": {
+          "sitework": 8500000,
+          "structure": 85000000,
+          "envelope": 55000000,
+          "interiors": 95000000,
+          "mep": 110000000,
+          "elevators": 18000000,
+          "softCosts": 53500000
+        },
+        "perSqm": 5450,
+        "currency": "USD"
+      },
+      "sustainability": {
+        "targetCertification": {
+          "system": "LEED",
+          "level": "Platinum",
+          "points": 85
+        },
+        "energyUseIntensity": 85,
+        "waterUseIntensity": 45,
+        "embodiedCarbon": 450,
+        "operationalCarbon": 22,
+        "renewableEnergyPercentage": 15,
+        "features": [
+          "High-performance envelope",
+          "Energy recovery ventilation",
+          "Greywater recycling",
+          "Solar-ready roof",
+          "EV charging infrastructure",
+          "Bird-safe glass",
+          "Native landscaping"
+        ]
+      },
+      "schedule": {
+        "phases": [
+          {
+            "id": "phase-1",
+            "name": "Demolition & Excavation",
+            "start": "2025-03-01",
+            "end": "2025-06-30"
+          },
+          {
+            "id": "phase-2",
+            "name": "Foundation & Substructure",
+            "start": "2025-07-01",
+            "end": "2025-12-31"
+          },
+          {
+            "id": "phase-3",
+            "name": "Superstructure",
+            "start": "2026-01-01",
+            "end": "2027-06-30"
+          },
+          {
+            "id": "phase-4",
+            "name": "Envelope",
+            "start": "2026-08-01",
+            "end": "2027-09-30"
+          },
+          {
+            "id": "phase-5",
+            "name": "MEP Rough-In",
+            "start": "2027-01-01",
+            "end": "2027-12-31"
+          },
+          {
+            "id": "phase-6",
+            "name": "Interiors & Finishes",
+            "start": "2027-06-01",
+            "end": "2028-06-30"
+          },
+          {
+            "id": "phase-7",
+            "name": "Commissioning & Turnover",
+            "start": "2028-04-01",
+            "end": "2028-08-31"
+          }
+        ],
+        "milestones": [
+          { "name": "Groundbreaking", "date": "2025-03-01" },
+          { "name": "Top Out", "date": "2027-06-30" },
+          { "name": "Watertight", "date": "2027-09-30" },
+          { "name": "TCO", "date": "2028-07-01" },
+          { "name": "Grand Opening", "date": "2028-09-01" }
+        ]
+      }
+    },
+    {
+      "id": "pavilion-001",
+      "name": "Harbor Cafe",
+      "parcelId": "parcel-001",
+      "classification": {
+        "typology": "retail",
+        "pricePoint": "standard",
+        "occupancyType": "M",
+        "constructionType": "Type II-B"
+      },
+      "geometry": {
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [[[30, -30], [55, -30], [55, 30], [30, 30], [30, -30]]]
+        },
+        "height": 100,
+        "rotation": 0
+      },
+      "floors": {
+        "belowGrade": 0,
+        "aboveGrade": 8,
+        "levels": [
+          {
+            "level": 0,
+            "name": "Ground Floor - Cafe",
+            "elevation": 0,
+            "height": 5.0,
+            "usage": "retail",
+            "gfa": 600
+          },
+          {
+            "level": 1,
+            "name": "Level 2-4 - Offices",
+            "elevation": 5.0,
+            "height": 3.5,
+            "usage": "office",
+            "gfa": 550,
+            "repeatCount": 3
+          },
+          {
+            "level": 4,
+            "name": "Level 5-6 - Hotel",
+            "elevation": 15.5,
+            "height": 3.5,
+            "usage": "hotel",
+            "gfa": 550,
+            "repeatCount": 2
+          },
+          {
+            "level": 6,
+            "name": "Level 7-8 - Residential",
+            "elevation": 22.5,
+            "height": 3.2,
+            "usage": "residential",
+            "gfa": 500,
+            "repeatCount": 2
+          },
+          {
+            "level": 8,
+            "name": "Rooftop Bar",
+            "elevation": 28.9,
+            "height": 4.0,
+            "usage": "amenity",
+            "gfa": 450
+          }
+        ]
+      },
+      "facade": {
+        "type": "storefront",
+        "materials": {
+          "primary": {
+            "type": "glass",
+            "name": "Clear Glazing",
+            "color": "#B8D4E8"
+          },
+          "secondary": {
+            "type": "wood",
+            "name": "Cedar Cladding",
+            "color": "#8B4513"
+          }
+        },
+        "groundFloor": {
+          "height": 4.5,
+          "treatment": "storefront",
+          "canopy": {
+            "type": "wood_steel",
+            "depth": 2.0,
+            "height": 3.5
+          }
+        }
+      },
+      "structure": {
+        "system": "steel_frame",
+        "foundation": "spread_footings"
+      },
+      "circulation": {
+        "stairs": [
+          {
+            "id": "stair-pav-1",
+            "name": "Main Stair",
+            "type": "exit",
+            "width": 1.2,
+            "floors": { "from": 0, "to": 8 },
+            "location": { "x": 53, "y": 0 }
+          },
+          {
+            "id": "stair-pav-2",
+            "name": "Service Stair",
+            "type": "exit",
+            "width": 1.2,
+            "floors": { "from": 0, "to": 8 },
+            "location": { "x": 33, "y": 0 }
+          }
+        ]
+      },
+      "metrics": {
+        "gfa": 1200,
+        "nla": 1000,
+        "efficiency": 0.83
+      },
+      "costs": {
+        "total": 2500000,
+        "perSqm": 2100,
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "house-001",
+      "name": "Garden House",
+      "parcelId": "parcel-001",
+      "classification": {
+        "typology": "residential",
+        "pricePoint": "standard",
+        "occupancyType": "R-3",
+        "constructionType": "Type V-B"
+      },
+      "geometry": {
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [[[-35, 20], [-18, 20], [-18, 38], [-35, 38], [-35, 20]]]
+        },
+        "height": 85,
+        "rotation": 0
+      },
+      "floors": {
+        "belowGrade": 0,
+        "aboveGrade": 18,
+        "levels": [
+          {
+            "level": 0,
+            "name": "Ground Floor",
+            "elevation": 0,
+            "height": 4.5,
+            "usage": "retail",
+            "gfa": 300
+          },
+          {
+            "level": 1,
+            "name": "Offices",
+            "elevation": 4.5,
+            "height": 4,
+            "usage": "office",
+            "gfa": 280,
+            "repeatCount": 6
+          },
+          {
+            "level": 7,
+            "name": "Hotel Rooms",
+            "elevation": 28.5,
+            "height": 3.5,
+            "usage": "hotel",
+            "gfa": 260,
+            "repeatCount": 5
+          },
+          {
+            "level": 12,
+            "name": "Apartments",
+            "elevation": 46,
+            "height": 3.5,
+            "usage": "residential",
+            "gfa": 250,
+            "repeatCount": 6
+          }
+        ]
+      },
+      "facade": {
+        "type": "brick",
+        "materials": {
+          "primary": {
+            "type": "brick",
+            "color": "#8B4513"
+          }
+        }
+      },
+      "circulation": {
+        "stairs": [
+          { "id": "s1", "type": "exit", "width": 1.4, "location": { "x": -33, "y": 22 } },
+          { "id": "s2", "type": "exit", "width": 1.4, "location": { "x": -20, "y": 36 } }
+        ]
+      },
+      "metrics": {
+        "gfa": 4500,
+        "nla": 3600
+      },
+      "costs": {
+        "total": 9000000,
+        "perSqm": 2000,
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "tower-002",
+      "name": "Needle Tower",
+      "parcelId": "parcel-001",
+      "geometry": {
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [[[-58, 8], [-40, 8], [-40, 38], [-58, 38], [-58, 8]]]
+        },
+        "height": 175
+      },
+      "floors": {
+        "aboveGrade": 40,
+        "levels": [
+          { "level": 0, "elevation": 0, "height": 4, "usage": "parking", "gfa": 500, "repeatCount": 5 },
+          { "level": 5, "elevation": 20, "height": 4, "usage": "retail", "gfa": 500, "repeatCount": 5 },
+          { "level": 10, "elevation": 40, "height": 4, "usage": "office", "gfa": 500, "repeatCount": 15 },
+          { "level": 25, "elevation": 100, "height": 4, "usage": "residential", "gfa": 500, "repeatCount": 15 }
+        ]
+      },
+      "circulation": { "stairs": [{ "id": "s1", "type": "exit", "width": 1.4, "location": { "x": -55, "y": 10 } }, { "id": "s2", "type": "exit", "width": 1.4, "location": { "x": -43, "y": 10 } }] }
+    },
+    {
+      "id": "pavilion-002",
+      "name": "Glass Cube",
+      "parcelId": "parcel-001",
+      "geometry": {
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [[[40, 20], [55, 20], [55, 35], [40, 35], [40, 20]]]
+        },
+        "height": 120
+      },
+      "floors": {
+        "aboveGrade": 20,
+        "levels": [
+          { "level": 0, "elevation": 0, "height": 6, "usage": "retail", "gfa": 200, "repeatCount": 3 },
+          { "level": 3, "elevation": 18, "height": 4, "usage": "hotel", "gfa": 200, "repeatCount": 8 },
+          { "level": 11, "elevation": 50, "height": 4, "usage": "residential", "gfa": 200, "repeatCount": 9 }
+        ]
+      },
+      "circulation": { "stairs": [{ "id": "s1", "type": "exit", "width": 1.4, "location": { "x": 42, "y": 22 } }, { "id": "s2", "type": "exit", "width": 1.4, "location": { "x": 53, "y": 22 } }] }
+    },
+    {
+      "id": "mega-001",
+      "name": "Mega Spire",
+      "geometry": {
+        "footprint": { "type": "Polygon", "coordinates": [[[-15, -15], [15, -15], [15, 15], [-15, 15], [-15, -15]]] },
+        "height": 180
+      },
+      "floors": { "aboveGrade": 45, "levels": [
+        { "level": 0, "elevation": 0, "height": 4, "usage": "parking", "gfa": 500, "repeatCount": 3 },
+        { "level": 3, "elevation": 12, "height": 4, "usage": "retail", "gfa": 500, "repeatCount": 4 },
+        { "level": 7, "elevation": 28, "height": 4, "usage": "office", "gfa": 500, "repeatCount": 10 },
+        { "level": 17, "elevation": 68, "height": 4, "usage": "hotel", "gfa": 500, "repeatCount": 8 },
+        { "level": 25, "elevation": 100, "height": 4, "usage": "residential", "gfa": 500, "repeatCount": 15 },
+        { "level": 40, "elevation": 160, "height": 4, "usage": "amenity", "gfa": 500, "repeatCount": 3 },
+        { "level": 43, "elevation": 172, "height": 4, "usage": "mechanical", "gfa": 500, "repeatCount": 2 }
+      ] },
+      "circulation": { "stairs": [{ "id": "s1", "type": "exit", "width": 1.4, "location": { "x": -10, "y": 0 } }, { "id": "s2", "type": "exit", "width": 1.4, "location": { "x": 10, "y": 0 } }] }
+    },
+    {
+      "id": "retail-001",
+      "name": "Shopping Mall",
+      "geometry": {
+        "footprint": { "type": "Polygon", "coordinates": [[[-20, 32], [20, 32], [20, 38], [-20, 38], [-20, 32]]] },
+        "height": 35
+      },
+      "floors": { "aboveGrade": 6, "levels": [
+        { "level": 0, "elevation": 0, "height": 5, "usage": "retail", "gfa": 800, "repeatCount": 3 },
+        { "level": 3, "elevation": 15, "height": 4, "usage": "amenity", "gfa": 700, "repeatCount": 3 }
+      ] },
+      "circulation": { "stairs": [{ "id": "s1", "type": "exit", "width": 1.4, "location": { "x": -18, "y": 35 } }, { "id": "s2", "type": "exit", "width": 1.4, "location": { "x": 18, "y": 35 } }] }
+    },
+    {
+      "id": "observation-001",
+      "name": "Sky Observation Tower",
+      "geometry": {
+        "footprint": { "type": "Polygon", "coordinates": [[[-55, -35], [-45, -35], [-45, -25], [-55, -25], [-55, -35]]] },
+        "height": 160
+      },
+      "floors": { "aboveGrade": 35, "levels": [
+        { "level": 0, "elevation": 0, "height": 4, "usage": "parking", "gfa": 100, "repeatCount": 3 },
+        { "level": 3, "elevation": 12, "height": 4, "usage": "retail", "gfa": 100, "repeatCount": 3 },
+        { "level": 6, "elevation": 24, "height": 4, "usage": "office", "gfa": 100, "repeatCount": 10 },
+        { "level": 16, "elevation": 64, "height": 4, "usage": "hotel", "gfa": 100, "repeatCount": 10 },
+        { "level": 26, "elevation": 104, "height": 4, "usage": "residential", "gfa": 100, "repeatCount": 5 },
+        { "level": 31, "elevation": 124, "height": 6, "usage": "amenity", "gfa": 100, "repeatCount": 4 }
+      ] },
+      "circulation": { "stairs": [{ "id": "s1", "type": "exit", "width": 1.4, "location": { "x": -53, "y": -33 } }, { "id": "s2", "type": "exit", "width": 1.4, "location": { "x": -47, "y": -27 } }] }
+    },
+    {
+      "id": "twin-A",
+      "name": "Twin Tower A",
+      "geometry": {
+        "footprint": { "type": "Polygon", "coordinates": [[[35, 0], [50, 0], [50, 15], [35, 15], [35, 0]]] },
+        "height": 150
+      },
+      "floors": { "aboveGrade": 30, "levels": [
+        { "level": 0, "elevation": 0, "height": 4, "usage": "retail", "gfa": 200, "repeatCount": 3 },
+        { "level": 3, "elevation": 12, "height": 4, "usage": "office", "gfa": 200, "repeatCount": 12 },
+        { "level": 15, "elevation": 60, "height": 4, "usage": "residential", "gfa": 200, "repeatCount": 15 }
+      ] },
+      "circulation": { "stairs": [{ "id": "s1", "type": "exit", "width": 1.4, "location": { "x": 37, "y": 2 } }, { "id": "s2", "type": "exit", "width": 1.4, "location": { "x": 48, "y": 13 } }] }
+    },
+    {
+      "id": "twin-B",
+      "name": "Twin Tower B",
+      "geometry": {
+        "footprint": { "type": "Polygon", "coordinates": [[[-55, -15], [-40, -15], [-40, 0], [-55, 0], [-55, -15]]] },
+        "height": 150
+      },
+      "floors": { "aboveGrade": 30, "levels": [
+        { "level": 0, "elevation": 0, "height": 4, "usage": "hotel", "gfa": 200, "repeatCount": 10 },
+        { "level": 10, "elevation": 40, "height": 4, "usage": "amenity", "gfa": 200, "repeatCount": 5 },
+        { "level": 15, "elevation": 60, "height": 4, "usage": "residential", "gfa": 200, "repeatCount": 15 }
+      ] },
+      "circulation": { "stairs": [{ "id": "s1", "type": "exit", "width": 1.4, "location": { "x": -53, "y": -13 } }, { "id": "s2", "type": "exit", "width": 1.4, "location": { "x": -42, "y": -2 } }] }
+    }
+  ],
+  "infrastructure": {
+    "roads": [
+      {
+        "id": "road-access",
+        "name": "Service Drive",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [[0, -40], [0, -60]]
+        },
+        "width": 8,
+        "surface": "asphalt"
+      }
+    ],
+    "parking": [
+      {
+        "id": "parking-surface",
+        "name": "Visitor Parking",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[[-55, -38], [-30, -38], [-30, -50], [-55, -50], [-55, -38]]]
+        },
+        "spaces": 25,
+        "type": "surface"
+      }
+    ],
+    "landscaping": [
+      {
+        "id": "plaza",
+        "name": "Entry Plaza",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[[-25, -35], [25, -35], [25, -22], [-25, -22], [-25, -35]]]
+        },
+        "type": "hardscape",
+        "features": ["seating", "water_feature", "planters"]
+      }
+    ],
+    "amenities": [
+      {
+        "id": "bike-share",
+        "name": "Bike Share Station",
+        "location": { "type": "Point", "coordinates": [-40, -38] },
+        "type": "bike_share",
+        "capacity": 20
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "scenario-base",
+      "name": "Base Case",
+      "description": "Current design as shown",
+      "isActive": true
+    },
+    {
+      "id": "scenario-reduced",
+      "name": "Reduced Height",
+      "description": "35-story alternative for height variance negotiation",
+      "isActive": false,
+      "modifications": {
+        "buildings": {
+          "tower-001": {
+            "geometry": { "height": 126 },
+            "floors": { "aboveGrade": 35 }
+          }
+        }
+      }
+    },
+    {
+      "id": "scenario-allresi",
+      "name": "All Residential",
+      "description": "Convert office and hotel floors to residential",
+      "isActive": false,
+      "modifications": {
+        "buildings": {
+          "tower-001": {
+            "classification": { "typology": "residential" }
+          }
+        }
+      }
+    }
+  ]
+}

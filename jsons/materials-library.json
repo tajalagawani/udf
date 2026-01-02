@@ -1,0 +1,552 @@
+{
+  "$schema": "./udf-schema-v3.json",
+  "version": "1.0.0",
+  "description": "UDF Standard Material Library",
+  "materials": {
+    "concrete": {
+      "MAT-CONC-3000": {
+        "name": "Concrete 3000 PSI",
+        "category": "concrete",
+        "strength": 21,
+        "density": 2400,
+        "thermalConductivity": 1.7,
+        "specificHeat": 880,
+        "color": "#808080",
+        "embodiedCarbon": 0.12,
+        "costPerCubicMeter": 120,
+        "fireRating": 240
+      },
+      "MAT-CONC-4000": {
+        "name": "Concrete 4000 PSI",
+        "category": "concrete",
+        "strength": 28,
+        "density": 2400,
+        "thermalConductivity": 1.7,
+        "specificHeat": 880,
+        "color": "#707070",
+        "embodiedCarbon": 0.14,
+        "costPerCubicMeter": 140,
+        "fireRating": 240
+      },
+      "MAT-CONC-5000": {
+        "name": "Concrete 5000 PSI",
+        "category": "concrete",
+        "strength": 35,
+        "density": 2450,
+        "thermalConductivity": 1.8,
+        "specificHeat": 880,
+        "color": "#606060",
+        "embodiedCarbon": 0.16,
+        "costPerCubicMeter": 165,
+        "fireRating": 240
+      },
+      "MAT-CONC-6000": {
+        "name": "Concrete 6000 PSI (High Strength)",
+        "category": "concrete",
+        "strength": 42,
+        "density": 2500,
+        "thermalConductivity": 1.9,
+        "specificHeat": 880,
+        "color": "#505050",
+        "embodiedCarbon": 0.18,
+        "costPerCubicMeter": 200,
+        "fireRating": 240
+      },
+      "MAT-CONC-LW": {
+        "name": "Lightweight Concrete",
+        "category": "concrete",
+        "strength": 21,
+        "density": 1850,
+        "thermalConductivity": 0.8,
+        "specificHeat": 920,
+        "color": "#909090",
+        "embodiedCarbon": 0.15,
+        "costPerCubicMeter": 180,
+        "fireRating": 180
+      }
+    },
+
+    "steel": {
+      "MAT-STEEL-A992": {
+        "name": "Structural Steel A992",
+        "category": "steel",
+        "grade": "A992",
+        "yieldStrength": 345,
+        "tensileStrength": 450,
+        "density": 7850,
+        "thermalConductivity": 50,
+        "color": "#4A4A4A",
+        "embodiedCarbon": 1.46,
+        "costPerTon": 2200,
+        "fireRating": 0
+      },
+      "MAT-STEEL-A500": {
+        "name": "Steel Tube A500 Grade B",
+        "category": "steel",
+        "grade": "A500-B",
+        "yieldStrength": 290,
+        "tensileStrength": 400,
+        "density": 7850,
+        "color": "#3A3A3A",
+        "embodiedCarbon": 1.55,
+        "costPerTon": 2400
+      },
+      "MAT-REBAR-60": {
+        "name": "Reinforcing Steel Grade 60",
+        "category": "steel",
+        "grade": "60",
+        "yieldStrength": 420,
+        "density": 7850,
+        "color": "#2A2A2A",
+        "embodiedCarbon": 0.76,
+        "costPerTon": 1100
+      },
+      "MAT-STEEL-GALV": {
+        "name": "Galvanized Steel",
+        "category": "steel",
+        "coating": "hot_dip_galvanized",
+        "yieldStrength": 250,
+        "density": 7850,
+        "color": "#C0C0C0",
+        "embodiedCarbon": 1.8,
+        "costPerTon": 2800
+      }
+    },
+
+    "gypsum": {
+      "MAT-GYP-REG-12": {
+        "name": "Gypsum Board 1/2\"",
+        "category": "gypsum",
+        "type": "regular",
+        "thickness": 0.0127,
+        "density": 640,
+        "thermalConductivity": 0.16,
+        "color": "#F5F5DC",
+        "fireRating": 30,
+        "costPerSqm": 8
+      },
+      "MAT-GYP-REG-58": {
+        "name": "Gypsum Board 5/8\"",
+        "category": "gypsum",
+        "type": "regular",
+        "thickness": 0.0159,
+        "density": 800,
+        "thermalConductivity": 0.16,
+        "color": "#F5F5DC",
+        "fireRating": 45,
+        "costPerSqm": 10
+      },
+      "MAT-GYP-TYPE-X": {
+        "name": "Type X Fire-Rated Gypsum 5/8\"",
+        "category": "gypsum",
+        "type": "type_x",
+        "thickness": 0.0159,
+        "density": 850,
+        "thermalConductivity": 0.16,
+        "color": "#FFF8DC",
+        "fireRating": 60,
+        "costPerSqm": 14
+      },
+      "MAT-GYP-MOLD": {
+        "name": "Mold-Resistant Gypsum 5/8\"",
+        "category": "gypsum",
+        "type": "mold_resistant",
+        "thickness": 0.0159,
+        "density": 800,
+        "color": "#90EE90",
+        "fireRating": 45,
+        "costPerSqm": 16
+      },
+      "MAT-GYP-CEMENT": {
+        "name": "Cement Board 1/2\"",
+        "category": "gypsum",
+        "type": "cement_board",
+        "thickness": 0.0127,
+        "density": 1150,
+        "color": "#A9A9A9",
+        "waterResistant": true,
+        "fireRating": 60,
+        "costPerSqm": 20
+      }
+    },
+
+    "insulation": {
+      "MAT-INSUL-BATT-R13": {
+        "name": "Fiberglass Batt R-13",
+        "category": "insulation",
+        "type": "fiberglass_batt",
+        "rValue": 13,
+        "rValuePerInch": 3.7,
+        "thickness": 0.089,
+        "density": 12,
+        "color": "#FFB6C1",
+        "fireRating": 0,
+        "costPerSqm": 8
+      },
+      "MAT-INSUL-BATT-R19": {
+        "name": "Fiberglass Batt R-19",
+        "category": "insulation",
+        "type": "fiberglass_batt",
+        "rValue": 19,
+        "rValuePerInch": 3.2,
+        "thickness": 0.152,
+        "density": 12,
+        "color": "#FFB6C1",
+        "fireRating": 0,
+        "costPerSqm": 12
+      },
+      "MAT-INSUL-BATT-R21": {
+        "name": "Mineral Wool R-21",
+        "category": "insulation",
+        "type": "mineral_wool",
+        "rValue": 21,
+        "rValuePerInch": 3.8,
+        "thickness": 0.140,
+        "density": 32,
+        "color": "#8B4513",
+        "fireRating": 120,
+        "costPerSqm": 25
+      },
+      "MAT-INSUL-RIGID-R10": {
+        "name": "Polyiso Rigid R-10",
+        "category": "insulation",
+        "type": "polyisocyanurate",
+        "rValue": 10,
+        "rValuePerInch": 6.5,
+        "thickness": 0.038,
+        "density": 32,
+        "color": "#FFD700",
+        "fireRating": 15,
+        "costPerSqm": 18
+      },
+      "MAT-INSUL-RIGID-R20": {
+        "name": "Polyiso Rigid R-20",
+        "category": "insulation",
+        "type": "polyisocyanurate",
+        "rValue": 20,
+        "rValuePerInch": 6.5,
+        "thickness": 0.076,
+        "density": 32,
+        "color": "#FFD700",
+        "fireRating": 15,
+        "costPerSqm": 32
+      },
+      "MAT-INSUL-XPS-R15": {
+        "name": "XPS Foam R-15",
+        "category": "insulation",
+        "type": "extruded_polystyrene",
+        "rValue": 15,
+        "rValuePerInch": 5.0,
+        "thickness": 0.076,
+        "density": 35,
+        "color": "#87CEEB",
+        "waterResistant": true,
+        "costPerSqm": 28
+      },
+      "MAT-INSUL-SPRAY-CLOSED": {
+        "name": "Spray Foam Closed Cell",
+        "category": "insulation",
+        "type": "spray_foam_closed",
+        "rValuePerInch": 6.5,
+        "density": 32,
+        "color": "#FFFACD",
+        "airBarrier": true,
+        "vaporBarrier": true,
+        "costPerSqm": 45
+      }
+    },
+
+    "glass": {
+      "MAT-GLASS-CLEAR-6": {
+        "name": "Clear Glass 6mm",
+        "category": "glass",
+        "type": "clear",
+        "thickness": 0.006,
+        "uValue": 5.8,
+        "shgc": 0.86,
+        "vlt": 0.88,
+        "color": "#E8F4F8",
+        "costPerSqm": 45
+      },
+      "MAT-GLASS-LOWE-DBL": {
+        "name": "Low-E Double Glazing",
+        "category": "glass",
+        "type": "low_e_double",
+        "thickness": 0.024,
+        "uValue": 1.6,
+        "shgc": 0.35,
+        "vlt": 0.70,
+        "color": "#B8D4E8",
+        "costPerSqm": 180
+      },
+      "MAT-GLASS-LOWE-TRIPLE": {
+        "name": "Low-E Triple Glazing",
+        "category": "glass",
+        "type": "low_e_triple",
+        "thickness": 0.044,
+        "uValue": 0.9,
+        "shgc": 0.25,
+        "vlt": 0.65,
+        "color": "#A8C4D8",
+        "costPerSqm": 350
+      },
+      "MAT-GLASS-SPANDREL": {
+        "name": "Spandrel Glass",
+        "category": "glass",
+        "type": "spandrel",
+        "thickness": 0.006,
+        "opaque": true,
+        "color": "#1A1A2E",
+        "costPerSqm": 85
+      },
+      "MAT-GLASS-TEMPERED": {
+        "name": "Tempered Safety Glass",
+        "category": "glass",
+        "type": "tempered",
+        "thickness": 0.010,
+        "safetyRating": "16CFR1201-II",
+        "color": "#E8F4F8",
+        "costPerSqm": 75
+      },
+      "MAT-GLASS-LAMINATED": {
+        "name": "Laminated Safety Glass",
+        "category": "glass",
+        "type": "laminated",
+        "thickness": 0.012,
+        "safetyRating": "16CFR1201-II",
+        "interlayer": "PVB",
+        "color": "#E8F4F8",
+        "costPerSqm": 95
+      }
+    },
+
+    "metal": {
+      "MAT-ALUM-FRAME": {
+        "name": "Aluminum Extrusion (Anodized)",
+        "category": "aluminum",
+        "finish": "anodized",
+        "density": 2700,
+        "thermalConductivity": 205,
+        "color": "#C0C0C0",
+        "costPerKg": 8
+      },
+      "MAT-ALUM-COMPOSITE": {
+        "name": "Aluminum Composite Panel",
+        "category": "aluminum",
+        "type": "ACM",
+        "thickness": 0.004,
+        "fireRating": "FR",
+        "color": "#A0A0A0",
+        "costPerSqm": 85
+      },
+      "MAT-METAL-DECK-B": {
+        "name": "Metal Deck 20 Gauge Type B",
+        "category": "steel",
+        "type": "floor_deck",
+        "gauge": 20,
+        "depth": 0.076,
+        "color": "#696969",
+        "costPerSqm": 25
+      },
+      "MAT-METAL-STUD-25": {
+        "name": "Metal Stud 25 Gauge 3-5/8\"",
+        "category": "steel",
+        "type": "framing",
+        "gauge": 25,
+        "depth": 0.092,
+        "spacing": 0.406,
+        "color": "#808080",
+        "costPerLinearMeter": 4
+      },
+      "MAT-METAL-STUD-20": {
+        "name": "Metal Stud 20 Gauge 3-5/8\"",
+        "category": "steel",
+        "type": "framing",
+        "gauge": 20,
+        "depth": 0.092,
+        "spacing": 0.406,
+        "color": "#707070",
+        "costPerLinearMeter": 6
+      }
+    },
+
+    "wood": {
+      "MAT-WOOD-PLY-34": {
+        "name": "Plywood 3/4\"",
+        "category": "wood",
+        "type": "plywood",
+        "thickness": 0.019,
+        "grade": "A-C",
+        "density": 550,
+        "color": "#DEB887",
+        "costPerSqm": 28
+      },
+      "MAT-WOOD-OSB-58": {
+        "name": "OSB 5/8\"",
+        "category": "wood",
+        "type": "osb",
+        "thickness": 0.016,
+        "density": 640,
+        "color": "#D2B48C",
+        "costPerSqm": 18
+      },
+      "MAT-WOOD-LVL": {
+        "name": "Laminated Veneer Lumber",
+        "category": "wood",
+        "type": "lvl",
+        "density": 580,
+        "bendingStrength": 19.3,
+        "color": "#C4A484",
+        "costPerCubicMeter": 1200
+      },
+      "MAT-WOOD-CLT": {
+        "name": "Cross-Laminated Timber",
+        "category": "wood",
+        "type": "clt",
+        "density": 500,
+        "fireRating": 120,
+        "color": "#B89B71",
+        "embodiedCarbon": -0.5,
+        "costPerCubicMeter": 900
+      },
+      "MAT-WOOD-HARDWOOD": {
+        "name": "Oak Hardwood Flooring",
+        "category": "wood",
+        "type": "hardwood",
+        "species": "white_oak",
+        "thickness": 0.019,
+        "finish": "prefinished",
+        "color": "#A67B5B",
+        "costPerSqm": 120
+      }
+    },
+
+    "finishes": {
+      "MAT-CARPET-TILE": {
+        "name": "Carpet Tile",
+        "category": "flooring",
+        "type": "carpet_tile",
+        "thickness": 0.007,
+        "color": "#4A4A4A",
+        "costPerSqm": 45
+      },
+      "MAT-VCT": {
+        "name": "Vinyl Composition Tile",
+        "category": "flooring",
+        "type": "vct",
+        "thickness": 0.003,
+        "color": "#D3D3D3",
+        "costPerSqm": 25
+      },
+      "MAT-LVT": {
+        "name": "Luxury Vinyl Tile",
+        "category": "flooring",
+        "type": "lvt",
+        "thickness": 0.005,
+        "color": "#A67B5B",
+        "costPerSqm": 55
+      },
+      "MAT-PORCELAIN-TILE": {
+        "name": "Porcelain Floor Tile",
+        "category": "flooring",
+        "type": "porcelain",
+        "thickness": 0.010,
+        "color": "#E8E8E8",
+        "costPerSqm": 75
+      },
+      "MAT-EPOXY-FLOOR": {
+        "name": "Epoxy Floor Coating",
+        "category": "flooring",
+        "type": "epoxy",
+        "thickness": 0.003,
+        "color": "#808080",
+        "chemicalResistant": true,
+        "costPerSqm": 65
+      },
+      "MAT-TERRAZZO": {
+        "name": "Terrazzo Flooring",
+        "category": "flooring",
+        "type": "terrazzo",
+        "thickness": 0.016,
+        "color": "#D3C9C0",
+        "costPerSqm": 180
+      },
+      "MAT-PAINT-LATEX": {
+        "name": "Latex Paint (Eggshell)",
+        "category": "paint",
+        "type": "latex",
+        "finish": "eggshell",
+        "voc": "low",
+        "costPerSqm": 8
+      },
+      "MAT-ACT-TILE": {
+        "name": "Acoustic Ceiling Tile 2x2",
+        "category": "ceiling",
+        "type": "acoustic_tile",
+        "nrc": 0.70,
+        "cac": 35,
+        "size": [0.600, 0.600],
+        "thickness": 0.019,
+        "color": "#FFFFFF",
+        "costPerSqm": 35
+      }
+    },
+
+    "waterproofing": {
+      "MAT-WP-MEMBRANE": {
+        "name": "Waterproofing Membrane",
+        "category": "waterproofing",
+        "type": "sheet_membrane",
+        "thickness": 0.0015,
+        "color": "#2F4F4F",
+        "costPerSqm": 25
+      },
+      "MAT-EPDM-60": {
+        "name": "EPDM Roofing 60 mil",
+        "category": "roofing",
+        "type": "epdm",
+        "thickness": 0.0015,
+        "color": "#1A1A1A",
+        "warranty": 20,
+        "costPerSqm": 18
+      },
+      "MAT-TPO-60": {
+        "name": "TPO Roofing 60 mil",
+        "category": "roofing",
+        "type": "tpo",
+        "thickness": 0.0015,
+        "color": "#FFFFFF",
+        "reflective": true,
+        "warranty": 20,
+        "costPerSqm": 20
+      },
+      "MAT-VAPOR-BARRIER": {
+        "name": "Vapor Barrier 6 mil",
+        "category": "vapor_control",
+        "type": "polyethylene",
+        "thickness": 0.00015,
+        "permRating": 0.06,
+        "costPerSqm": 2
+      }
+    },
+
+    "fireproofing": {
+      "MAT-SPRAY-FIRE": {
+        "name": "Spray-Applied Fireproofing",
+        "category": "fireproofing",
+        "type": "spray_applied",
+        "density": 240,
+        "color": "#D3D3D3",
+        "costPerSqm": 35
+      },
+      "MAT-INTUMESCENT": {
+        "name": "Intumescent Paint",
+        "category": "fireproofing",
+        "type": "intumescent",
+        "thickness": 0.002,
+        "color": "#FFFFFF",
+        "costPerSqm": 85
+      }
+    }
+  }
+}

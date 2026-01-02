@@ -1,0 +1,37 @@
+{
+  "id": "podium-type-ia-small",
+  "name": "Podium Type I-A (Small)",
+  "category": "podium",
+  "description": "1-2 concrete podium floors with 3-4 wood frame floors above. Entry-level podium building.",
+  "applicability": {
+    "minArea": 3000,
+    "maxArea": 8000,
+    "aspectRatio": { "min": 0.5, "max": 2.5 },
+    "parcelTypes": ["TypeI", "TypeII", "TypeL"],
+    "minFar": 2.5,
+    "maxFar": 5.0
+  },
+  "massing": {
+    "baseTypology": "Slab",
+    "wingRatios": [1.0],
+    "depthOptions": [16, 18, 20],
+    "floors": { "min": 4, "max": 5 }
+  },
+  "parking": {
+    "strategy": "podium",
+    "ratio": 1.0,
+    "levels": 1,
+    "location": "below"
+  },
+  "unitMix": {
+    "studio": 0.12,
+    "1BR": 0.38,
+    "2BR": 0.38,
+    "3BR": 0.12
+  },
+  "construction": {
+    "type": "TypeIA",
+    "podiumFloors": 1,
+    "maxWoodFloors": 4
+  }
+}

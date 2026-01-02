@@ -1,0 +1,1465 @@
+{
+  "$schema": "../schemas/udf-schema.json",
+  "version": "2.0.0",
+  "metadata": {
+    "name": "Harbor District",
+    "description": "Mixed-use waterfront development demonstrating full UDF hierarchy: Urban → Network → Parcel → Building → Core",
+    "author": "UDF System",
+    "projectId": "harbor-district-001",
+    "created": "2024-12-25T00:00:00Z",
+    "modified": "2024-12-25T00:00:00Z",
+    "location": {
+      "city": "San Francisco",
+      "country": "USA",
+      "coordinates": {
+        "latitude": 37.7749,
+        "longitude": -122.4194
+      }
+    },
+    "units": "metric"
+  },
+
+  "libraries": {
+    "unitTypes": { "$ref": "../libraries/unit-types.json" },
+    "coreTypes": { "$ref": "../libraries/core-types.json" }
+  },
+
+  "urban": {
+    "id": "harbor-district",
+    "name": "Harbor District",
+    "description": "12-hectare mixed-use waterfront development with residential, retail, and public spaces",
+    "boundary": {
+      "type": "Polygon",
+      "coordinates": [[[0, 0], [400, 0], [400, 300], [0, 300], [0, 0]]]
+    },
+    "networkIds": ["network-main"],
+    "parks": [
+      {
+        "id": "park-central",
+        "name": "Harbor Plaza",
+        "type": "plaza",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[[150, 130], [250, 130], [250, 170], [150, 170], [150, 130]]]
+        },
+        "area": 4000,
+        "features": ["fountain", "seating", "public-art", "food-kiosks", "event-space"]
+      },
+      {
+        "id": "park-waterfront",
+        "name": "Waterfront Promenade",
+        "type": "linear",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[[0, 280], [400, 280], [400, 300], [0, 300], [0, 280]]]
+        },
+        "area": 8000,
+        "features": ["pedestrian-path", "cycling-path", "seating", "lighting", "trees", "views"]
+      },
+      {
+        "id": "park-pocket",
+        "name": "Neighborhood Green",
+        "type": "pocket",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[[320, 50], [380, 50], [380, 90], [320, 90], [320, 50]]]
+        },
+        "area": 2400,
+        "features": ["lawn", "playground", "seating", "trees"]
+      }
+    ],
+    "amenities": [
+      {
+        "id": "amenity-transit",
+        "name": "Harbor Station",
+        "type": "transit",
+        "position": { "x": 200, "y": 0 },
+        "capacity": 5000,
+        "features": ["light-rail", "bus-terminal", "bike-share"]
+      },
+      {
+        "id": "amenity-school",
+        "name": "Harbor Elementary",
+        "type": "school",
+        "position": { "x": 350, "y": 200 },
+        "capacity": 500
+      },
+      {
+        "id": "amenity-community",
+        "name": "Community Center",
+        "type": "community-center",
+        "position": { "x": 50, "y": 150 },
+        "capacity": 300
+      }
+    ],
+    "infrastructure": [
+      {
+        "id": "infra-water-main",
+        "type": "water",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [[0, 150], [400, 150]]
+        },
+        "capacity": 2000
+      },
+      {
+        "id": "infra-sewer-main",
+        "type": "sewer",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [[0, 148], [400, 148]]
+        },
+        "capacity": 2500
+      },
+      {
+        "id": "infra-electric",
+        "type": "electric",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [[200, 0], [200, 300]]
+        },
+        "capacity": 15000
+      }
+    ],
+    "metrics": {
+      "totalArea": 120000,
+      "builtArea": 62400,
+      "openSpaceArea": 14400,
+      "greenSpaceRatio": 0.12,
+      "totalUnits": 1856,
+      "population": 4000,
+      "density": 155,
+      "averageFAR": 3.8,
+      "averageSCR": 0.52
+    }
+  },
+
+  "networks": [
+    {
+      "id": "network-main",
+      "name": "Harbor District Street Network",
+      "parcelIds": ["parcel-a", "parcel-b", "parcel-c", "parcel-d", "parcel-e", "parcel-f"],
+      "streets": [
+        {
+          "id": "street-main",
+          "name": "Harbor Boulevard",
+          "type": "arterial",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[0, 150], [400, 150]]
+          },
+          "width": 25,
+          "lanes": {
+            "driving": 4,
+            "parking": 2,
+            "bike": 2,
+            "sidewalk": 4
+          },
+          "treeSpacing": 10,
+          "medianWidth": 3
+        },
+        {
+          "id": "street-first",
+          "name": "First Street",
+          "type": "collector",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[100, 0], [100, 280]]
+          },
+          "width": 18,
+          "lanes": {
+            "driving": 2,
+            "parking": 2,
+            "bike": 0,
+            "sidewalk": 3
+          },
+          "treeSpacing": 12
+        },
+        {
+          "id": "street-second",
+          "name": "Second Street",
+          "type": "collector",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[200, 0], [200, 280]]
+          },
+          "width": 18,
+          "lanes": {
+            "driving": 2,
+            "parking": 2,
+            "bike": 0,
+            "sidewalk": 3
+          },
+          "treeSpacing": 12
+        },
+        {
+          "id": "street-third",
+          "name": "Third Street",
+          "type": "collector",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[300, 0], [300, 280]]
+          },
+          "width": 18,
+          "lanes": {
+            "driving": 2,
+            "parking": 2,
+            "bike": 0,
+            "sidewalk": 3
+          },
+          "treeSpacing": 12
+        },
+        {
+          "id": "street-waterfront",
+          "name": "Waterfront Drive",
+          "type": "local",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[0, 280], [400, 280]]
+          },
+          "width": 12,
+          "lanes": {
+            "driving": 2,
+            "parking": 0,
+            "bike": 2,
+            "sidewalk": 2
+          },
+          "treeSpacing": 8,
+          "pedestrianPriority": true
+        },
+        {
+          "id": "street-south",
+          "name": "South Street",
+          "type": "local",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[0, 20], [400, 20]]
+          },
+          "width": 12,
+          "lanes": {
+            "driving": 2,
+            "parking": 2,
+            "bike": 0,
+            "sidewalk": 2
+          }
+        },
+        {
+          "id": "alley-a",
+          "name": "Block A Alley",
+          "type": "alley",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[50, 20], [50, 150]]
+          },
+          "width": 6,
+          "lanes": {
+            "driving": 1,
+            "parking": 0,
+            "bike": 0,
+            "sidewalk": 0
+          },
+          "serviceAccess": true
+        }
+      ],
+      "intersections": [
+        {
+          "id": "int-main-first",
+          "type": "signal",
+          "position": { "x": 100, "y": 150 },
+          "streetIds": ["street-main", "street-first"]
+        },
+        {
+          "id": "int-main-second",
+          "type": "signal",
+          "position": { "x": 200, "y": 150 },
+          "streetIds": ["street-main", "street-second"]
+        },
+        {
+          "id": "int-main-third",
+          "type": "signal",
+          "position": { "x": 300, "y": 150 },
+          "streetIds": ["street-main", "street-third"]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "block-a",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[0, 20], [100, 20], [100, 150], [0, 150], [0, 20]]]
+          },
+          "parcelIds": ["parcel-a"]
+        },
+        {
+          "id": "block-b",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[100, 20], [200, 20], [200, 150], [100, 150], [100, 20]]]
+          },
+          "parcelIds": ["parcel-b"]
+        },
+        {
+          "id": "block-c",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[200, 20], [300, 20], [300, 150], [200, 150], [200, 20]]]
+          },
+          "parcelIds": ["parcel-c"]
+        },
+        {
+          "id": "block-d",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[0, 150], [100, 150], [100, 280], [0, 280], [0, 150]]]
+          },
+          "parcelIds": ["parcel-d"]
+        },
+        {
+          "id": "block-e",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[100, 150], [200, 150], [200, 280], [100, 280], [100, 150]]]
+          },
+          "parcelIds": ["parcel-e"]
+        },
+        {
+          "id": "block-f",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[300, 150], [400, 150], [400, 280], [300, 280], [300, 150]]]
+          },
+          "parcelIds": ["parcel-f"]
+        }
+      ],
+      "urbanId": "harbor-district"
+    }
+  ],
+
+  "parcels": [
+    {
+      "id": "parcel-a",
+      "name": "Parcel A - Perimeter Block",
+      "typology": "O",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5, 25], [95, 25], [95, 145], [5, 145], [5, 25]]]
+      },
+      "builtSides": [0, 1, 2, 3],
+      "buildingIds": ["building-a1"],
+      "setbacks": {
+        "front": 3,
+        "rear": 3,
+        "side": 3,
+        "perEdge": [3, 3, 3, 3]
+      },
+      "zoning": {
+        "code": "RH-3",
+        "maxHeight": 25,
+        "maxFloors": 8,
+        "maxFAR": 4.5,
+        "maxSCR": 0.65,
+        "minOpenSpace": 0.15
+      },
+      "metrics": {
+        "area": 10800,
+        "scr": 0.52,
+        "far": 4.16,
+        "openSpace": 5184,
+        "openSpaceRatio": 0.48
+      },
+      "configuration": {
+        "id": "config-a-optimal",
+        "buildingTypology": "O",
+        "variant": "standard",
+        "spans": [4, 4, 4, 4],
+        "depth": 13,
+        "rotation": 0,
+        "mirrored": false,
+        "score": 0.92
+      },
+      "networkId": "network-main"
+    },
+    {
+      "id": "parcel-b",
+      "name": "Parcel B - U-Shape Block",
+      "typology": "U",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[105, 25], [195, 25], [195, 145], [105, 145], [105, 25]]]
+      },
+      "builtSides": [0, 1, 2],
+      "buildingIds": ["building-b1"],
+      "setbacks": {
+        "front": 3,
+        "rear": 5,
+        "side": 3
+      },
+      "zoning": {
+        "code": "RH-3",
+        "maxHeight": 25,
+        "maxFloors": 8,
+        "maxFAR": 4.5,
+        "maxSCR": 0.55
+      },
+      "metrics": {
+        "area": 10800,
+        "scr": 0.45,
+        "far": 3.6,
+        "openSpace": 5940,
+        "openSpaceRatio": 0.55
+      },
+      "configuration": {
+        "id": "config-b-optimal",
+        "buildingTypology": "U",
+        "variant": "standard",
+        "spans": [3, 4, 3],
+        "depth": 13,
+        "rotation": 0,
+        "mirrored": false,
+        "score": 0.88
+      },
+      "networkId": "network-main"
+    },
+    {
+      "id": "parcel-c",
+      "name": "Parcel C - L-Shape Block",
+      "typology": "L",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[205, 25], [295, 25], [295, 145], [205, 145], [205, 25]]]
+      },
+      "builtSides": [0, 1],
+      "buildingIds": ["building-c1"],
+      "setbacks": {
+        "front": 3,
+        "rear": 5,
+        "side": 3
+      },
+      "zoning": {
+        "code": "RH-2",
+        "maxHeight": 20,
+        "maxFloors": 6,
+        "maxFAR": 3.5,
+        "maxSCR": 0.45
+      },
+      "metrics": {
+        "area": 10800,
+        "scr": 0.38,
+        "far": 2.28,
+        "openSpace": 6696,
+        "openSpaceRatio": 0.62
+      },
+      "configuration": {
+        "id": "config-c-optimal",
+        "buildingTypology": "L",
+        "variant": "standard",
+        "spans": [3, 4],
+        "depth": 13,
+        "rotation": 0,
+        "mirrored": false,
+        "score": 0.85
+      },
+      "networkId": "network-main"
+    },
+    {
+      "id": "parcel-d",
+      "name": "Parcel D - Slab Block",
+      "typology": "II",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5, 155], [95, 155], [95, 275], [5, 275], [5, 155]]]
+      },
+      "builtSides": [1, 3],
+      "buildingIds": ["building-d1", "building-d2"],
+      "setbacks": {
+        "front": 3,
+        "rear": 3,
+        "side": 5
+      },
+      "zoning": {
+        "code": "RH-3",
+        "maxHeight": 30,
+        "maxFloors": 10,
+        "maxFAR": 5.0,
+        "maxSCR": 0.50
+      },
+      "metrics": {
+        "area": 10800,
+        "scr": 0.42,
+        "far": 4.2,
+        "openSpace": 6264,
+        "openSpaceRatio": 0.58
+      },
+      "configuration": {
+        "id": "config-d-optimal",
+        "buildingTypology": "slab",
+        "variant": "parallel",
+        "spans": [4, 4],
+        "depth": 13,
+        "rotation": 90,
+        "mirrored": false,
+        "score": 0.87
+      },
+      "networkId": "network-main"
+    },
+    {
+      "id": "parcel-e",
+      "name": "Parcel E - Tower Site",
+      "typology": "I",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[105, 155], [195, 155], [195, 275], [105, 275], [105, 155]]]
+      },
+      "builtSides": [0],
+      "buildingIds": ["building-e1"],
+      "setbacks": {
+        "front": 5,
+        "rear": 8,
+        "side": 8
+      },
+      "zoning": {
+        "code": "RC-4",
+        "maxHeight": 60,
+        "maxFloors": 20,
+        "maxFAR": 8.0,
+        "maxSCR": 0.35
+      },
+      "metrics": {
+        "area": 10800,
+        "scr": 0.24,
+        "far": 4.8,
+        "openSpace": 8208,
+        "openSpaceRatio": 0.76
+      },
+      "configuration": {
+        "id": "config-e-optimal",
+        "buildingTypology": "point",
+        "variant": "standard",
+        "spans": [3, 3],
+        "depth": 18,
+        "rotation": 0,
+        "mirrored": false,
+        "score": 0.91
+      },
+      "networkId": "network-main"
+    },
+    {
+      "id": "parcel-f",
+      "name": "Parcel F - Waterfront Premium",
+      "typology": "U",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[305, 155], [395, 155], [395, 275], [305, 275], [305, 155]]]
+      },
+      "builtSides": [0, 1, 3],
+      "buildingIds": ["building-f1"],
+      "setbacks": {
+        "front": 5,
+        "rear": 8,
+        "side": 5
+      },
+      "zoning": {
+        "code": "RC-3",
+        "maxHeight": 40,
+        "maxFloors": 12,
+        "maxFAR": 5.5,
+        "maxSCR": 0.50
+      },
+      "metrics": {
+        "area": 10800,
+        "scr": 0.42,
+        "far": 5.04,
+        "openSpace": 6264,
+        "openSpaceRatio": 0.58
+      },
+      "configuration": {
+        "id": "config-f-optimal",
+        "buildingTypology": "U",
+        "variant": "standard",
+        "spans": [3, 5, 3],
+        "depth": 13,
+        "rotation": 180,
+        "mirrored": false,
+        "score": 0.89
+      },
+      "networkId": "network-main"
+    }
+  ],
+
+  "buildings": [
+    {
+      "id": "building-a1",
+      "name": "Harbor Court",
+      "typology": "O",
+      "variant": "standard",
+      "parcelId": "parcel-a",
+      "coreIds": ["core-a1-1", "core-a1-2", "core-a1-3", "core-a1-4", "core-a1-5", "core-a1-6", "core-a1-7", "core-a1-8"],
+      "coreArrangement": "O-shaped",
+      "geometry": {
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [[[8, 28], [92, 28], [92, 142], [8, 142], [8, 28]]]
+        },
+        "height": 24,
+        "floors": 8,
+        "floorHeight": 3.0
+      },
+      "wings": [
+        {
+          "id": "wing-north",
+          "direction": "north",
+          "spans": 4,
+          "length": 72,
+          "depth": 13,
+          "angle": 90,
+          "coreIds": ["core-a1-1", "core-a1-2"]
+        },
+        {
+          "id": "wing-east",
+          "direction": "east",
+          "spans": 4,
+          "length": 102,
+          "depth": 13,
+          "angle": 90,
+          "coreIds": ["core-a1-3", "core-a1-4"]
+        },
+        {
+          "id": "wing-south",
+          "direction": "south",
+          "spans": 4,
+          "length": 72,
+          "depth": 13,
+          "angle": 90,
+          "coreIds": ["core-a1-5", "core-a1-6"]
+        },
+        {
+          "id": "wing-west",
+          "direction": "west",
+          "spans": 4,
+          "length": 102,
+          "depth": 13,
+          "angle": 90,
+          "coreIds": ["core-a1-7", "core-a1-8"]
+        }
+      ],
+      "levels": [
+        {
+          "level": 0,
+          "name": "Ground Floor",
+          "elevation": 0,
+          "height": 4.5,
+          "use": "retail",
+          "grossArea": 5616,
+          "netArea": 4500
+        },
+        {
+          "level": 1,
+          "name": "Level 1",
+          "elevation": 4.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 5616,
+          "netArea": 4600
+        },
+        {
+          "level": 2,
+          "name": "Level 2",
+          "elevation": 7.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 5616,
+          "netArea": 4600
+        },
+        {
+          "level": 3,
+          "name": "Level 3",
+          "elevation": 10.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 5616,
+          "netArea": 4600
+        },
+        {
+          "level": 4,
+          "name": "Level 4",
+          "elevation": 13.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 5616,
+          "netArea": 4600
+        },
+        {
+          "level": 5,
+          "name": "Level 5",
+          "elevation": 16.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 5616,
+          "netArea": 4600
+        },
+        {
+          "level": 6,
+          "name": "Level 6",
+          "elevation": 19.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 5616,
+          "netArea": 4600
+        },
+        {
+          "level": 7,
+          "name": "Level 7",
+          "elevation": 22.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 5616,
+          "netArea": 4600
+        }
+      ],
+      "metrics": {
+        "gfa": 44928,
+        "nfa": 36700,
+        "efficiency": 0.82,
+        "footprintArea": 5616,
+        "totalUnits": 336,
+        "unitMix": {
+          "STUDIO-B": 32,
+          "1BR-B": 112,
+          "2BR-B": 144,
+          "3BR-A": 48
+        },
+        "parkingSpaces": 280
+      },
+      "position": { "x": 50, "y": 85, "z": 0 },
+      "rotation": 0
+    },
+
+    {
+      "id": "building-b1",
+      "name": "Harbor View",
+      "typology": "U",
+      "variant": "standard",
+      "parcelId": "parcel-b",
+      "coreIds": ["core-b1-1", "core-b1-2", "core-b1-3", "core-b1-4", "core-b1-5", "core-b1-6"],
+      "coreArrangement": "U-shaped",
+      "geometry": {
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [[[108, 28], [192, 28], [192, 80], [165, 80], [165, 142], [135, 142], [135, 80], [108, 80], [108, 28]]]
+        },
+        "height": 24,
+        "floors": 8,
+        "floorHeight": 3.0
+      },
+      "wings": [
+        {
+          "id": "wing-south",
+          "direction": "south",
+          "spans": 4,
+          "length": 72,
+          "depth": 13,
+          "coreIds": ["core-b1-1", "core-b1-2"]
+        },
+        {
+          "id": "wing-west",
+          "direction": "west",
+          "spans": 3,
+          "length": 50,
+          "depth": 13,
+          "coreIds": ["core-b1-3"]
+        },
+        {
+          "id": "wing-east",
+          "direction": "east",
+          "spans": 3,
+          "length": 50,
+          "depth": 13,
+          "coreIds": ["core-b1-4"]
+        }
+      ],
+      "levels": [
+        {
+          "level": 0,
+          "name": "Ground Floor",
+          "elevation": 0,
+          "height": 4.5,
+          "use": "retail",
+          "grossArea": 4860
+        },
+        {
+          "level": 1,
+          "name": "Level 1",
+          "elevation": 4.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 4860
+        },
+        {
+          "level": 2,
+          "name": "Level 2",
+          "elevation": 7.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 4860
+        },
+        {
+          "level": 3,
+          "name": "Level 3",
+          "elevation": 10.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 4860
+        },
+        {
+          "level": 4,
+          "name": "Level 4",
+          "elevation": 13.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 4860
+        },
+        {
+          "level": 5,
+          "name": "Level 5",
+          "elevation": 16.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 4860
+        },
+        {
+          "level": 6,
+          "name": "Level 6",
+          "elevation": 19.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 4860
+        },
+        {
+          "level": 7,
+          "name": "Level 7",
+          "elevation": 22.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 4860
+        }
+      ],
+      "metrics": {
+        "gfa": 38880,
+        "nfa": 31104,
+        "efficiency": 0.80,
+        "footprintArea": 4860,
+        "totalUnits": 240,
+        "unitMix": {
+          "STUDIO-B": 24,
+          "1BR-B": 80,
+          "2BR-B": 104,
+          "3BR-A": 32
+        },
+        "parkingSpaces": 200
+      },
+      "position": { "x": 150, "y": 85, "z": 0 },
+      "rotation": 0
+    },
+
+    {
+      "id": "building-c1",
+      "name": "Harbor Corner",
+      "typology": "L",
+      "variant": "standard",
+      "parcelId": "parcel-c",
+      "coreIds": ["core-c1-1", "core-c1-2", "core-c1-3", "core-c1-4"],
+      "coreArrangement": "L-shaped",
+      "geometry": {
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [[[208, 28], [292, 28], [292, 80], [260, 80], [260, 142], [208, 142], [208, 28]]]
+        },
+        "height": 18,
+        "floors": 6,
+        "floorHeight": 3.0
+      },
+      "wings": [
+        {
+          "id": "wing-south",
+          "direction": "south",
+          "spans": 3,
+          "length": 52,
+          "depth": 13,
+          "coreIds": ["core-c1-1", "core-c1-2"]
+        },
+        {
+          "id": "wing-west",
+          "direction": "west",
+          "spans": 4,
+          "length": 62,
+          "depth": 13,
+          "coreIds": ["core-c1-3", "core-c1-4"]
+        }
+      ],
+      "levels": [
+        {
+          "level": 0,
+          "name": "Ground Floor",
+          "elevation": 0,
+          "height": 4.5,
+          "use": "retail",
+          "grossArea": 4104
+        },
+        {
+          "level": 1,
+          "name": "Level 1",
+          "elevation": 4.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 4104
+        },
+        {
+          "level": 2,
+          "name": "Level 2",
+          "elevation": 7.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 4104
+        },
+        {
+          "level": 3,
+          "name": "Level 3",
+          "elevation": 10.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 4104
+        },
+        {
+          "level": 4,
+          "name": "Level 4",
+          "elevation": 13.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 4104
+        },
+        {
+          "level": 5,
+          "name": "Level 5",
+          "elevation": 16.5,
+          "height": 3.0,
+          "use": "residential",
+          "grossArea": 4104
+        }
+      ],
+      "metrics": {
+        "gfa": 24624,
+        "nfa": 19700,
+        "efficiency": 0.80,
+        "footprintArea": 4104,
+        "totalUnits": 144,
+        "unitMix": {
+          "STUDIO-B": 12,
+          "1BR-B": 48,
+          "2BR-B": 60,
+          "3BR-A": 24
+        },
+        "parkingSpaces": 120
+      },
+      "position": { "x": 250, "y": 85, "z": 0 },
+      "rotation": 0
+    },
+
+    {
+      "id": "building-d1",
+      "name": "Harbor Slab North",
+      "typology": "slab",
+      "variant": "standard",
+      "parcelId": "parcel-d",
+      "coreIds": ["core-d1-1", "core-d1-2"],
+      "coreArrangement": "linear",
+      "geometry": {
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [[[8, 158], [92, 158], [92, 184], [8, 184], [8, 158]]]
+        },
+        "height": 30,
+        "floors": 10,
+        "floorHeight": 3.0
+      },
+      "wings": [
+        {
+          "id": "wing-main",
+          "direction": "east-west",
+          "spans": 4,
+          "length": 84,
+          "depth": 13,
+          "coreIds": ["core-d1-1", "core-d1-2"]
+        }
+      ],
+      "metrics": {
+        "gfa": 22620,
+        "nfa": 18548,
+        "efficiency": 0.82,
+        "footprintArea": 2262,
+        "totalUnits": 120,
+        "unitMix": {
+          "1BR-B": 40,
+          "2BR-B": 60,
+          "3BR-A": 20
+        },
+        "parkingSpaces": 100
+      },
+      "position": { "x": 50, "y": 171, "z": 0 },
+      "rotation": 0
+    },
+
+    {
+      "id": "building-d2",
+      "name": "Harbor Slab South",
+      "typology": "slab",
+      "variant": "standard",
+      "parcelId": "parcel-d",
+      "coreIds": ["core-d2-1", "core-d2-2"],
+      "coreArrangement": "linear",
+      "geometry": {
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [[[8, 246], [92, 246], [92, 272], [8, 272], [8, 246]]]
+        },
+        "height": 30,
+        "floors": 10,
+        "floorHeight": 3.0
+      },
+      "wings": [
+        {
+          "id": "wing-main",
+          "direction": "east-west",
+          "spans": 4,
+          "length": 84,
+          "depth": 13,
+          "coreIds": ["core-d2-1", "core-d2-2"]
+        }
+      ],
+      "metrics": {
+        "gfa": 22620,
+        "nfa": 18548,
+        "efficiency": 0.82,
+        "footprintArea": 2262,
+        "totalUnits": 120,
+        "unitMix": {
+          "1BR-B": 40,
+          "2BR-B": 60,
+          "3BR-A": 20
+        },
+        "parkingSpaces": 100
+      },
+      "position": { "x": 50, "y": 259, "z": 0 },
+      "rotation": 0
+    },
+
+    {
+      "id": "building-e1",
+      "name": "Harbor Tower",
+      "typology": "point",
+      "variant": "standard",
+      "parcelId": "parcel-e",
+      "coreIds": ["core-e1-1"],
+      "coreArrangement": "central",
+      "geometry": {
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [[[132, 187], [168, 187], [168, 243], [132, 243], [132, 187]]]
+        },
+        "height": 60,
+        "floors": 20,
+        "floorHeight": 3.0
+      },
+      "levels": [
+        {
+          "level": 0,
+          "name": "Lobby",
+          "elevation": 0,
+          "height": 6.0,
+          "use": "lobby",
+          "grossArea": 2016
+        },
+        {
+          "level": 1,
+          "name": "Amenity Level",
+          "elevation": 6.0,
+          "height": 4.5,
+          "use": "amenity",
+          "grossArea": 2016
+        }
+      ],
+      "metrics": {
+        "gfa": 51840,
+        "nfa": 40435,
+        "efficiency": 0.78,
+        "footprintArea": 2592,
+        "totalUnits": 280,
+        "unitMix": {
+          "STUDIO-C": 20,
+          "1BR-C": 80,
+          "2BR-C": 120,
+          "3BR-B": 50,
+          "PH-A": 10
+        },
+        "parkingSpaces": 350
+      },
+      "position": { "x": 150, "y": 215, "z": 0 },
+      "rotation": 0
+    },
+
+    {
+      "id": "building-f1",
+      "name": "Harbor Residences",
+      "typology": "U",
+      "variant": "premium",
+      "parcelId": "parcel-f",
+      "coreIds": ["core-f1-1", "core-f1-2", "core-f1-3", "core-f1-4", "core-f1-5", "core-f1-6"],
+      "coreArrangement": "U-shaped",
+      "geometry": {
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [[[308, 158], [392, 158], [392, 272], [360, 272], [360, 210], [340, 210], [340, 272], [308, 272], [308, 158]]]
+        },
+        "height": 36,
+        "floors": 12,
+        "floorHeight": 3.0
+      },
+      "wings": [
+        {
+          "id": "wing-north",
+          "direction": "north",
+          "spans": 5,
+          "length": 84,
+          "depth": 13,
+          "coreIds": ["core-f1-1", "core-f1-2"]
+        },
+        {
+          "id": "wing-west",
+          "direction": "west",
+          "spans": 3,
+          "length": 62,
+          "depth": 13,
+          "coreIds": ["core-f1-3"]
+        },
+        {
+          "id": "wing-east",
+          "direction": "east",
+          "spans": 3,
+          "length": 62,
+          "depth": 13,
+          "coreIds": ["core-f1-4"]
+        }
+      ],
+      "metrics": {
+        "gfa": 54432,
+        "nfa": 43546,
+        "efficiency": 0.80,
+        "footprintArea": 4536,
+        "totalUnits": 336,
+        "unitMix": {
+          "1BR-C": 72,
+          "2BR-C": 168,
+          "3BR-B": 72,
+          "PH-A": 24
+        },
+        "parkingSpaces": 400
+      },
+      "position": { "x": 350, "y": 215, "z": 0 },
+      "rotation": 0
+    }
+  ],
+
+  "cores": [
+    {
+      "id": "core-a1-1",
+      "typeId": "13-DL-2",
+      "buildingId": "building-a1",
+      "wingId": "wing-north",
+      "position": { "x": 26, "y": 135, "z": 0 },
+      "rotation": 0,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 7 }
+    },
+    {
+      "id": "core-a1-2",
+      "typeId": "13-DL-2",
+      "buildingId": "building-a1",
+      "wingId": "wing-north",
+      "position": { "x": 74, "y": 135, "z": 0 },
+      "rotation": 0,
+      "mirrored": true,
+      "floors": { "start": 0, "end": 7 }
+    },
+    {
+      "id": "core-a1-3",
+      "typeId": "13-DL-2",
+      "buildingId": "building-a1",
+      "wingId": "wing-east",
+      "position": { "x": 85, "y": 59, "z": 0 },
+      "rotation": 90,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 7 }
+    },
+    {
+      "id": "core-a1-4",
+      "typeId": "13-DL-2",
+      "buildingId": "building-a1",
+      "wingId": "wing-east",
+      "position": { "x": 85, "y": 111, "z": 0 },
+      "rotation": 90,
+      "mirrored": true,
+      "floors": { "start": 0, "end": 7 }
+    },
+    {
+      "id": "core-a1-5",
+      "typeId": "13-DL-2",
+      "buildingId": "building-a1",
+      "wingId": "wing-south",
+      "position": { "x": 74, "y": 35, "z": 0 },
+      "rotation": 180,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 7 }
+    },
+    {
+      "id": "core-a1-6",
+      "typeId": "13-DL-2",
+      "buildingId": "building-a1",
+      "wingId": "wing-south",
+      "position": { "x": 26, "y": 35, "z": 0 },
+      "rotation": 180,
+      "mirrored": true,
+      "floors": { "start": 0, "end": 7 }
+    },
+    {
+      "id": "core-a1-7",
+      "typeId": "13-DL-2",
+      "buildingId": "building-a1",
+      "wingId": "wing-west",
+      "position": { "x": 15, "y": 111, "z": 0 },
+      "rotation": 270,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 7 }
+    },
+    {
+      "id": "core-a1-8",
+      "typeId": "13-DL-2",
+      "buildingId": "building-a1",
+      "wingId": "wing-west",
+      "position": { "x": 15, "y": 59, "z": 0 },
+      "rotation": 270,
+      "mirrored": true,
+      "floors": { "start": 0, "end": 7 }
+    },
+    {
+      "id": "core-b1-1",
+      "typeId": "13-DL-2",
+      "buildingId": "building-b1",
+      "wingId": "wing-south",
+      "position": { "x": 126, "y": 35, "z": 0 },
+      "rotation": 180,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 7 }
+    },
+    {
+      "id": "core-b1-2",
+      "typeId": "13-DL-2",
+      "buildingId": "building-b1",
+      "wingId": "wing-south",
+      "position": { "x": 174, "y": 35, "z": 0 },
+      "rotation": 180,
+      "mirrored": true,
+      "floors": { "start": 0, "end": 7 }
+    },
+    {
+      "id": "core-b1-3",
+      "typeId": "13-DL-1",
+      "buildingId": "building-b1",
+      "wingId": "wing-west",
+      "position": { "x": 115, "y": 85, "z": 0 },
+      "rotation": 270,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 7 }
+    },
+    {
+      "id": "core-b1-4",
+      "typeId": "13-DL-1",
+      "buildingId": "building-b1",
+      "wingId": "wing-east",
+      "position": { "x": 185, "y": 85, "z": 0 },
+      "rotation": 90,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 7 }
+    },
+    {
+      "id": "core-c1-1",
+      "typeId": "13-DL-1",
+      "buildingId": "building-c1",
+      "wingId": "wing-south",
+      "position": { "x": 226, "y": 35, "z": 0 },
+      "rotation": 180,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 5 }
+    },
+    {
+      "id": "core-c1-2",
+      "typeId": "13-DL-1",
+      "buildingId": "building-c1",
+      "wingId": "wing-south",
+      "position": { "x": 274, "y": 35, "z": 0 },
+      "rotation": 180,
+      "mirrored": true,
+      "floors": { "start": 0, "end": 5 }
+    },
+    {
+      "id": "core-c1-3",
+      "typeId": "13-DL-2",
+      "buildingId": "building-c1",
+      "wingId": "wing-west",
+      "position": { "x": 215, "y": 72, "z": 0 },
+      "rotation": 270,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 5 }
+    },
+    {
+      "id": "core-c1-4",
+      "typeId": "13-DL-2",
+      "buildingId": "building-c1",
+      "wingId": "wing-west",
+      "position": { "x": 215, "y": 120, "z": 0 },
+      "rotation": 270,
+      "mirrored": true,
+      "floors": { "start": 0, "end": 5 }
+    },
+    {
+      "id": "core-d1-1",
+      "typeId": "13-DL-2",
+      "buildingId": "building-d1",
+      "wingId": "wing-main",
+      "position": { "x": 28, "y": 171, "z": 0 },
+      "rotation": 0,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 9 }
+    },
+    {
+      "id": "core-d1-2",
+      "typeId": "13-DL-2",
+      "buildingId": "building-d1",
+      "wingId": "wing-main",
+      "position": { "x": 72, "y": 171, "z": 0 },
+      "rotation": 0,
+      "mirrored": true,
+      "floors": { "start": 0, "end": 9 }
+    },
+    {
+      "id": "core-d2-1",
+      "typeId": "13-DL-2",
+      "buildingId": "building-d2",
+      "wingId": "wing-main",
+      "position": { "x": 28, "y": 259, "z": 0 },
+      "rotation": 0,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 9 }
+    },
+    {
+      "id": "core-d2-2",
+      "typeId": "13-DL-2",
+      "buildingId": "building-d2",
+      "wingId": "wing-main",
+      "position": { "x": 72, "y": 259, "z": 0 },
+      "rotation": 0,
+      "mirrored": true,
+      "floors": { "start": 0, "end": 9 }
+    },
+    {
+      "id": "core-e1-1",
+      "typeId": "18-PT-1",
+      "buildingId": "building-e1",
+      "position": { "x": 150, "y": 215, "z": 0 },
+      "rotation": 0,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 19 }
+    },
+    {
+      "id": "core-f1-1",
+      "typeId": "13-SL-1",
+      "buildingId": "building-f1",
+      "wingId": "wing-north",
+      "position": { "x": 326, "y": 165, "z": 0 },
+      "rotation": 0,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 11 }
+    },
+    {
+      "id": "core-f1-2",
+      "typeId": "13-SL-1",
+      "buildingId": "building-f1",
+      "wingId": "wing-north",
+      "position": { "x": 374, "y": 165, "z": 0 },
+      "rotation": 0,
+      "mirrored": true,
+      "floors": { "start": 0, "end": 11 }
+    },
+    {
+      "id": "core-f1-3",
+      "typeId": "13-DL-1",
+      "buildingId": "building-f1",
+      "wingId": "wing-west",
+      "position": { "x": 315, "y": 215, "z": 0 },
+      "rotation": 270,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 11 }
+    },
+    {
+      "id": "core-f1-4",
+      "typeId": "13-DL-1",
+      "buildingId": "building-f1",
+      "wingId": "wing-east",
+      "position": { "x": 385, "y": 215, "z": 0 },
+      "rotation": 90,
+      "mirrored": false,
+      "floors": { "start": 0, "end": 11 }
+    }
+  ],
+
+  "summary": {
+    "projectTotals": {
+      "totalGFA": 260344,
+      "totalNFA": 208275,
+      "averageEfficiency": 0.80,
+      "totalUnits": 1576,
+      "totalBedrooms": 3650,
+      "totalParkingSpaces": 1550,
+      "parkingRatio": 0.98
+    },
+    "unitMixSummary": {
+      "STUDIO-B": 88,
+      "STUDIO-C": 20,
+      "1BR-B": 320,
+      "1BR-C": 152,
+      "2BR-B": 428,
+      "2BR-C": 288,
+      "3BR-A": 144,
+      "3BR-B": 122,
+      "PH-A": 34
+    },
+    "buildingTypologyCount": {
+      "O": 1,
+      "U": 2,
+      "L": 1,
+      "slab": 2,
+      "point": 1
+    },
+    "parcelTypologyCount": {
+      "O": 1,
+      "U": 2,
+      "L": 1,
+      "II": 1,
+      "I": 1
+    },
+    "coreTypeCount": {
+      "13-DL-1": 6,
+      "13-DL-2": 12,
+      "13-SL-1": 2,
+      "18-PT-1": 1
+    }
+  }
+}

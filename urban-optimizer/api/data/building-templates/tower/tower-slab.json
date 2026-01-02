@@ -1,0 +1,36 @@
+{
+  "id": "tower-slab",
+  "name": "Slab Tower",
+  "category": "tower",
+  "description": "Linear high-rise tower, 10-15 floors. Good for narrow sites with view corridors.",
+  "applicability": {
+    "minArea": 3000,
+    "maxArea": 12000,
+    "aspectRatio": { "min": 1.5, "max": 4.0 },
+    "parcelTypes": ["TypeI", "TypeII"],
+    "minFar": 5.0,
+    "maxFar": 12.0
+  },
+  "massing": {
+    "baseTypology": "Slab",
+    "wingRatios": [1.0],
+    "depthOptions": [16, 18, 20],
+    "floors": { "min": 10, "max": 15 }
+  },
+  "parking": {
+    "strategy": "underground",
+    "ratio": 0.8,
+    "levels": 2,
+    "location": "below"
+  },
+  "unitMix": {
+    "studio": 0.12,
+    "1BR": 0.38,
+    "2BR": 0.38,
+    "3BR": 0.12
+  },
+  "construction": {
+    "type": "TypeI",
+    "podiumFloors": 0
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "wrap-three-sided-small",
+  "name": "Three-Sided Wrap (Small)",
+  "category": "wrap",
+  "description": "U-shaped building with 4 floors, surface parking in courtyard. Standard urban multifamily.",
+  "applicability": {
+    "minArea": 3000,
+    "maxArea": 8000,
+    "aspectRatio": { "min": 0.6, "max": 1.8 },
+    "parcelTypes": ["TypeII", "TypeL", "TypeU"],
+    "minWidth": 40,
+    "maxFar": 4.5
+  },
+  "massing": {
+    "baseTypology": "U",
+    "wingRatios": [0.3, 0.4, 0.5],
+    "depthOptions": [13, 16, 18],
+    "courtyard": {
+      "minRatio": 0.25,
+      "maxRatio": 0.40,
+      "minWidth": 25,
+      "minDepth": 25
+    },
+    "floors": { "min": 4, "max": 4 }
+  },
+  "parking": {
+    "strategy": "surface",
+    "ratio": 1.0,
+    "location": "internal"
+  },
+  "unitMix": {
+    "studio": 0.15,
+    "1BR": 0.40,
+    "2BR": 0.35,
+    "3BR": 0.10
+  },
+  "construction": {
+    "type": "TypeVA",
+    "podiumFloors": 0,
+    "maxWoodFloors": 4
+  }
+}

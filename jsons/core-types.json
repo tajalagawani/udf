@@ -1,0 +1,1883 @@
+{
+  "$schema": "../schemas/udf-schema.json#/definitions/Libraries/properties/coreTypes",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "Standard Core Type Library",
+    "description": "Comprehensive residential core types for multi-family buildings",
+    "author": "UDF System",
+    "created": "2024-12-25",
+    "units": "metric",
+    "namingConvention": "[DEPTH]-[CORRIDOR_TYPE]-[VARIANT]"
+  },
+  "corridorTypes": {
+    "DL": {
+      "code": "DL",
+      "name": "Double-Loaded",
+      "description": "Units on both sides of central corridor",
+      "typicalEfficiency": 0.82,
+      "advantages": ["High efficiency", "Maximum units per floor"],
+      "disadvantages": ["Internal corridors", "Single aspect units possible"]
+    },
+    "SL": {
+      "code": "SL",
+      "name": "Single-Loaded",
+      "description": "Units on one side of corridor only",
+      "typicalEfficiency": 0.72,
+      "advantages": ["Better natural light", "Cross ventilation", "Views"],
+      "disadvantages": ["Lower efficiency", "Longer corridors"]
+    },
+    "PT": {
+      "code": "PT",
+      "name": "Point-Access",
+      "description": "Units radiate from central core, no corridor",
+      "typicalEfficiency": 0.78,
+      "advantages": ["No corridors", "All corner units", "Privacy"],
+      "disadvantages": ["Limited units per floor", "Complex geometry"]
+    },
+    "GA": {
+      "code": "GA",
+      "name": "Gallery-Access",
+      "description": "Open-air exterior corridor",
+      "typicalEfficiency": 0.70,
+      "advantages": ["Natural ventilation in corridor", "Through units possible"],
+      "disadvantages": ["Weather exposure", "Privacy concerns"]
+    },
+    "SK": {
+      "code": "SK",
+      "name": "Skip-Stop",
+      "description": "Elevator stops every 2-3 floors",
+      "typicalEfficiency": 0.80,
+      "advantages": ["Reduced corridor space", "Duplex units possible"],
+      "disadvantages": ["Walk-up to some units", "Accessibility challenges"]
+    }
+  },
+  "depthCategories": {
+    "standard": {
+      "range": [11, 13],
+      "description": "Standard residential depth for slab buildings",
+      "typicalUse": ["affordable", "market-rate", "rental"]
+    },
+    "pointHouse": {
+      "range": [16, 18],
+      "description": "Deeper floor plate for tower buildings",
+      "typicalUse": ["luxury", "condo", "tower"]
+    },
+    "extended": {
+      "range": [20, 24],
+      "description": "Extended depth for large floor plates",
+      "typicalUse": ["commercial", "hotel", "mixed-use"]
+    }
+  },
+  "coreTypes": {
+    "11-DL-1": {
+      "id": "11-DL-1",
+      "name": "Compact Double-Loaded Core",
+      "description": "Efficient 11m depth core with 4 units per floor, ideal for affordable housing",
+      "corridorType": "DL",
+      "marketSegment": "affordable",
+      "dimensions": {
+        "depth": 11.0,
+        "width": 12.0,
+        "spans": 2,
+        "spanModule": 6.0,
+        "floorHeight": 2.7,
+        "floorToFloor": 3.0,
+        "corridorWidth": 1.4,
+        "corridorLength": 10.0
+      },
+      "staircase": {
+        "id": "stair-1",
+        "position": "center",
+        "type": "scissor",
+        "dimensions": {
+          "width": 2.4,
+          "depth": 4.5,
+          "area": 10.8
+        },
+        "stairs": {
+          "width": 1.1,
+          "riserHeight": 0.178,
+          "treadDepth": 0.28,
+          "risersPerFlight": 10,
+          "landings": 2
+        },
+        "hasElevator": true,
+        "elevatorCount": 1,
+        "elevatorType": "hydraulic",
+        "elevatorCapacity": 8,
+        "elevatorDimensions": {
+          "width": 1.5,
+          "depth": 1.4,
+          "doorWidth": 0.9
+        },
+        "fireStair": true,
+        "pressurized": false,
+        "smokeVent": true,
+        "exitDischarge": "ground-level"
+      },
+      "corridor": {
+        "type": "double-loaded",
+        "width": 1.4,
+        "length": 10.0,
+        "area": 14.0,
+        "lighting": "led-ceiling",
+        "ventilation": "mechanical",
+        "finishes": {
+          "floor": "vinyl-tile",
+          "wall": "painted-drywall",
+          "ceiling": "acoustic-tile"
+        }
+      },
+      "unitSlots": [
+        {
+          "id": "slot-nw",
+          "position": "nw",
+          "positionCoordinates": { "x": -3.0, "y": 5.5 },
+          "unitTypeId": "2BR-A",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north",
+          "entryFrom": "corridor-east"
+        },
+        {
+          "id": "slot-ne",
+          "position": "ne",
+          "positionCoordinates": { "x": 3.0, "y": 5.5 },
+          "unitTypeId": "2BR-A",
+          "rotation": 0,
+          "mirrored": true,
+          "windowWall": "north",
+          "entryFrom": "corridor-west"
+        },
+        {
+          "id": "slot-sw",
+          "position": "sw",
+          "positionCoordinates": { "x": -3.0, "y": -5.5 },
+          "unitTypeId": "1BR-A",
+          "rotation": 180,
+          "mirrored": false,
+          "windowWall": "south",
+          "entryFrom": "corridor-east"
+        },
+        {
+          "id": "slot-se",
+          "position": "se",
+          "positionCoordinates": { "x": 3.0, "y": -5.5 },
+          "unitTypeId": "1BR-A",
+          "rotation": 180,
+          "mirrored": true,
+          "windowWall": "south",
+          "entryFrom": "corridor-west"
+        }
+      ],
+      "unitMix": {
+        "1BR-A": 2,
+        "2BR-A": 2
+      },
+      "metrics": {
+        "grossFloorArea": 132.0,
+        "netFloorArea": 107.2,
+        "circulationArea": 24.8,
+        "efficiency": 0.81,
+        "unitsPerFloor": 4,
+        "bedroomsPerFloor": 6,
+        "avgUnitArea": 26.8,
+        "coreToFacadeRatio": 0.15
+      },
+      "mep": {
+        "electrical": {
+          "riserLocation": "stair-shaft",
+          "meterRoom": false,
+          "panelPerFloor": true,
+          "amperage": 200
+        },
+        "plumbing": {
+          "risers": 2,
+          "riserLocations": ["nw-bathroom", "se-bathroom"],
+          "wetWalls": ["shared-bath-walls"]
+        },
+        "hvac": {
+          "type": "split-system",
+          "condenserLocation": "balcony-or-roof",
+          "ventilation": "individual-erv"
+        },
+        "fireProtection": {
+          "sprinklered": true,
+          "standpipe": true,
+          "fireAlarmPanel": "ground-floor"
+        }
+      },
+      "compliance": {
+        "maxTravelDistance": 23.0,
+        "actualTravelDistance": 18.0,
+        "meansOfEgress": 1,
+        "accessibleRoute": true,
+        "accessibleUnits": 1,
+        "fireRating": "1-hour",
+        "soundTransmissionClass": 50
+      },
+      "structure": {
+        "system": "concrete-slab",
+        "columns": [
+          { "id": "col-1", "position": { "x": -6.0, "y": 0 }, "size": "400x400" },
+          { "id": "col-2", "position": { "x": 0, "y": 0 }, "size": "400x400" },
+          { "id": "col-3", "position": { "x": 6.0, "y": 0 }, "size": "400x400" }
+        ],
+        "slabThickness": 200,
+        "beams": false
+      },
+      "economics": {
+        "coreConstructionCost": 180000,
+        "costPerUnit": 45000,
+        "revenuePerFloor": 6400
+      }
+    },
+
+    "11-DL-2": {
+      "id": "11-DL-2",
+      "name": "Standard Double-Loaded Core (6 Units)",
+      "description": "Standard 11m depth core with 6 units per floor",
+      "corridorType": "DL",
+      "marketSegment": "market",
+      "dimensions": {
+        "depth": 11.0,
+        "width": 18.0,
+        "spans": 3,
+        "spanModule": 6.0,
+        "floorHeight": 2.7,
+        "floorToFloor": 3.0,
+        "corridorWidth": 1.5,
+        "corridorLength": 16.0
+      },
+      "staircase": {
+        "id": "stair-1",
+        "position": "center",
+        "type": "scissor",
+        "dimensions": {
+          "width": 2.6,
+          "depth": 5.0,
+          "area": 13.0
+        },
+        "stairs": {
+          "width": 1.2,
+          "riserHeight": 0.175,
+          "treadDepth": 0.28,
+          "risersPerFlight": 10,
+          "landings": 2
+        },
+        "hasElevator": true,
+        "elevatorCount": 1,
+        "elevatorType": "traction",
+        "elevatorCapacity": 10,
+        "elevatorDimensions": {
+          "width": 1.6,
+          "depth": 1.5,
+          "doorWidth": 1.0
+        },
+        "fireStair": true,
+        "pressurized": true,
+        "smokeVent": true,
+        "exitDischarge": "ground-level"
+      },
+      "corridor": {
+        "type": "double-loaded",
+        "width": 1.5,
+        "length": 16.0,
+        "area": 24.0,
+        "lighting": "led-ceiling",
+        "ventilation": "mechanical",
+        "finishes": {
+          "floor": "carpet-tile",
+          "wall": "painted-drywall",
+          "ceiling": "acoustic-tile"
+        }
+      },
+      "unitSlots": [
+        {
+          "id": "slot-nw",
+          "position": "nw",
+          "positionCoordinates": { "x": -6.0, "y": 5.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north",
+          "entryFrom": "corridor"
+        },
+        {
+          "id": "slot-n",
+          "position": "n",
+          "positionCoordinates": { "x": 0, "y": 5.5 },
+          "unitTypeId": "1BR-B",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north",
+          "entryFrom": "corridor"
+        },
+        {
+          "id": "slot-ne",
+          "position": "ne",
+          "positionCoordinates": { "x": 6.0, "y": 5.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 0,
+          "mirrored": true,
+          "windowWall": "north",
+          "entryFrom": "corridor"
+        },
+        {
+          "id": "slot-sw",
+          "position": "sw",
+          "positionCoordinates": { "x": -6.0, "y": -5.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 180,
+          "mirrored": false,
+          "windowWall": "south",
+          "entryFrom": "corridor"
+        },
+        {
+          "id": "slot-s",
+          "position": "s",
+          "positionCoordinates": { "x": 0, "y": -5.5 },
+          "unitTypeId": "1BR-B",
+          "rotation": 180,
+          "mirrored": false,
+          "windowWall": "south",
+          "entryFrom": "corridor"
+        },
+        {
+          "id": "slot-se",
+          "position": "se",
+          "positionCoordinates": { "x": 6.0, "y": -5.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 180,
+          "mirrored": true,
+          "windowWall": "south",
+          "entryFrom": "corridor"
+        }
+      ],
+      "unitMix": {
+        "1BR-B": 2,
+        "2BR-B": 4
+      },
+      "metrics": {
+        "grossFloorArea": 198.0,
+        "netFloorArea": 161.0,
+        "circulationArea": 37.0,
+        "efficiency": 0.81,
+        "unitsPerFloor": 6,
+        "bedroomsPerFloor": 10,
+        "avgUnitArea": 26.8,
+        "coreToFacadeRatio": 0.12
+      },
+      "mep": {
+        "electrical": {
+          "riserLocation": "stair-shaft",
+          "meterRoom": false,
+          "panelPerFloor": true,
+          "amperage": 400
+        },
+        "plumbing": {
+          "risers": 3,
+          "riserLocations": ["nw", "center", "se"],
+          "wetWalls": ["back-to-back-baths"]
+        },
+        "hvac": {
+          "type": "four-pipe-fan-coil",
+          "condenserLocation": "roof",
+          "ventilation": "central-erv"
+        },
+        "fireProtection": {
+          "sprinklered": true,
+          "standpipe": true,
+          "fireAlarmPanel": "ground-floor"
+        }
+      },
+      "compliance": {
+        "maxTravelDistance": 30.0,
+        "actualTravelDistance": 24.0,
+        "meansOfEgress": 1,
+        "accessibleRoute": true,
+        "accessibleUnits": 1,
+        "fireRating": "2-hour",
+        "soundTransmissionClass": 55
+      },
+      "structure": {
+        "system": "concrete-slab",
+        "columns": [
+          { "id": "col-1", "position": { "x": -9.0, "y": 0 }, "size": "450x450" },
+          { "id": "col-2", "position": { "x": -3.0, "y": 0 }, "size": "450x450" },
+          { "id": "col-3", "position": { "x": 3.0, "y": 0 }, "size": "450x450" },
+          { "id": "col-4", "position": { "x": 9.0, "y": 0 }, "size": "450x450" }
+        ],
+        "slabThickness": 220,
+        "beams": false
+      },
+      "economics": {
+        "coreConstructionCost": 280000,
+        "costPerUnit": 46667,
+        "revenuePerFloor": 15000
+      }
+    },
+
+    "13-DL-1": {
+      "id": "13-DL-1",
+      "name": "Standard 13m Double-Loaded Core (4 Units)",
+      "description": "13m depth core with larger units, 4 per floor",
+      "corridorType": "DL",
+      "marketSegment": "market",
+      "dimensions": {
+        "depth": 13.0,
+        "width": 12.0,
+        "spans": 2,
+        "spanModule": 6.0,
+        "floorHeight": 2.7,
+        "floorToFloor": 3.0,
+        "corridorWidth": 1.5,
+        "corridorLength": 10.0
+      },
+      "staircase": {
+        "id": "stair-1",
+        "position": "center",
+        "type": "scissor",
+        "dimensions": {
+          "width": 2.6,
+          "depth": 5.0,
+          "area": 13.0
+        },
+        "stairs": {
+          "width": 1.2,
+          "riserHeight": 0.175,
+          "treadDepth": 0.28,
+          "risersPerFlight": 10,
+          "landings": 2
+        },
+        "hasElevator": true,
+        "elevatorCount": 1,
+        "elevatorType": "traction",
+        "elevatorCapacity": 10,
+        "elevatorDimensions": {
+          "width": 1.6,
+          "depth": 1.5,
+          "doorWidth": 1.0
+        },
+        "fireStair": true,
+        "pressurized": true,
+        "smokeVent": true,
+        "exitDischarge": "ground-level"
+      },
+      "corridor": {
+        "type": "double-loaded",
+        "width": 1.5,
+        "length": 10.0,
+        "area": 15.0,
+        "lighting": "led-recessed",
+        "ventilation": "mechanical",
+        "finishes": {
+          "floor": "carpet-tile",
+          "wall": "painted-drywall",
+          "ceiling": "drywall"
+        }
+      },
+      "unitSlots": [
+        {
+          "id": "slot-nw",
+          "position": "nw",
+          "positionCoordinates": { "x": -3.0, "y": 6.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north",
+          "entryFrom": "corridor"
+        },
+        {
+          "id": "slot-ne",
+          "position": "ne",
+          "positionCoordinates": { "x": 3.0, "y": 6.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 0,
+          "mirrored": true,
+          "windowWall": "north",
+          "entryFrom": "corridor"
+        },
+        {
+          "id": "slot-sw",
+          "position": "sw",
+          "positionCoordinates": { "x": -3.0, "y": -6.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 180,
+          "mirrored": false,
+          "windowWall": "south",
+          "entryFrom": "corridor"
+        },
+        {
+          "id": "slot-se",
+          "position": "se",
+          "positionCoordinates": { "x": 3.0, "y": -6.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 180,
+          "mirrored": true,
+          "windowWall": "south",
+          "entryFrom": "corridor"
+        }
+      ],
+      "unitMix": {
+        "2BR-B": 4
+      },
+      "metrics": {
+        "grossFloorArea": 156.0,
+        "netFloorArea": 128.0,
+        "circulationArea": 28.0,
+        "efficiency": 0.82,
+        "unitsPerFloor": 4,
+        "bedroomsPerFloor": 8,
+        "avgUnitArea": 32.0,
+        "coreToFacadeRatio": 0.13
+      },
+      "mep": {
+        "electrical": {
+          "riserLocation": "stair-shaft",
+          "meterRoom": false,
+          "panelPerFloor": true,
+          "amperage": 300
+        },
+        "plumbing": {
+          "risers": 2,
+          "riserLocations": ["nw", "se"],
+          "wetWalls": ["back-to-back-baths"]
+        },
+        "hvac": {
+          "type": "four-pipe-fan-coil",
+          "condenserLocation": "roof",
+          "ventilation": "central-erv"
+        },
+        "fireProtection": {
+          "sprinklered": true,
+          "standpipe": true,
+          "fireAlarmPanel": "ground-floor"
+        }
+      },
+      "compliance": {
+        "maxTravelDistance": 30.0,
+        "actualTravelDistance": 20.0,
+        "meansOfEgress": 1,
+        "accessibleRoute": true,
+        "accessibleUnits": 1,
+        "fireRating": "2-hour",
+        "soundTransmissionClass": 55
+      },
+      "structure": {
+        "system": "concrete-slab",
+        "columns": [
+          { "id": "col-1", "position": { "x": -6.0, "y": 0 }, "size": "450x450" },
+          { "id": "col-2", "position": { "x": 0, "y": 0 }, "size": "450x450" },
+          { "id": "col-3", "position": { "x": 6.0, "y": 0 }, "size": "450x450" }
+        ],
+        "slabThickness": 220,
+        "beams": false
+      },
+      "economics": {
+        "coreConstructionCost": 220000,
+        "costPerUnit": 55000,
+        "revenuePerFloor": 10400
+      }
+    },
+
+    "13-DL-2": {
+      "id": "13-DL-2",
+      "name": "Standard 13m Double-Loaded Core (6 Units)",
+      "description": "Workhorse 13m depth core with 6 units per floor, most common configuration",
+      "corridorType": "DL",
+      "marketSegment": "market",
+      "dimensions": {
+        "depth": 13.0,
+        "width": 18.0,
+        "spans": 3,
+        "spanModule": 6.0,
+        "floorHeight": 2.7,
+        "floorToFloor": 3.0,
+        "corridorWidth": 1.5,
+        "corridorLength": 16.0
+      },
+      "staircase": {
+        "id": "stair-1",
+        "position": "center",
+        "type": "scissor",
+        "dimensions": {
+          "width": 2.8,
+          "depth": 5.2,
+          "area": 14.56
+        },
+        "stairs": {
+          "width": 1.2,
+          "riserHeight": 0.175,
+          "treadDepth": 0.28,
+          "risersPerFlight": 10,
+          "landings": 2
+        },
+        "hasElevator": true,
+        "elevatorCount": 1,
+        "elevatorType": "traction",
+        "elevatorCapacity": 10,
+        "elevatorDimensions": {
+          "width": 1.7,
+          "depth": 1.5,
+          "doorWidth": 1.1
+        },
+        "fireStair": true,
+        "pressurized": true,
+        "smokeVent": true,
+        "exitDischarge": "ground-level"
+      },
+      "corridor": {
+        "type": "double-loaded",
+        "width": 1.5,
+        "length": 16.0,
+        "area": 24.0,
+        "lighting": "led-recessed",
+        "ventilation": "mechanical",
+        "finishes": {
+          "floor": "carpet-tile",
+          "wall": "painted-drywall",
+          "ceiling": "drywall"
+        }
+      },
+      "unitSlots": [
+        {
+          "id": "slot-nw",
+          "position": "nw",
+          "positionCoordinates": { "x": -6.0, "y": 6.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north",
+          "entryFrom": "corridor",
+          "aspect": "dual"
+        },
+        {
+          "id": "slot-n",
+          "position": "n",
+          "positionCoordinates": { "x": 0, "y": 6.5 },
+          "unitTypeId": "1BR-B",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north",
+          "entryFrom": "corridor",
+          "aspect": "single"
+        },
+        {
+          "id": "slot-ne",
+          "position": "ne",
+          "positionCoordinates": { "x": 6.0, "y": 6.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 0,
+          "mirrored": true,
+          "windowWall": "north",
+          "entryFrom": "corridor",
+          "aspect": "dual"
+        },
+        {
+          "id": "slot-sw",
+          "position": "sw",
+          "positionCoordinates": { "x": -6.0, "y": -6.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 180,
+          "mirrored": false,
+          "windowWall": "south",
+          "entryFrom": "corridor",
+          "aspect": "dual"
+        },
+        {
+          "id": "slot-s",
+          "position": "s",
+          "positionCoordinates": { "x": 0, "y": -6.5 },
+          "unitTypeId": "1BR-B",
+          "rotation": 180,
+          "mirrored": false,
+          "windowWall": "south",
+          "entryFrom": "corridor",
+          "aspect": "single"
+        },
+        {
+          "id": "slot-se",
+          "position": "se",
+          "positionCoordinates": { "x": 6.0, "y": -6.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 180,
+          "mirrored": true,
+          "windowWall": "south",
+          "entryFrom": "corridor",
+          "aspect": "dual"
+        }
+      ],
+      "unitMix": {
+        "1BR-B": 2,
+        "2BR-B": 4
+      },
+      "metrics": {
+        "grossFloorArea": 234.0,
+        "netFloorArea": 195.44,
+        "circulationArea": 38.56,
+        "efficiency": 0.835,
+        "unitsPerFloor": 6,
+        "bedroomsPerFloor": 10,
+        "avgUnitArea": 32.57,
+        "coreToFacadeRatio": 0.11
+      },
+      "mep": {
+        "electrical": {
+          "riserLocation": "stair-shaft",
+          "meterRoom": false,
+          "panelPerFloor": true,
+          "amperage": 400
+        },
+        "plumbing": {
+          "risers": 3,
+          "riserLocations": ["nw", "center", "se"],
+          "wetWalls": ["back-to-back-baths"]
+        },
+        "hvac": {
+          "type": "four-pipe-fan-coil",
+          "condenserLocation": "roof",
+          "ventilation": "central-erv"
+        },
+        "fireProtection": {
+          "sprinklered": true,
+          "standpipe": true,
+          "fireAlarmPanel": "ground-floor"
+        }
+      },
+      "compliance": {
+        "maxTravelDistance": 30.0,
+        "actualTravelDistance": 24.0,
+        "meansOfEgress": 1,
+        "accessibleRoute": true,
+        "accessibleUnits": 1,
+        "fireRating": "2-hour",
+        "soundTransmissionClass": 55
+      },
+      "structure": {
+        "system": "concrete-slab",
+        "columns": [
+          { "id": "col-1", "position": { "x": -9.0, "y": 0 }, "size": "500x500" },
+          { "id": "col-2", "position": { "x": -3.0, "y": 0 }, "size": "500x500" },
+          { "id": "col-3", "position": { "x": 3.0, "y": 0 }, "size": "500x500" },
+          { "id": "col-4", "position": { "x": 9.0, "y": 0 }, "size": "500x500" }
+        ],
+        "slabThickness": 220,
+        "beams": false
+      },
+      "economics": {
+        "coreConstructionCost": 340000,
+        "costPerUnit": 56667,
+        "revenuePerFloor": 15600
+      }
+    },
+
+    "13-DL-3": {
+      "id": "13-DL-3",
+      "name": "Large 13m Double-Loaded Core (8 Units)",
+      "description": "Large 13m depth core with 8 units per floor, requires 2 stairs",
+      "corridorType": "DL",
+      "marketSegment": "market",
+      "dimensions": {
+        "depth": 13.0,
+        "width": 24.0,
+        "spans": 4,
+        "spanModule": 6.0,
+        "floorHeight": 2.7,
+        "floorToFloor": 3.0,
+        "corridorWidth": 1.5,
+        "corridorLength": 22.0
+      },
+      "staircase": {
+        "id": "stair-1",
+        "position": "center-west",
+        "type": "scissor",
+        "dimensions": {
+          "width": 2.8,
+          "depth": 5.2,
+          "area": 14.56
+        },
+        "hasElevator": true,
+        "elevatorCount": 2,
+        "elevatorType": "traction",
+        "fireStair": true,
+        "pressurized": true
+      },
+      "secondStaircase": {
+        "id": "stair-2",
+        "position": "center-east",
+        "type": "scissor",
+        "dimensions": {
+          "width": 2.8,
+          "depth": 5.2,
+          "area": 14.56
+        },
+        "hasElevator": false,
+        "fireStair": true,
+        "pressurized": true,
+        "exitDischarge": "ground-level"
+      },
+      "corridor": {
+        "type": "double-loaded",
+        "width": 1.5,
+        "length": 22.0,
+        "area": 33.0,
+        "lighting": "led-recessed",
+        "ventilation": "mechanical"
+      },
+      "unitSlots": [
+        {
+          "id": "slot-nw1",
+          "position": "nw-outer",
+          "positionCoordinates": { "x": -9.0, "y": 6.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north"
+        },
+        {
+          "id": "slot-nw2",
+          "position": "nw-inner",
+          "positionCoordinates": { "x": -3.0, "y": 6.5 },
+          "unitTypeId": "1BR-B",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north"
+        },
+        {
+          "id": "slot-ne1",
+          "position": "ne-inner",
+          "positionCoordinates": { "x": 3.0, "y": 6.5 },
+          "unitTypeId": "1BR-B",
+          "rotation": 0,
+          "mirrored": true,
+          "windowWall": "north"
+        },
+        {
+          "id": "slot-ne2",
+          "position": "ne-outer",
+          "positionCoordinates": { "x": 9.0, "y": 6.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 0,
+          "mirrored": true,
+          "windowWall": "north"
+        },
+        {
+          "id": "slot-sw1",
+          "position": "sw-outer",
+          "positionCoordinates": { "x": -9.0, "y": -6.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 180,
+          "mirrored": false,
+          "windowWall": "south"
+        },
+        {
+          "id": "slot-sw2",
+          "position": "sw-inner",
+          "positionCoordinates": { "x": -3.0, "y": -6.5 },
+          "unitTypeId": "1BR-B",
+          "rotation": 180,
+          "mirrored": false,
+          "windowWall": "south"
+        },
+        {
+          "id": "slot-se1",
+          "position": "se-inner",
+          "positionCoordinates": { "x": 3.0, "y": -6.5 },
+          "unitTypeId": "1BR-B",
+          "rotation": 180,
+          "mirrored": true,
+          "windowWall": "south"
+        },
+        {
+          "id": "slot-se2",
+          "position": "se-outer",
+          "positionCoordinates": { "x": 9.0, "y": -6.5 },
+          "unitTypeId": "2BR-B",
+          "rotation": 180,
+          "mirrored": true,
+          "windowWall": "south"
+        }
+      ],
+      "unitMix": {
+        "1BR-B": 4,
+        "2BR-B": 4
+      },
+      "metrics": {
+        "grossFloorArea": 312.0,
+        "netFloorArea": 249.88,
+        "circulationArea": 62.12,
+        "efficiency": 0.80,
+        "unitsPerFloor": 8,
+        "bedroomsPerFloor": 12,
+        "avgUnitArea": 31.24,
+        "coreToFacadeRatio": 0.14
+      },
+      "compliance": {
+        "maxTravelDistance": 30.0,
+        "actualTravelDistance": 28.0,
+        "meansOfEgress": 2,
+        "accessibleRoute": true,
+        "accessibleUnits": 2,
+        "fireRating": "2-hour",
+        "soundTransmissionClass": 55
+      },
+      "economics": {
+        "coreConstructionCost": 460000,
+        "costPerUnit": 57500,
+        "revenuePerFloor": 20000
+      }
+    },
+
+    "11-SL-1": {
+      "id": "11-SL-1",
+      "name": "Single-Loaded Corridor Core",
+      "description": "Single-loaded corridor with views, lower efficiency but premium units",
+      "corridorType": "SL",
+      "marketSegment": "luxury",
+      "dimensions": {
+        "depth": 11.0,
+        "width": 18.0,
+        "spans": 3,
+        "spanModule": 6.0,
+        "floorHeight": 2.9,
+        "floorToFloor": 3.2,
+        "corridorWidth": 1.8,
+        "corridorLength": 16.0
+      },
+      "staircase": {
+        "id": "stair-1",
+        "position": "end-west",
+        "type": "open",
+        "dimensions": {
+          "width": 3.0,
+          "depth": 5.5,
+          "area": 16.5
+        },
+        "hasElevator": true,
+        "elevatorCount": 1,
+        "elevatorType": "traction",
+        "elevatorCapacity": 12,
+        "fireStair": true,
+        "pressurized": true
+      },
+      "corridor": {
+        "type": "single-loaded",
+        "width": 1.8,
+        "length": 16.0,
+        "area": 28.8,
+        "side": "south",
+        "openToView": true,
+        "lighting": "natural-and-led",
+        "ventilation": "natural"
+      },
+      "unitSlots": [
+        {
+          "id": "slot-nw",
+          "position": "nw",
+          "positionCoordinates": { "x": -6.0, "y": 5.5 },
+          "unitTypeId": "2BR-C",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north",
+          "aspect": "dual"
+        },
+        {
+          "id": "slot-n",
+          "position": "n",
+          "positionCoordinates": { "x": 0, "y": 5.5 },
+          "unitTypeId": "2BR-TH",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north",
+          "aspect": "through"
+        },
+        {
+          "id": "slot-ne",
+          "position": "ne",
+          "positionCoordinates": { "x": 6.0, "y": 5.5 },
+          "unitTypeId": "2BR-C",
+          "rotation": 0,
+          "mirrored": true,
+          "windowWall": "north",
+          "aspect": "dual"
+        }
+      ],
+      "unitMix": {
+        "2BR-C": 2,
+        "2BR-TH": 1
+      },
+      "metrics": {
+        "grossFloorArea": 198.0,
+        "netFloorArea": 152.7,
+        "circulationArea": 45.3,
+        "efficiency": 0.77,
+        "unitsPerFloor": 3,
+        "bedroomsPerFloor": 6,
+        "avgUnitArea": 50.9,
+        "coreToFacadeRatio": 0.08
+      },
+      "compliance": {
+        "maxTravelDistance": 30.0,
+        "actualTravelDistance": 22.0,
+        "meansOfEgress": 1,
+        "accessibleRoute": true,
+        "accessibleUnits": 1
+      },
+      "economics": {
+        "coreConstructionCost": 350000,
+        "costPerUnit": 116667,
+        "revenuePerFloor": 16500
+      }
+    },
+
+    "13-SL-1": {
+      "id": "13-SL-1",
+      "name": "Premium Single-Loaded Core",
+      "description": "13m depth single-loaded with 4 luxury units",
+      "corridorType": "SL",
+      "marketSegment": "luxury",
+      "dimensions": {
+        "depth": 13.0,
+        "width": 24.0,
+        "spans": 4,
+        "spanModule": 6.0,
+        "floorHeight": 2.9,
+        "floorToFloor": 3.2,
+        "corridorWidth": 2.0,
+        "corridorLength": 22.0
+      },
+      "staircase": {
+        "id": "stair-1",
+        "position": "end-west",
+        "type": "sculptural",
+        "dimensions": {
+          "width": 3.5,
+          "depth": 6.0,
+          "area": 21.0
+        },
+        "hasElevator": true,
+        "elevatorCount": 2,
+        "elevatorType": "high-speed-traction",
+        "elevatorCapacity": 15,
+        "fireStair": true,
+        "pressurized": true
+      },
+      "corridor": {
+        "type": "single-loaded",
+        "width": 2.0,
+        "length": 22.0,
+        "area": 44.0,
+        "side": "south",
+        "openToView": true,
+        "artwork": true,
+        "lighting": "natural-and-led",
+        "ventilation": "natural"
+      },
+      "unitSlots": [
+        {
+          "id": "slot-nw",
+          "position": "nw",
+          "positionCoordinates": { "x": -9.0, "y": 6.5 },
+          "unitTypeId": "3BR-B",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north",
+          "aspect": "corner"
+        },
+        {
+          "id": "slot-n1",
+          "position": "n-inner1",
+          "positionCoordinates": { "x": -3.0, "y": 6.5 },
+          "unitTypeId": "2BR-C",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north",
+          "aspect": "dual"
+        },
+        {
+          "id": "slot-n2",
+          "position": "n-inner2",
+          "positionCoordinates": { "x": 3.0, "y": 6.5 },
+          "unitTypeId": "2BR-C",
+          "rotation": 0,
+          "mirrored": true,
+          "windowWall": "north",
+          "aspect": "dual"
+        },
+        {
+          "id": "slot-ne",
+          "position": "ne",
+          "positionCoordinates": { "x": 9.0, "y": 6.5 },
+          "unitTypeId": "3BR-B",
+          "rotation": 0,
+          "mirrored": true,
+          "windowWall": "north",
+          "aspect": "corner"
+        }
+      ],
+      "unitMix": {
+        "2BR-C": 2,
+        "3BR-B": 2
+      },
+      "metrics": {
+        "grossFloorArea": 312.0,
+        "netFloorArea": 247.0,
+        "circulationArea": 65.0,
+        "efficiency": 0.79,
+        "unitsPerFloor": 4,
+        "bedroomsPerFloor": 10,
+        "avgUnitArea": 61.75,
+        "coreToFacadeRatio": 0.07
+      },
+      "economics": {
+        "coreConstructionCost": 550000,
+        "costPerUnit": 137500,
+        "revenuePerFloor": 26000
+      }
+    },
+
+    "16-PT-1": {
+      "id": "16-PT-1",
+      "name": "Point Tower Core (4 Units)",
+      "description": "Compact tower core with 4 corner units, no corridor",
+      "corridorType": "PT",
+      "marketSegment": "luxury",
+      "dimensions": {
+        "depth": 16.0,
+        "width": 16.0,
+        "spans": 2,
+        "spanModule": 8.0,
+        "floorHeight": 2.9,
+        "floorToFloor": 3.2,
+        "corridorWidth": 0,
+        "corridorLength": 0
+      },
+      "staircase": {
+        "id": "stair-1",
+        "position": "center",
+        "type": "core-integrated",
+        "dimensions": {
+          "width": 6.0,
+          "depth": 6.0,
+          "area": 36.0
+        },
+        "stairs": {
+          "width": 1.3,
+          "type": "return-stair"
+        },
+        "hasElevator": true,
+        "elevatorCount": 2,
+        "elevatorType": "high-speed-traction",
+        "elevatorCapacity": 15,
+        "elevatorDimensions": {
+          "width": 2.0,
+          "depth": 1.8,
+          "doorWidth": 1.2
+        },
+        "fireStair": true,
+        "pressurized": true,
+        "smokeVent": true
+      },
+      "lobby": {
+        "type": "central-lobby",
+        "area": 20,
+        "finishes": {
+          "floor": "marble",
+          "wall": "wood-panel",
+          "ceiling": "coffered"
+        }
+      },
+      "unitSlots": [
+        {
+          "id": "slot-nw",
+          "position": "nw",
+          "positionCoordinates": { "x": -5.0, "y": 5.0 },
+          "unitTypeId": "2BR-C",
+          "rotation": 315,
+          "mirrored": false,
+          "windowWalls": ["north", "west"],
+          "aspect": "corner"
+        },
+        {
+          "id": "slot-ne",
+          "position": "ne",
+          "positionCoordinates": { "x": 5.0, "y": 5.0 },
+          "unitTypeId": "2BR-C",
+          "rotation": 45,
+          "mirrored": true,
+          "windowWalls": ["north", "east"],
+          "aspect": "corner"
+        },
+        {
+          "id": "slot-sw",
+          "position": "sw",
+          "positionCoordinates": { "x": -5.0, "y": -5.0 },
+          "unitTypeId": "2BR-C",
+          "rotation": 225,
+          "mirrored": false,
+          "windowWalls": ["south", "west"],
+          "aspect": "corner"
+        },
+        {
+          "id": "slot-se",
+          "position": "se",
+          "positionCoordinates": { "x": 5.0, "y": -5.0 },
+          "unitTypeId": "2BR-C",
+          "rotation": 135,
+          "mirrored": true,
+          "windowWalls": ["south", "east"],
+          "aspect": "corner"
+        }
+      ],
+      "unitMix": {
+        "2BR-C": 4
+      },
+      "metrics": {
+        "grossFloorArea": 256.0,
+        "netFloorArea": 200.0,
+        "circulationArea": 56.0,
+        "efficiency": 0.78,
+        "unitsPerFloor": 4,
+        "bedroomsPerFloor": 8,
+        "avgUnitArea": 50.0,
+        "coreToFacadeRatio": 0.14
+      },
+      "compliance": {
+        "maxTravelDistance": 30.0,
+        "actualTravelDistance": 12.0,
+        "meansOfEgress": 2,
+        "accessibleRoute": true,
+        "accessibleUnits": 1
+      },
+      "economics": {
+        "coreConstructionCost": 480000,
+        "costPerUnit": 120000,
+        "revenuePerFloor": 22000
+      }
+    },
+
+    "18-PT-1": {
+      "id": "18-PT-1",
+      "name": "Large Point Tower Core (6 Units)",
+      "description": "Larger tower core with 6 units, all corner exposure",
+      "corridorType": "PT",
+      "marketSegment": "luxury",
+      "dimensions": {
+        "depth": 18.0,
+        "width": 18.0,
+        "spans": 3,
+        "spanModule": 6.0,
+        "floorHeight": 3.0,
+        "floorToFloor": 3.3,
+        "corridorWidth": 0,
+        "corridorLength": 0
+      },
+      "staircase": {
+        "id": "stair-1",
+        "position": "center",
+        "type": "core-integrated",
+        "dimensions": {
+          "width": 7.0,
+          "depth": 7.0,
+          "area": 49.0
+        },
+        "hasElevator": true,
+        "elevatorCount": 3,
+        "elevatorType": "high-speed-destination-dispatch",
+        "fireStair": true,
+        "pressurized": true
+      },
+      "lobby": {
+        "type": "sky-lobby",
+        "area": 30,
+        "features": ["concierge", "waiting-area"]
+      },
+      "unitSlots": [
+        {
+          "id": "slot-n",
+          "position": "n",
+          "positionCoordinates": { "x": 0, "y": 6.0 },
+          "unitTypeId": "3BR-B",
+          "rotation": 0,
+          "windowWalls": ["north"],
+          "aspect": "dual"
+        },
+        {
+          "id": "slot-ne",
+          "position": "ne",
+          "positionCoordinates": { "x": 5.2, "y": 3.0 },
+          "unitTypeId": "2BR-C",
+          "rotation": 60,
+          "windowWalls": ["north", "east"],
+          "aspect": "corner"
+        },
+        {
+          "id": "slot-se",
+          "position": "se",
+          "positionCoordinates": { "x": 5.2, "y": -3.0 },
+          "unitTypeId": "2BR-C",
+          "rotation": 120,
+          "windowWalls": ["south", "east"],
+          "aspect": "corner"
+        },
+        {
+          "id": "slot-s",
+          "position": "s",
+          "positionCoordinates": { "x": 0, "y": -6.0 },
+          "unitTypeId": "3BR-B",
+          "rotation": 180,
+          "windowWalls": ["south"],
+          "aspect": "dual"
+        },
+        {
+          "id": "slot-sw",
+          "position": "sw",
+          "positionCoordinates": { "x": -5.2, "y": -3.0 },
+          "unitTypeId": "2BR-C",
+          "rotation": 240,
+          "windowWalls": ["south", "west"],
+          "aspect": "corner"
+        },
+        {
+          "id": "slot-nw",
+          "position": "nw",
+          "positionCoordinates": { "x": -5.2, "y": 3.0 },
+          "unitTypeId": "2BR-C",
+          "rotation": 300,
+          "windowWalls": ["north", "west"],
+          "aspect": "corner"
+        }
+      ],
+      "unitMix": {
+        "2BR-C": 4,
+        "3BR-B": 2
+      },
+      "metrics": {
+        "grossFloorArea": 324.0,
+        "netFloorArea": 245.0,
+        "circulationArea": 79.0,
+        "efficiency": 0.76,
+        "unitsPerFloor": 6,
+        "bedroomsPerFloor": 14,
+        "avgUnitArea": 40.83
+      },
+      "economics": {
+        "coreConstructionCost": 620000,
+        "costPerUnit": 103333,
+        "revenuePerFloor": 36000
+      }
+    },
+
+    "18-PT-2": {
+      "id": "18-PT-2",
+      "name": "Ultra-Luxury Point Tower (3 Units)",
+      "description": "Premium tower with only 3 large units per floor",
+      "corridorType": "PT",
+      "marketSegment": "ultra-luxury",
+      "dimensions": {
+        "depth": 18.0,
+        "width": 18.0,
+        "spans": 3,
+        "spanModule": 6.0,
+        "floorHeight": 3.2,
+        "floorToFloor": 3.5,
+        "corridorWidth": 0,
+        "corridorLength": 0
+      },
+      "staircase": {
+        "id": "stair-1",
+        "position": "center",
+        "type": "core-integrated",
+        "dimensions": {
+          "width": 6.5,
+          "depth": 6.5,
+          "area": 42.25
+        },
+        "hasElevator": true,
+        "elevatorCount": 2,
+        "elevatorType": "private-landing",
+        "privateElevatorLobby": true,
+        "fireStair": true
+      },
+      "lobby": {
+        "type": "private-vestibule",
+        "perUnit": true,
+        "areaPerUnit": 8
+      },
+      "unitSlots": [
+        {
+          "id": "slot-a",
+          "position": "a",
+          "positionCoordinates": { "x": 0, "y": 6.0 },
+          "unitTypeId": "4BR-A",
+          "rotation": 0,
+          "windowWalls": ["north", "east"],
+          "aspect": "corner",
+          "privateElevator": true
+        },
+        {
+          "id": "slot-b",
+          "position": "b",
+          "positionCoordinates": { "x": -5.2, "y": -3.0 },
+          "unitTypeId": "3BR-B",
+          "rotation": 240,
+          "windowWalls": ["south", "west"],
+          "aspect": "corner",
+          "privateElevator": false
+        },
+        {
+          "id": "slot-c",
+          "position": "c",
+          "positionCoordinates": { "x": 5.2, "y": -3.0 },
+          "unitTypeId": "3BR-B",
+          "rotation": 120,
+          "windowWalls": ["south", "east"],
+          "aspect": "corner",
+          "privateElevator": false
+        }
+      ],
+      "unitMix": {
+        "3BR-B": 2,
+        "4BR-A": 1
+      },
+      "metrics": {
+        "grossFloorArea": 324.0,
+        "netFloorArea": 257.75,
+        "circulationArea": 66.25,
+        "efficiency": 0.80,
+        "unitsPerFloor": 3,
+        "bedroomsPerFloor": 10,
+        "avgUnitArea": 85.92
+      },
+      "economics": {
+        "coreConstructionCost": 700000,
+        "costPerUnit": 233333,
+        "revenuePerFloor": 24000
+      }
+    },
+
+    "13-GA-1": {
+      "id": "13-GA-1",
+      "name": "Gallery Access Core",
+      "description": "Open gallery corridor for through-units with cross ventilation",
+      "corridorType": "GA",
+      "marketSegment": "market",
+      "dimensions": {
+        "depth": 13.0,
+        "width": 24.0,
+        "spans": 4,
+        "spanModule": 6.0,
+        "floorHeight": 2.7,
+        "floorToFloor": 3.0,
+        "corridorWidth": 1.8,
+        "corridorLength": 22.0
+      },
+      "staircase": {
+        "id": "stair-1",
+        "position": "end-west",
+        "type": "open-air",
+        "dimensions": {
+          "width": 3.0,
+          "depth": 5.0,
+          "area": 15.0
+        },
+        "hasElevator": true,
+        "elevatorCount": 1,
+        "fireStair": true,
+        "openToAir": true
+      },
+      "secondStaircase": {
+        "id": "stair-2",
+        "position": "end-east",
+        "type": "open-air",
+        "dimensions": {
+          "width": 3.0,
+          "depth": 5.0,
+          "area": 15.0
+        },
+        "fireStair": true,
+        "openToAir": true
+      },
+      "corridor": {
+        "type": "gallery",
+        "width": 1.8,
+        "length": 22.0,
+        "area": 39.6,
+        "side": "south",
+        "openToAir": true,
+        "railing": "metal-bar",
+        "lighting": "natural",
+        "ventilation": "natural"
+      },
+      "unitSlots": [
+        {
+          "id": "slot-1",
+          "position": "unit-1",
+          "positionCoordinates": { "x": -9.0, "y": 0 },
+          "unitTypeId": "2BR-TH",
+          "rotation": 0,
+          "windowWalls": ["north", "south"],
+          "aspect": "through",
+          "crossVentilation": true
+        },
+        {
+          "id": "slot-2",
+          "position": "unit-2",
+          "positionCoordinates": { "x": -3.0, "y": 0 },
+          "unitTypeId": "2BR-TH",
+          "rotation": 0,
+          "windowWalls": ["north", "south"],
+          "aspect": "through",
+          "crossVentilation": true
+        },
+        {
+          "id": "slot-3",
+          "position": "unit-3",
+          "positionCoordinates": { "x": 3.0, "y": 0 },
+          "unitTypeId": "2BR-TH",
+          "rotation": 0,
+          "windowWalls": ["north", "south"],
+          "aspect": "through",
+          "crossVentilation": true
+        },
+        {
+          "id": "slot-4",
+          "position": "unit-4",
+          "positionCoordinates": { "x": 9.0, "y": 0 },
+          "unitTypeId": "2BR-TH",
+          "rotation": 0,
+          "windowWalls": ["north", "south"],
+          "aspect": "through",
+          "crossVentilation": true
+        }
+      ],
+      "unitMix": {
+        "2BR-TH": 4
+      },
+      "metrics": {
+        "grossFloorArea": 312.0,
+        "netFloorArea": 242.4,
+        "circulationArea": 69.6,
+        "efficiency": 0.78,
+        "unitsPerFloor": 4,
+        "bedroomsPerFloor": 8,
+        "avgUnitArea": 60.6,
+        "crossVentilationUnits": 4
+      },
+      "economics": {
+        "coreConstructionCost": 380000,
+        "costPerUnit": 95000,
+        "revenuePerFloor": 11200
+      }
+    },
+
+    "13-SK-1": {
+      "id": "13-SK-1",
+      "name": "Skip-Stop Core",
+      "description": "Skip-stop elevator core with duplex units",
+      "corridorType": "SK",
+      "marketSegment": "market",
+      "dimensions": {
+        "depth": 13.0,
+        "width": 18.0,
+        "spans": 3,
+        "spanModule": 6.0,
+        "floorHeight": 2.7,
+        "floorToFloor": 3.0,
+        "corridorWidth": 1.5,
+        "corridorLength": 16.0
+      },
+      "staircase": {
+        "id": "stair-1",
+        "position": "center",
+        "type": "skip-stop",
+        "dimensions": {
+          "width": 2.8,
+          "depth": 5.2,
+          "area": 14.56
+        },
+        "hasElevator": true,
+        "elevatorCount": 1,
+        "elevatorStops": "every-third-floor",
+        "fireStair": true
+      },
+      "corridor": {
+        "type": "skip-stop",
+        "width": 1.5,
+        "length": 16.0,
+        "area": 24.0,
+        "levels": [1, 4, 7, 10, 13, 16],
+        "note": "Corridor only on elevator stop floors"
+      },
+      "unitSlots": [
+        {
+          "id": "slot-nw-duplex",
+          "position": "nw",
+          "positionCoordinates": { "x": -6.0, "y": 6.5 },
+          "unitTypeId": "3BR-DUPLEX",
+          "rotation": 0,
+          "levels": 2,
+          "entryLevel": "lower",
+          "windowWall": "north"
+        },
+        {
+          "id": "slot-ne-duplex",
+          "position": "ne",
+          "positionCoordinates": { "x": 6.0, "y": 6.5 },
+          "unitTypeId": "3BR-DUPLEX",
+          "rotation": 0,
+          "mirrored": true,
+          "levels": 2,
+          "entryLevel": "lower",
+          "windowWall": "north"
+        },
+        {
+          "id": "slot-sw-duplex",
+          "position": "sw",
+          "positionCoordinates": { "x": -6.0, "y": -6.5 },
+          "unitTypeId": "3BR-DUPLEX",
+          "rotation": 180,
+          "levels": 2,
+          "entryLevel": "upper",
+          "windowWall": "south"
+        },
+        {
+          "id": "slot-se-duplex",
+          "position": "se",
+          "positionCoordinates": { "x": 6.0, "y": -6.5 },
+          "unitTypeId": "3BR-DUPLEX",
+          "rotation": 180,
+          "mirrored": true,
+          "levels": 2,
+          "entryLevel": "upper",
+          "windowWall": "south"
+        }
+      ],
+      "unitMix": {
+        "3BR-DUPLEX": 4
+      },
+      "metrics": {
+        "grossFloorAreaPerLevel": 234.0,
+        "grossFloorAreaPerPair": 468.0,
+        "netFloorArea": 395.0,
+        "circulationArea": 73.0,
+        "efficiency": 0.84,
+        "unitsPerTwoFloors": 4,
+        "bedroomsPerTwoFloors": 12
+      },
+      "economics": {
+        "coreConstructionCost": 420000,
+        "costPerUnit": 105000,
+        "revenuePerTwoFloors": 19200
+      }
+    },
+
+    "11-DL-ACC": {
+      "id": "11-DL-ACC",
+      "name": "Fully Accessible Core",
+      "description": "ADA-compliant core with wider corridors and accessible units",
+      "corridorType": "DL",
+      "marketSegment": "accessible",
+      "dimensions": {
+        "depth": 11.0,
+        "width": 18.0,
+        "spans": 3,
+        "spanModule": 6.0,
+        "floorHeight": 2.7,
+        "floorToFloor": 3.0,
+        "corridorWidth": 1.8,
+        "corridorLength": 16.0
+      },
+      "staircase": {
+        "id": "stair-1",
+        "position": "center",
+        "type": "scissor",
+        "dimensions": {
+          "width": 3.0,
+          "depth": 5.5,
+          "area": 16.5
+        },
+        "stairs": {
+          "width": 1.2,
+          "handrails": "both-sides-continuous"
+        },
+        "hasElevator": true,
+        "elevatorCount": 1,
+        "elevatorType": "stretcher-capable",
+        "elevatorCapacity": 12,
+        "elevatorDimensions": {
+          "width": 2.1,
+          "depth": 1.5,
+          "doorWidth": 1.1
+        },
+        "fireStair": true,
+        "areaOfRefuge": true
+      },
+      "corridor": {
+        "type": "double-loaded",
+        "width": 1.8,
+        "length": 16.0,
+        "area": 28.8,
+        "turningRadius": 1.5,
+        "accessibleFeatures": [
+          "tactile-wayfinding",
+          "contrasting-colors",
+          "lever-door-handles",
+          "wide-doorways"
+        ]
+      },
+      "unitSlots": [
+        {
+          "id": "slot-nw",
+          "position": "nw",
+          "positionCoordinates": { "x": -6.0, "y": 5.5 },
+          "unitTypeId": "1BR-ACC",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north",
+          "accessible": true
+        },
+        {
+          "id": "slot-n",
+          "position": "n",
+          "positionCoordinates": { "x": 0, "y": 5.5 },
+          "unitTypeId": "2BR-A",
+          "rotation": 0,
+          "mirrored": false,
+          "windowWall": "north",
+          "adaptable": true
+        },
+        {
+          "id": "slot-ne",
+          "position": "ne",
+          "positionCoordinates": { "x": 6.0, "y": 5.5 },
+          "unitTypeId": "1BR-ACC",
+          "rotation": 0,
+          "mirrored": true,
+          "windowWall": "north",
+          "accessible": true
+        },
+        {
+          "id": "slot-sw",
+          "position": "sw",
+          "positionCoordinates": { "x": -6.0, "y": -5.5 },
+          "unitTypeId": "2BR-A",
+          "rotation": 180,
+          "mirrored": false,
+          "windowWall": "south",
+          "adaptable": true
+        },
+        {
+          "id": "slot-s",
+          "position": "s",
+          "positionCoordinates": { "x": 0, "y": -5.5 },
+          "unitTypeId": "1BR-A",
+          "rotation": 180,
+          "mirrored": false,
+          "windowWall": "south",
+          "adaptable": true
+        },
+        {
+          "id": "slot-se",
+          "position": "se",
+          "positionCoordinates": { "x": 6.0, "y": -5.5 },
+          "unitTypeId": "2BR-A",
+          "rotation": 180,
+          "mirrored": true,
+          "windowWall": "south",
+          "adaptable": true
+        }
+      ],
+      "unitMix": {
+        "1BR-A": 1,
+        "1BR-ACC": 2,
+        "2BR-A": 3
+      },
+      "metrics": {
+        "grossFloorArea": 198.0,
+        "netFloorArea": 152.7,
+        "circulationArea": 45.3,
+        "efficiency": 0.77,
+        "unitsPerFloor": 6,
+        "accessibleUnits": 2,
+        "adaptableUnits": 4,
+        "accessibilityRate": 0.33
+      },
+      "compliance": {
+        "maxTravelDistance": 30.0,
+        "actualTravelDistance": 24.0,
+        "meansOfEgress": 1,
+        "accessibleRoute": true,
+        "accessibleUnits": 2,
+        "adaptableUnits": 4,
+        "areaOfRefuge": true,
+        "stretcherElevator": true,
+        "fairHousingCompliant": true,
+        "adaCompliant": true
+      },
+      "economics": {
+        "coreConstructionCost": 320000,
+        "costPerUnit": 53333,
+        "revenuePerFloor": 11400
+      }
+    }
+  },
+  "coreConfigurations": {
+    "slab-2core": {
+      "name": "Two-Core Slab Building",
+      "description": "Linear arrangement of 2 cores",
+      "coreCount": 2,
+      "arrangement": "linear",
+      "typicalCores": ["13-DL-2", "13-DL-2"],
+      "unitsPerFloor": 12,
+      "efficiency": 0.82
+    },
+    "slab-3core": {
+      "name": "Three-Core Slab Building",
+      "description": "Linear arrangement of 3 cores",
+      "coreCount": 3,
+      "arrangement": "linear",
+      "typicalCores": ["13-DL-2", "13-DL-2", "13-DL-2"],
+      "unitsPerFloor": 18,
+      "efficiency": 0.83
+    },
+    "L-building": {
+      "name": "L-Shape Building",
+      "description": "Two wings meeting at corner",
+      "coreCount": 2,
+      "arrangement": "L-shape",
+      "typicalCores": ["13-DL-2", "13-DL-1"],
+      "unitsPerFloor": 10,
+      "efficiency": 0.80
+    },
+    "U-building": {
+      "name": "U-Shape Building",
+      "description": "Three wings with courtyard",
+      "coreCount": 3,
+      "arrangement": "U-shape",
+      "typicalCores": ["13-DL-1", "13-DL-2", "13-DL-1"],
+      "unitsPerFloor": 14,
+      "efficiency": 0.79,
+      "courtyard": true
+    },
+    "tower-single": {
+      "name": "Single Tower",
+      "description": "Point tower with central core",
+      "coreCount": 1,
+      "arrangement": "central",
+      "typicalCores": ["16-PT-1"],
+      "unitsPerFloor": 4,
+      "efficiency": 0.78
+    },
+    "tower-large": {
+      "name": "Large Tower",
+      "description": "Larger point tower with central core",
+      "coreCount": 1,
+      "arrangement": "central",
+      "typicalCores": ["18-PT-1"],
+      "unitsPerFloor": 6,
+      "efficiency": 0.76
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "garden-walkup-small",
+  "name": "Small Garden Walk-Up",
+  "category": "garden",
+  "description": "2-3 small buildings with 2-3 floors, surface parking. Ideal for small suburban sites.",
+  "applicability": {
+    "minArea": 1000,
+    "maxArea": 2500,
+    "aspectRatio": { "min": 0.5, "max": 2.0 },
+    "parcelTypes": ["TypeI", "TypeII", "Irregular"],
+    "maxFar": 2.5
+  },
+  "massing": {
+    "baseTypology": "Slab",
+    "wingRatios": [1.0],
+    "depthOptions": [11, 13],
+    "floors": { "min": 2, "max": 3 }
+  },
+  "parking": {
+    "strategy": "surface",
+    "ratio": 1.5,
+    "location": "distributed"
+  },
+  "unitMix": {
+    "studio": 0.05,
+    "1BR": 0.25,
+    "2BR": 0.45,
+    "3BR": 0.25
+  },
+  "construction": {
+    "type": "TypeV",
+    "podiumFloors": 0,
+    "maxWoodFloors": 3
+  },
+  "multiBuilding": {
+    "minBuildings": 2,
+    "maxBuildings": 3,
+    "spacing": 12,
+    "arrangement": "clustered"
+  }
+}

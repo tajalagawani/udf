@@ -1,0 +1,37 @@
+{
+  "id": "podium-retail",
+  "name": "Podium with Retail",
+  "category": "podium",
+  "description": "Ground floor retail with residential above. Mixed-use urban building.",
+  "applicability": {
+    "minArea": 4000,
+    "maxArea": 12000,
+    "aspectRatio": { "min": 0.4, "max": 3.0 },
+    "parcelTypes": ["TypeI", "TypeII", "TypeL", "TypeU"],
+    "minFar": 3.5,
+    "maxFar": 6.5
+  },
+  "massing": {
+    "baseTypology": "Slab",
+    "wingRatios": [1.0],
+    "depthOptions": [18, 20, 22],
+    "floors": { "min": 5, "max": 6 }
+  },
+  "parking": {
+    "strategy": "podium",
+    "ratio": 0.8,
+    "levels": 1,
+    "location": "below"
+  },
+  "unitMix": {
+    "studio": 0.18,
+    "1BR": 0.42,
+    "2BR": 0.32,
+    "3BR": 0.08
+  },
+  "construction": {
+    "type": "TypeIA",
+    "podiumFloors": 1,
+    "maxWoodFloors": 5
+  }
+}

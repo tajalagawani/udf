@@ -1,0 +1,39 @@
+{
+  "id": "wrap-single-sided",
+  "name": "Single-Sided Wrap",
+  "category": "wrap",
+  "description": "Linear building along one edge with parking behind, good for corner lots",
+  "applicability": {
+    "minArea": 2500,
+    "maxArea": 8000,
+    "aspectRatio": { "min": 1.5, "max": 4.0 },
+    "parcelTypes": ["TypeI", "TypeII", "TypeL"],
+    "minFar": 1.5,
+    "maxFar": 3.5
+  },
+  "massing": {
+    "baseTypology": "Slab",
+    "wingRatios": [0.8, 0.9, 1.0],
+    "depthOptions": [13.0, 16.0, 18.0],
+    "courtyard": null,
+    "floors": { "min": 3, "max": 5 }
+  },
+  "parking": {
+    "strategy": "surface",
+    "ratio": 0.9,
+    "levels": 1,
+    "efficiency": 0.70
+  },
+  "unitMix": {
+    "studio": 0.15,
+    "1BR": 0.40,
+    "2BR": 0.35,
+    "3BR": 0.10
+  },
+  "construction": {
+    "type": "TypeVA",
+    "podiumFloors": 0,
+    "costMultiplier": 0.88
+  },
+  "multiBuilding": null
+}

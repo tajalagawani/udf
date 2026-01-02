@@ -1,0 +1,3778 @@
+{
+  "timestamp": "2025-12-27T01:19:04.403Z",
+  "summary": {
+    "totalTests": 128,
+    "successful": 125,
+    "failed": 3,
+    "qualityScore": 84
+  },
+  "results": [
+    {
+      "testName": "Tiny (500m²)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          0,
+          25
+        ]
+      ],
+      "area": 500,
+      "executionTime": 21,
+      "configurationsEvaluated": 112,
+      "far": 5.28,
+      "scr": 0.264,
+      "totalUnits": 23,
+      "efficiency": 0.82,
+      "success": true
+    },
+    {
+      "testName": "Small (1,000m²)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ],
+        [
+          40,
+          25
+        ],
+        [
+          0,
+          25
+        ]
+      ],
+      "area": 1000,
+      "executionTime": 3,
+      "configurationsEvaluated": 176,
+      "far": 5.28,
+      "scr": 0.264,
+      "totalUnits": 46,
+      "efficiency": 0.82,
+      "success": true
+    },
+    {
+      "testName": "Medium (5,000m²)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          50
+        ],
+        [
+          0,
+          50
+        ]
+      ],
+      "area": 5000,
+      "executionTime": 2,
+      "configurationsEvaluated": 240,
+      "far": 3.456,
+      "scr": 0.1728,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Large (10,000m²)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ],
+      "area": 10000,
+      "executionTime": 2,
+      "configurationsEvaluated": 240,
+      "far": 1.056,
+      "scr": 0.0528,
+      "totalUnits": 92,
+      "efficiency": 0.82,
+      "success": true
+    },
+    {
+      "testName": "XL (25,000m²)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          250,
+          0
+        ],
+        [
+          250,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ],
+      "area": 25000,
+      "executionTime": 1,
+      "configurationsEvaluated": 240,
+      "far": 0.4224,
+      "scr": 0.02112,
+      "totalUnits": 92,
+      "efficiency": 0.82,
+      "success": true
+    },
+    {
+      "testName": "XXL (50,000m²)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          250,
+          0
+        ],
+        [
+          250,
+          200
+        ],
+        [
+          0,
+          200
+        ]
+      ],
+      "area": 50000,
+      "executionTime": 2,
+      "configurationsEvaluated": 240,
+      "far": 0.2112,
+      "scr": 0.01056,
+      "totalUnits": 92,
+      "efficiency": 0.82,
+      "success": true
+    },
+    {
+      "testName": "Massive (100,000m²)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          400,
+          0
+        ],
+        [
+          400,
+          250
+        ],
+        [
+          0,
+          250
+        ]
+      ],
+      "area": 100000,
+      "executionTime": 3,
+      "configurationsEvaluated": 240,
+      "far": 0.1056,
+      "scr": 0.00528,
+      "totalUnits": 92,
+      "efficiency": 0.82,
+      "success": true
+    },
+    {
+      "testName": "Square",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          80
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "area": 6400,
+      "executionTime": 2,
+      "configurationsEvaluated": 240,
+      "far": 2.4,
+      "scr": 0.12,
+      "totalUnits": 133,
+      "efficiency": 0.8200000000000002,
+      "success": true
+    },
+    {
+      "testName": "Rectangle 1:2",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          50
+        ],
+        [
+          0,
+          50
+        ]
+      ],
+      "area": 5000,
+      "executionTime": 4,
+      "configurationsEvaluated": 240,
+      "far": 3.456,
+      "scr": 0.1728,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Rectangle 1:4",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          160,
+          0
+        ],
+        [
+          160,
+          40
+        ],
+        [
+          0,
+          40
+        ]
+      ],
+      "area": 6400,
+      "executionTime": 1,
+      "configurationsEvaluated": 240,
+      "far": 2.4,
+      "scr": 0.12,
+      "totalUnits": 133,
+      "efficiency": 0.8200000000000002,
+      "success": true
+    },
+    {
+      "testName": "L-Shape",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          30
+        ],
+        [
+          40,
+          30
+        ],
+        [
+          40,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 3600,
+      "executionTime": 2,
+      "configurationsEvaluated": 240,
+      "far": 4.266666666666667,
+      "scr": 0.21333333333333335,
+      "totalUnits": 133,
+      "efficiency": 0.8200000000000002,
+      "success": true
+    },
+    {
+      "testName": "U-Shape",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          30,
+          50
+        ],
+        [
+          70,
+          50
+        ],
+        [
+          70,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          80
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "area": 6000,
+      "executionTime": 2,
+      "configurationsEvaluated": 240,
+      "far": 2.56,
+      "scr": 0.128,
+      "totalUnits": 133,
+      "efficiency": 0.8200000000000002,
+      "success": true
+    },
+    {
+      "testName": "Triangle",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          50,
+          86.6
+        ]
+      ],
+      "area": 4330,
+      "executionTime": 1,
+      "configurationsEvaluated": 240,
+      "far": 3.9907621247113165,
+      "scr": 0.1995381062355658,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Pentagon",
+      "polygon": [
+        [
+          100,
+          50
+        ],
+        [
+          65.45084971874738,
+          97.55282581475768
+        ],
+        [
+          9.549150281252636,
+          79.38926261462366
+        ],
+        [
+          9.54915028125263,
+          20.61073738537635
+        ],
+        [
+          65.45084971874736,
+          2.447174185242318
+        ]
+      ],
+      "area": 5944.10322684471,
+      "executionTime": 1,
+      "configurationsEvaluated": 240,
+      "far": 2.5840735622879656,
+      "scr": 0.12920367811439828,
+      "totalUnits": 133,
+      "efficiency": 0.8200000000000002,
+      "success": true
+    },
+    {
+      "testName": "Irregular",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          10
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          100,
+          30
+        ],
+        [
+          90,
+          60
+        ],
+        [
+          50,
+          70
+        ],
+        [
+          10,
+          50
+        ]
+      ],
+      "area": 5000,
+      "executionTime": 1,
+      "configurationsEvaluated": 240,
+      "far": 3.456,
+      "scr": 0.1728,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Narrow Strip",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          200,
+          0
+        ],
+        [
+          200,
+          15
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "area": 3000,
+      "executionTime": 2,
+      "configurationsEvaluated": 136,
+      "far": 4.16,
+      "scr": 0.208,
+      "totalUnits": 108,
+      "efficiency": 0.8200000000000002,
+      "success": true
+    },
+    {
+      "testName": "Low Density (FAR 2.0)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          80
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "area": 8000,
+      "executionTime": 2,
+      "configurationsEvaluated": 240,
+      "far": 0.33,
+      "scr": 0.066,
+      "totalUnits": 16,
+      "efficiency": 0.82,
+      "success": true
+    },
+    {
+      "testName": "Medium Density (FAR 4.5)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          80
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "area": 8000,
+      "executionTime": 1,
+      "configurationsEvaluated": 240,
+      "far": 0.66,
+      "scr": 0.066,
+      "totalUnits": 43,
+      "efficiency": 0.82,
+      "success": true
+    },
+    {
+      "testName": "High Density (FAR 8.0)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          80
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "area": 8000,
+      "executionTime": 2,
+      "configurationsEvaluated": 240,
+      "far": 1.32,
+      "scr": 0.066,
+      "totalUnits": 92,
+      "efficiency": 0.82,
+      "success": true
+    },
+    {
+      "testName": "Super High (FAR 12.0)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          80
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "area": 8000,
+      "executionTime": 4,
+      "configurationsEvaluated": 240,
+      "far": 2.178,
+      "scr": 0.066,
+      "totalUnits": 162,
+      "efficiency": 0.8199999999999993,
+      "success": true
+    },
+    {
+      "testName": "Low Coverage",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          80
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "area": 8000,
+      "executionTime": 2,
+      "configurationsEvaluated": 240,
+      "far": 1.32,
+      "scr": 0.066,
+      "totalUnits": 92,
+      "efficiency": 0.82,
+      "success": true
+    },
+    {
+      "testName": "High Coverage",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          80
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "area": 8000,
+      "executionTime": 1,
+      "configurationsEvaluated": 240,
+      "far": 0.528,
+      "scr": 0.066,
+      "totalUnits": 32,
+      "efficiency": 0.82,
+      "success": true
+    },
+    {
+      "testName": "Minimum Size (100m²)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "area": 100,
+      "executionTime": 13,
+      "configurationsEvaluated": 0,
+      "far": 0,
+      "scr": 0,
+      "totalUnits": 0,
+      "efficiency": 0,
+      "success": false,
+      "error": "Parcel too small: 100m² (minimum 200m² required for building placement)"
+    },
+    {
+      "testName": "Very Narrow (5m wide)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          5
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "area": 500,
+      "executionTime": 2,
+      "configurationsEvaluated": 0,
+      "far": 0,
+      "scr": 0,
+      "totalUnits": 0,
+      "efficiency": 0,
+      "success": false,
+      "error": "Parcel too narrow: 5.0m (minimum 10m width required for building placement)"
+    },
+    {
+      "testName": "Very Long (500m)",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          500,
+          0
+        ],
+        [
+          500,
+          20
+        ],
+        [
+          0,
+          20
+        ]
+      ],
+      "area": 10000,
+      "executionTime": 1,
+      "configurationsEvaluated": 240,
+      "far": 1.056,
+      "scr": 0.0528,
+      "totalUnits": 92,
+      "efficiency": 0.82,
+      "success": true
+    },
+    {
+      "testName": "Nearly Triangle",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          50,
+          0.1
+        ],
+        [
+          0,
+          0.1
+        ]
+      ],
+      "area": 7.5,
+      "executionTime": 2,
+      "configurationsEvaluated": 0,
+      "far": 0,
+      "scr": 0,
+      "totalUnits": 0,
+      "efficiency": 0,
+      "success": false,
+      "error": "Parcel too small: 8m² (minimum 200m² required for building placement)"
+    },
+    {
+      "testName": "Concave",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          0
+        ],
+        [
+          60,
+          30
+        ],
+        [
+          40,
+          30
+        ],
+        [
+          40,
+          60
+        ],
+        [
+          60,
+          60
+        ],
+        [
+          60,
+          90
+        ],
+        [
+          0,
+          90
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 1,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "With Hole",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          80
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "area": 8000,
+      "executionTime": 1,
+      "configurationsEvaluated": 240,
+      "far": 1.32,
+      "scr": 0.066,
+      "totalUnits": 92,
+      "efficiency": 0.82,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-0",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 13,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-1",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 24,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-2",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 24,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-3",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 24,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-4",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 24,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-5",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 25,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-6",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 26,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-7",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 25,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-8",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 26,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-9",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 27,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-10",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 28,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-12",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 27,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-11",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 29,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-14",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 28,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-13",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 29,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-16",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 29,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-15",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 30,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-17",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 30,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-18",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 31,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-19",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 31,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-21",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 31,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-20",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 32,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-23",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 32,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-22",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 33,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-25",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 33,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-24",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 34,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-26",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 34,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-27",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 35,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-29",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 35,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-28",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 36,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-31",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 36,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-30",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 36,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-33",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 36,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-32",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 37,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-35",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 37,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-34",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 38,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-36",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 40,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-38",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 39,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-37",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 41,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-39",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 40,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-41",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 41,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-40",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 41,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-43",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 42,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-42",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 42,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-45",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 43,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-44",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 44,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-46",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 45,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-47",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 44,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-48",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 45,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-49",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 45,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-50",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 46,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-51",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 46,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-52",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 47,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-54",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 47,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-53",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 48,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-56",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 49,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-55",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 50,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-57",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 50,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-58",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 51,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-60",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 50,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-59",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 51,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-62",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 52,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-61",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 53,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-64",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 55,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-63",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 55,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-66",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 56,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-65",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 56,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-67",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 57,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-68",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 58,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-70",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 57,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-69",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 59,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-72",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 60,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-71",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 60,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-74",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 61,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-73",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 62,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-76",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 62,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-75",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 63,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-78",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 64,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-77",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 65,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-79",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 65,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-80",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 65,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-81",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 65,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-82",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 66,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-83",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 66,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-84",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 67,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-85",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 68,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-87",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 69,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-86",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 70,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-89",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 70,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-88",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 71,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-91",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 71,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-90",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 71,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-93",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 72,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-92",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 72,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-95",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 73,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-94",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 74,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-97",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 74,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-96",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 75,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-98",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 76,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    },
+    {
+      "testName": "Concurrent-99",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "area": 4800,
+      "executionTime": 76,
+      "configurationsEvaluated": 240,
+      "far": 3.6,
+      "scr": 0.18,
+      "totalUnits": 150,
+      "efficiency": 0.8199999999999996,
+      "success": true
+    }
+  ]
+}

@@ -1,0 +1,1684 @@
+{
+  "version": "3.0.0",
+  "lod": {
+    "current": 300,
+    "supported": [100, 200, 300, 350]
+  },
+  "references": {
+    "materials": "./materials-library.json",
+    "assemblies": "./assemblies-library.json"
+  },
+
+  "project": {
+    "id": "test-full-lod",
+    "name": "LOD Test Building",
+    "description": "Complete UDF with all LOD features for testing",
+    "type": "mixed_use",
+    "status": "design_development",
+    "client": "Test Client",
+    "architect": "Test Architects",
+    "created": "2024-12-25T00:00:00Z",
+    "modified": "2024-12-25T00:00:00Z"
+  },
+
+  "location": {
+    "address": {
+      "street": "100 Test Street",
+      "city": "San Francisco",
+      "state": "CA",
+      "country": "USA",
+      "postalCode": "94111"
+    },
+    "coordinates": [-122.3894, 37.7949],
+    "elevation": 2.5,
+    "timezone": "America/Los_Angeles",
+    "coordinateSystem": {
+      "type": "WGS84",
+      "epsg": 4326
+    },
+    "climate": {
+      "zone": "3C",
+      "annualRainfall": 508,
+      "avgTemperature": 14.5,
+      "heatingDegreeDays": 1650,
+      "coolingDegreeDays": 150
+    }
+  },
+
+  "site": {
+    "id": "site-001",
+    "name": "Test Site",
+    "area": 5000,
+    "geometry": {
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [[[-50, -50], [50, -50], [50, 50], [-50, 50], [-50, -50]]]
+      }
+    },
+    "terrain": {
+      "type": "flat",
+      "slope": 0.5,
+      "soilType": "clay"
+    },
+    "setbacks": {
+      "front": 3,
+      "rear": 5,
+      "left": 3,
+      "right": 3
+    },
+    "zoning": {
+      "code": "C-3-O",
+      "maxHeight": 50,
+      "maxFar": 6.0,
+      "maxCoverage": 0.75
+    },
+    "utilities": {
+      "water": true,
+      "sewer": true,
+      "gas": true,
+      "electric": true,
+      "telecom": true
+    },
+    "access": {
+      "vehicular": [
+        {
+          "id": "entry-main",
+          "location": { "type": "Point", "coordinates": [0, -50] },
+          "width": 6,
+          "type": "driveway"
+        }
+      ],
+      "pedestrian": [
+        {
+          "id": "entry-lobby",
+          "location": { "type": "Point", "coordinates": [-15, -50] },
+          "width": 3,
+          "type": "entrance"
+        }
+      ]
+    }
+  },
+
+  "parcels": [
+    {
+      "id": "parcel-001",
+      "name": "Main Parcel",
+      "geometry": {
+        "boundary": {
+          "type": "Polygon",
+          "coordinates": [[[-45, -45], [45, -45], [45, 45], [-45, 45], [-45, -45]]]
+        }
+      },
+      "area": 8100,
+      "zoning": "C-3-O",
+      "far": 6.0,
+      "maxHeight": 50,
+      "owner": "Test Owner"
+    }
+  ],
+
+  "buildings": [
+    {
+      "id": "building-001",
+      "name": "Main Test Building",
+      "parcelId": "parcel-001",
+
+      "classification": {
+        "typology": "mixed_use",
+        "pricePoint": "standard",
+        "occupancyType": "B/M/R-2",
+        "constructionType": "Type I-A"
+      },
+
+      "geometry": {
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [[[-30, -30], [30, -30], [30, 30], [-30, 30], [-30, -30]]]
+        },
+        "height": 45,
+        "rotation": 0
+      },
+
+      "floors": {
+        "belowGrade": 1,
+        "aboveGrade": 10,
+        "levels": [
+          {
+            "level": -1,
+            "name": "Basement Parking",
+            "elevation": -4.0,
+            "height": 4.0,
+            "usage": "parking",
+            "gfa": 3600,
+
+            "lod200": {
+              "floorAssembly": "FLOOR-PARKING",
+              "ceilingAssembly": "CEIL-OPEN",
+              "ceilingHeight": 3.0,
+              "exteriorWalls": "WALL-CORE-CONC"
+            },
+
+            "lod300": {
+              "rooms": [
+                {
+                  "id": "parking-area",
+                  "name": "Parking Area",
+                  "area": 3200,
+                  "usage": "parking",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-28, -28], [28, -28], [28, 28], [-28, 28], [-28, -28]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-EPOXY-FLOOR",
+                    "ceiling": "CEIL-OPEN"
+                  },
+                  "parkingSpaces": 40
+                }
+              ]
+            }
+          },
+
+          {
+            "level": 0,
+            "name": "Ground Floor - Retail",
+            "elevation": 0,
+            "height": 5.0,
+            "usage": "retail",
+            "gfa": 3600,
+
+            "lod200": {
+              "floorAssembly": "FLOOR-RETAIL-TYP",
+              "ceilingAssembly": "CEIL-GYP-FLAT",
+              "ceilingHeight": 4.0,
+              "exteriorWalls": "WALL-EXT-CW-01"
+            },
+
+            "lod300": {
+              "rooms": [
+                {
+                  "id": "lobby",
+                  "name": "Main Lobby",
+                  "area": 400,
+                  "usage": "lobby",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-10, -30], [10, -30], [10, -15], [-10, -15], [-10, -30]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-TERRAZZO",
+                    "ceiling": "CEIL-GYP-FLAT",
+                    "walls": "WALL-INT-STD"
+                  },
+                  "requirements": {
+                    "lighting": 300,
+                    "hvac": "lobby_unit"
+                  }
+                },
+                {
+                  "id": "retail-1",
+                  "name": "Retail Space A",
+                  "area": 600,
+                  "usage": "retail",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-30, -30], [-10, -30], [-10, -5], [-30, -5], [-30, -30]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-CONCRETE-POLISH",
+                    "ceiling": "CEIL-OPEN",
+                    "walls": "WALL-INT-STD"
+                  },
+                  "requirements": {
+                    "lighting": 500,
+                    "power": 25
+                  }
+                },
+                {
+                  "id": "retail-2",
+                  "name": "Retail Space B",
+                  "area": 600,
+                  "usage": "retail",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[10, -30], [30, -30], [30, -5], [10, -5], [10, -30]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-CONCRETE-POLISH",
+                    "ceiling": "CEIL-OPEN",
+                    "walls": "WALL-INT-STD"
+                  }
+                },
+                {
+                  "id": "cafe",
+                  "name": "Cafe",
+                  "area": 300,
+                  "usage": "retail",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-30, -5], [-10, -5], [-10, 15], [-30, 15], [-30, -5]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-LVT",
+                    "ceiling": "CEIL-ACT-STD"
+                  }
+                },
+                {
+                  "id": "boh",
+                  "name": "Back of House",
+                  "area": 400,
+                  "usage": "service",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-30, 15], [30, 15], [30, 30], [-30, 30], [-30, 15]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-EPOXY-FLOOR",
+                    "ceiling": "CEIL-OPEN",
+                    "walls": "WALL-INT-1HR"
+                  }
+                }
+              ],
+
+              "walls": [
+                {
+                  "id": "wall-lobby-east",
+                  "assembly": "WALL-INT-STD",
+                  "geometry": { "type": "LineString", "coordinates": [[10, -30], [10, -15]] },
+                  "height": 4.0,
+                  "doors": ["door-lobby-retail"]
+                },
+                {
+                  "id": "wall-lobby-west",
+                  "assembly": "WALL-INT-STD",
+                  "geometry": { "type": "LineString", "coordinates": [[-10, -30], [-10, -15]] },
+                  "height": 4.0,
+                  "doors": []
+                },
+                {
+                  "id": "wall-boh",
+                  "assembly": "WALL-INT-1HR",
+                  "geometry": { "type": "LineString", "coordinates": [[-30, 15], [30, 15]] },
+                  "height": 4.0,
+                  "fireRated": true,
+                  "doors": ["door-boh-1", "door-boh-2"]
+                },
+                {
+                  "id": "wall-retail-divide",
+                  "assembly": "WALL-INT-STD",
+                  "geometry": { "type": "LineString", "coordinates": [[-10, -5], [10, -5]] },
+                  "height": 4.0
+                }
+              ],
+
+              "doors": [
+                {
+                  "id": "door-main-entry",
+                  "type": "DOOR-REVOLVING",
+                  "facade": "south",
+                  "position": { "x": 0, "y": -30 },
+                  "diameter": 2.4,
+                  "height": 2.4
+                },
+                {
+                  "id": "door-lobby-retail",
+                  "type": "DOOR-STOREFRONT",
+                  "wallId": "wall-lobby-east",
+                  "position": 0.5,
+                  "width": 1.5,
+                  "height": 2.4
+                },
+                {
+                  "id": "door-boh-1",
+                  "type": "DOOR-HM-90MIN",
+                  "wallId": "wall-boh",
+                  "position": 0.25,
+                  "width": 1.0,
+                  "height": 2.1,
+                  "hardware": {
+                    "closer": true,
+                    "panicHardware": false
+                  }
+                },
+                {
+                  "id": "door-boh-2",
+                  "type": "DOOR-HM-90MIN",
+                  "wallId": "wall-boh",
+                  "position": 0.75,
+                  "width": 1.0,
+                  "height": 2.1,
+                  "hardware": {
+                    "closer": true,
+                    "panicHardware": true
+                  }
+                },
+                {
+                  "id": "door-retail-1-entry",
+                  "type": "DOOR-STOREFRONT",
+                  "facade": "south",
+                  "position": { "x": -20, "y": -30 },
+                  "width": 1.8,
+                  "height": 2.4
+                },
+                {
+                  "id": "door-retail-2-entry",
+                  "type": "DOOR-STOREFRONT",
+                  "facade": "south",
+                  "position": { "x": 20, "y": -30 },
+                  "width": 1.8,
+                  "height": 2.4
+                }
+              ],
+
+              "windows": [
+                {
+                  "id": "storefront-south",
+                  "type": "WINDOW-FIXED",
+                  "facade": "south",
+                  "position": { "x": -25, "y": -30 },
+                  "width": 8.0,
+                  "height": 3.5,
+                  "sillHeight": 0.5
+                }
+              ]
+            },
+
+            "lod350": {
+              "mepRouting": {
+                "hvac": {
+                  "mainDuct": {
+                    "path": [[0, -25], [0, 25]],
+                    "size": { "width": 0.5, "height": 0.3 },
+                    "elevation": 4.2
+                  }
+                },
+                "electrical": {
+                  "panels": [
+                    { "id": "LP-G", "location": [25, 20], "capacity": 400 }
+                  ]
+                },
+                "fireProtection": {
+                  "mains": [
+                    { "path": [[25, -25], [25, 25]], "size": 0.100, "elevation": 4.5 }
+                  ],
+                  "heads": [
+                    { "location": [-15, -15], "type": "pendant", "kFactor": 5.6 },
+                    { "location": [0, -15], "type": "pendant", "kFactor": 5.6 },
+                    { "location": [15, -15], "type": "pendant", "kFactor": 5.6 }
+                  ]
+                }
+              }
+            }
+          },
+
+          {
+            "level": 1,
+            "name": "Level 2 - Amenity",
+            "elevation": 5.0,
+            "height": 4.0,
+            "usage": "amenity",
+            "gfa": 3600,
+
+            "lod200": {
+              "floorAssembly": "FLOOR-OFFICE-TYP",
+              "ceilingAssembly": "CEIL-GYP-FLAT",
+              "ceilingHeight": 3.0
+            },
+
+            "lod300": {
+              "rooms": [
+                {
+                  "id": "fitness",
+                  "name": "Fitness Center",
+                  "area": 800,
+                  "usage": "fitness",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-30, -30], [0, -30], [0, 0], [-30, 0], [-30, -30]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-RUBBER-FLOOR",
+                    "ceiling": "CEIL-ACT-STD"
+                  },
+                  "equipment": ["treadmills", "weights", "bikes"]
+                },
+                {
+                  "id": "pool",
+                  "name": "Pool Area",
+                  "area": 600,
+                  "usage": "pool",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[0, -30], [30, -30], [30, 0], [0, 0], [0, -30]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-PORCELAIN-TILE",
+                    "ceiling": "CEIL-GYP-FLAT"
+                  }
+                },
+                {
+                  "id": "lounge",
+                  "name": "Resident Lounge",
+                  "area": 500,
+                  "usage": "lounge",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-30, 0], [30, 0], [30, 30], [-30, 30], [-30, 0]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-WOOD-HARDWOOD",
+                    "ceiling": "CEIL-WOOD-LINEAR"
+                  }
+                }
+              ],
+
+              "walls": [
+                {
+                  "id": "wall-fitness-pool",
+                  "assembly": "WALL-INT-STD",
+                  "geometry": { "type": "LineString", "coordinates": [[0, -30], [0, 0]] },
+                  "height": 3.0
+                },
+                {
+                  "id": "wall-amenity-divide",
+                  "assembly": "WALL-INT-ACOUSTIC",
+                  "geometry": { "type": "LineString", "coordinates": [[-30, 0], [30, 0]] },
+                  "height": 3.0
+                }
+              ]
+            },
+
+            "lod350": {
+              "hvac": {
+                "ducts": [
+                  {
+                    "id": "duct-amenity-main",
+                    "type": "supply",
+                    "path": [[0, -28], [0, 28]],
+                    "size": { "width": 0.6, "height": 0.4 },
+                    "elevation": 3.5,
+                    "material": "galvanized_steel",
+                    "insulation": "R-8"
+                  },
+                  {
+                    "id": "duct-fitness-branch",
+                    "type": "supply",
+                    "path": [[0, -15], [-25, -15]],
+                    "size": { "width": 0.4, "height": 0.3 },
+                    "elevation": 3.5
+                  },
+                  {
+                    "id": "duct-pool-branch",
+                    "type": "exhaust",
+                    "path": [[0, -15], [25, -15]],
+                    "size": { "width": 0.5, "height": 0.35 },
+                    "elevation": 3.4
+                  }
+                ],
+                "diffusers": [
+                  { "id": "diff-1", "location": [-15, -20], "type": "linear_slot", "cfm": 200 },
+                  { "id": "diff-2", "location": [-15, -5], "type": "linear_slot", "cfm": 200 },
+                  { "id": "diff-3", "location": [15, -20], "type": "square_ceiling", "cfm": 150 },
+                  { "id": "diff-4", "location": [0, 15], "type": "linear_slot", "cfm": 300 }
+                ]
+              },
+              "plumbing": {
+                "pipes": [
+                  {
+                    "id": "pipe-pool-supply",
+                    "type": "cold_water",
+                    "path": [[25, -28], [25, -5]],
+                    "diameter": 0.075,
+                    "elevation": 3.2,
+                    "material": "copper"
+                  },
+                  {
+                    "id": "pipe-pool-drain",
+                    "type": "drain",
+                    "path": [[20, -15], [20, 28]],
+                    "diameter": 0.100,
+                    "elevation": 0.1,
+                    "material": "cast_iron"
+                  }
+                ],
+                "fixtures": [
+                  { "id": "pool-main", "type": "pool", "location": [15, -15], "gallons": 15000 }
+                ]
+              },
+              "electrical": {
+                "panels": [
+                  { "id": "LP-2", "location": [-28, 25], "capacity": 200, "voltage": "208V" }
+                ],
+                "conduits": [
+                  {
+                    "id": "conduit-fitness",
+                    "path": [[-28, 25], [-28, -25], [0, -25]],
+                    "size": 0.025,
+                    "elevation": 3.6
+                  }
+                ],
+                "outlets": [
+                  { "location": [-25, -25], "type": "duplex", "circuit": "LP-2-1" },
+                  { "location": [-25, -10], "type": "duplex", "circuit": "LP-2-2" },
+                  { "location": [-10, -25], "type": "dedicated_20A", "circuit": "LP-2-3" }
+                ]
+              },
+              "fireProtection": {
+                "mains": [
+                  { "id": "fp-main-2", "path": [[28, -28], [28, 28]], "diameter": 0.100, "elevation": 3.8 }
+                ],
+                "branches": [
+                  { "id": "fp-branch-2a", "path": [[28, -15], [-28, -15]], "diameter": 0.025, "elevation": 3.7 },
+                  { "id": "fp-branch-2b", "path": [[28, 15], [-28, 15]], "diameter": 0.025, "elevation": 3.7 }
+                ],
+                "heads": [
+                  { "id": "head-2-1", "location": [-20, -20], "type": "pendant", "kFactor": 5.6, "coverage": 130 },
+                  { "id": "head-2-2", "location": [0, -20], "type": "pendant", "kFactor": 5.6, "coverage": 130 },
+                  { "id": "head-2-3", "location": [20, -20], "type": "concealed", "kFactor": 4.9, "coverage": 130 },
+                  { "id": "head-2-4", "location": [-20, 15], "type": "pendant", "kFactor": 5.6, "coverage": 130 },
+                  { "id": "head-2-5", "location": [0, 15], "type": "pendant", "kFactor": 5.6, "coverage": 130 },
+                  { "id": "head-2-6", "location": [20, 15], "type": "pendant", "kFactor": 5.6, "coverage": 130 }
+                ]
+              }
+            },
+
+            "lod400": {
+              "fabrication": {
+                "ducts": [
+                  {
+                    "id": "duct-amenity-main",
+                    "segments": [
+                      {
+                        "length": 56,
+                        "gauge": 22,
+                        "seams": "pittsburgh",
+                        "hangerSpacing": 3.0,
+                        "hangerType": "trapeze"
+                      }
+                    ],
+                    "connections": [
+                      { "type": "duct_collar", "location": [0, -28], "size": "600x400" },
+                      { "type": "transition", "location": [0, 28], "from": "600x400", "to": "400x300" }
+                    ],
+                    "manufacturer": "Lindab",
+                    "partNumber": "LIN-RECT-600400"
+                  }
+                ],
+                "pipes": [
+                  {
+                    "id": "pipe-pool-supply",
+                    "segments": [
+                      { "length": 23, "type": "L_copper", "joints": "soldered" }
+                    ],
+                    "fittings": [
+                      { "type": "90_elbow", "location": [25, -5] },
+                      { "type": "ball_valve", "location": [25, -10] }
+                    ],
+                    "manufacturer": "Viega",
+                    "partNumber": "VIE-CU-75"
+                  }
+                ],
+                "sprinklerHeads": [
+                  {
+                    "id": "head-2-1",
+                    "manufacturer": "Viking",
+                    "model": "VK459",
+                    "temperature": "155F",
+                    "finish": "white_polyester",
+                    "escutcheon": "flush"
+                  }
+                ]
+              },
+              "installation": {
+                "sequence": ["rough_plumbing", "rough_electrical", "hvac_mains", "hvac_branches", "fire_protection", "insulation", "ceiling_grid", "trim"],
+                "inspections": ["rough_plumbing", "rough_electrical", "fire_marshal", "final"]
+              }
+            }
+          },
+
+          {
+            "level": 2,
+            "name": "Levels 3-6 - Office",
+            "elevation": 9.0,
+            "height": 4.0,
+            "usage": "office",
+            "gfa": 3600,
+            "repeatCount": 4,
+
+            "lod200": {
+              "floorAssembly": "FLOOR-OFFICE-TYP",
+              "ceilingAssembly": "CEIL-ACT-STD",
+              "ceilingHeight": 2.8,
+              "plenumHeight": 0.4,
+              "raisedFloor": true,
+              "raisedFloorHeight": 0.15
+            },
+
+            "lod300": {
+              "rooms": [
+                {
+                  "id": "open-office",
+                  "name": "Open Office",
+                  "area": 2400,
+                  "usage": "open_office",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-28, -28], [20, -28], [20, 20], [-28, 20], [-28, -28]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-CARPET-TILE",
+                    "ceiling": "CEIL-ACT-STD",
+                    "walls": "WALL-INT-STD"
+                  },
+                  "requirements": {
+                    "lighting": 500,
+                    "power": 15,
+                    "data": 2
+                  },
+                  "workstations": 60
+                },
+                {
+                  "id": "conf-large",
+                  "name": "Large Conference",
+                  "area": 60,
+                  "usage": "conference",
+                  "occupancy": 20,
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[20, -28], [28, -28], [28, -15], [20, -15], [20, -28]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-CARPET-TILE",
+                    "ceiling": "CEIL-ACT-PREMIUM",
+                    "walls": "WALL-INT-ACOUSTIC"
+                  },
+                  "requirements": {
+                    "av": true,
+                    "acousticPrivacy": "high"
+                  }
+                },
+                {
+                  "id": "conf-small",
+                  "name": "Small Conference",
+                  "area": 30,
+                  "usage": "conference",
+                  "occupancy": 8,
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[20, -15], [28, -15], [28, -5], [20, -5], [20, -15]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-CARPET-TILE",
+                    "ceiling": "CEIL-ACT-PREMIUM",
+                    "walls": "WALL-INT-ACOUSTIC"
+                  }
+                },
+                {
+                  "id": "break-room",
+                  "name": "Break Room",
+                  "area": 80,
+                  "usage": "break_room",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[20, 10], [28, 10], [28, 28], [20, 28], [20, 10]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-LVT",
+                    "ceiling": "CEIL-ACT-STD"
+                  },
+                  "equipment": ["sink", "refrigerator", "microwave", "dishwasher", "coffee_machine"]
+                },
+                {
+                  "id": "restroom-m",
+                  "name": "Men's Restroom",
+                  "area": 50,
+                  "usage": "restroom",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-28, 20], [-18, 20], [-18, 28], [-28, 28], [-28, 20]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-PORCELAIN-TILE",
+                    "ceiling": "CEIL-GYP-FLAT",
+                    "walls": "WALL-INT-WET"
+                  },
+                  "fixtures": { "wc": 3, "urinal": 3, "lavatory": 3 }
+                },
+                {
+                  "id": "restroom-w",
+                  "name": "Women's Restroom",
+                  "area": 60,
+                  "usage": "restroom",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-18, 20], [-5, 20], [-5, 28], [-18, 28], [-18, 20]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-PORCELAIN-TILE",
+                    "ceiling": "CEIL-GYP-FLAT",
+                    "walls": "WALL-INT-WET"
+                  },
+                  "fixtures": { "wc": 5, "lavatory": 4 }
+                }
+              ],
+
+              "walls": [
+                {
+                  "id": "wall-conf-east",
+                  "assembly": "WALL-INT-ACOUSTIC",
+                  "geometry": { "type": "LineString", "coordinates": [[20, -28], [20, -5]] },
+                  "height": 2.8,
+                  "doors": ["door-conf-large", "door-conf-small"]
+                },
+                {
+                  "id": "wall-conf-divide",
+                  "assembly": "WALL-INT-ACOUSTIC",
+                  "geometry": { "type": "LineString", "coordinates": [[20, -15], [28, -15]] },
+                  "height": 2.8
+                },
+                {
+                  "id": "wall-break",
+                  "assembly": "WALL-INT-STD",
+                  "geometry": { "type": "LineString", "coordinates": [[20, 10], [20, 28]] },
+                  "height": 2.8,
+                  "doors": ["door-break"]
+                },
+                {
+                  "id": "wall-restrooms",
+                  "assembly": "WALL-INT-WET",
+                  "geometry": { "type": "LineString", "coordinates": [[-28, 20], [-5, 20]] },
+                  "height": 2.8,
+                  "doors": ["door-restroom-m", "door-restroom-w"]
+                }
+              ],
+
+              "doors": [
+                {
+                  "id": "door-conf-large",
+                  "type": "DOOR-WOOD-SOLID",
+                  "wallId": "wall-conf-east",
+                  "position": 0.3,
+                  "width": 0.9,
+                  "height": 2.1,
+                  "glazing": { "type": "sidelite", "width": 0.3 }
+                },
+                {
+                  "id": "door-conf-small",
+                  "type": "DOOR-WOOD-SOLID",
+                  "wallId": "wall-conf-east",
+                  "position": 0.7,
+                  "width": 0.9,
+                  "height": 2.1
+                },
+                {
+                  "id": "door-break",
+                  "type": "DOOR-WOOD-SOLID",
+                  "wallId": "wall-break",
+                  "position": 0.3,
+                  "width": 0.9,
+                  "height": 2.1
+                },
+                {
+                  "id": "door-restroom-m",
+                  "type": "DOOR-WOOD-SOLID",
+                  "wallId": "wall-restrooms",
+                  "position": 0.2,
+                  "width": 0.9,
+                  "height": 2.1
+                },
+                {
+                  "id": "door-restroom-w",
+                  "type": "DOOR-WOOD-SOLID",
+                  "wallId": "wall-restrooms",
+                  "position": 0.5,
+                  "width": 0.9,
+                  "height": 2.1
+                }
+              ]
+            },
+
+            "lod350": {
+              "hvac": {
+                "vavBoxes": [
+                  { "id": "vav-office-1", "location": [-10, -10], "cfm": 800, "zone": "open_office" },
+                  { "id": "vav-office-2", "location": [10, 10], "cfm": 600, "zone": "open_office" },
+                  { "id": "vav-conf", "location": [24, -20], "cfm": 400, "zone": "conference" }
+                ],
+                "ducts": [
+                  {
+                    "id": "duct-office-main",
+                    "type": "supply",
+                    "path": [[0, -28], [0, 0], [-20, 0]],
+                    "size": { "width": 0.5, "height": 0.3 },
+                    "elevation": 3.2
+                  },
+                  {
+                    "id": "duct-office-return",
+                    "type": "return",
+                    "path": [[5, -28], [5, 0], [5, 20]],
+                    "size": { "width": 0.6, "height": 0.35 },
+                    "elevation": 3.3
+                  }
+                ],
+                "diffusers": [
+                  { "id": "diff-o-1", "location": [-15, -15], "type": "square_ceiling", "cfm": 150 },
+                  { "id": "diff-o-2", "location": [-15, 5], "type": "square_ceiling", "cfm": 150 },
+                  { "id": "diff-o-3", "location": [5, -15], "type": "square_ceiling", "cfm": 150 },
+                  { "id": "diff-o-4", "location": [5, 5], "type": "square_ceiling", "cfm": 150 },
+                  { "id": "diff-o-5", "location": [24, -20], "type": "linear_slot", "cfm": 200 }
+                ]
+              },
+              "plumbing": {
+                "pipes": [
+                  {
+                    "id": "pipe-rr-supply",
+                    "type": "cold_water",
+                    "path": [[-23, 28], [-23, 20]],
+                    "diameter": 0.050,
+                    "elevation": 3.0
+                  },
+                  {
+                    "id": "pipe-rr-hot",
+                    "type": "hot_water",
+                    "path": [[-20, 28], [-20, 20]],
+                    "diameter": 0.025,
+                    "elevation": 3.0
+                  },
+                  {
+                    "id": "pipe-rr-waste",
+                    "type": "waste",
+                    "path": [[-18, 24], [-18, 28]],
+                    "diameter": 0.100,
+                    "elevation": 0.1
+                  }
+                ]
+              },
+              "electrical": {
+                "panels": [
+                  { "id": "LP-O", "location": [28, 25], "capacity": 400, "voltage": "208V" }
+                ],
+                "conduits": [
+                  {
+                    "id": "conduit-office-main",
+                    "path": [[28, 25], [28, -25], [-25, -25]],
+                    "size": 0.050,
+                    "elevation": 3.4
+                  }
+                ],
+                "dataRuns": [
+                  {
+                    "id": "data-office",
+                    "path": [[28, 20], [0, 20], [0, -20]],
+                    "type": "cat6a",
+                    "cables": 48,
+                    "elevation": 3.35
+                  }
+                ],
+                "outlets": [
+                  { "location": [-25, -25], "type": "floor_box", "circuit": "LP-O-1" },
+                  { "location": [-25, 0], "type": "floor_box", "circuit": "LP-O-2" },
+                  { "location": [0, -25], "type": "floor_box", "circuit": "LP-O-3" },
+                  { "location": [0, 0], "type": "floor_box", "circuit": "LP-O-4" }
+                ]
+              },
+              "fireProtection": {
+                "mains": [
+                  { "id": "fp-main-o", "path": [[28, -28], [28, 28]], "diameter": 0.100, "elevation": 3.5 }
+                ],
+                "branches": [
+                  { "id": "fp-branch-o1", "path": [[28, -20], [-28, -20]], "diameter": 0.025, "elevation": 3.45 },
+                  { "id": "fp-branch-o2", "path": [[28, 0], [-28, 0]], "diameter": 0.025, "elevation": 3.45 },
+                  { "id": "fp-branch-o3", "path": [[28, 20], [-5, 20]], "diameter": 0.025, "elevation": 3.45 }
+                ],
+                "heads": [
+                  { "id": "head-o-1", "location": [-20, -20], "type": "concealed", "kFactor": 4.9, "coverage": 225 },
+                  { "id": "head-o-2", "location": [0, -20], "type": "concealed", "kFactor": 4.9, "coverage": 225 },
+                  { "id": "head-o-3", "location": [20, -20], "type": "concealed", "kFactor": 4.9, "coverage": 225 },
+                  { "id": "head-o-4", "location": [-20, 0], "type": "concealed", "kFactor": 4.9, "coverage": 225 },
+                  { "id": "head-o-5", "location": [0, 0], "type": "concealed", "kFactor": 4.9, "coverage": 225 },
+                  { "id": "head-o-6", "location": [-20, 20], "type": "concealed", "kFactor": 4.9, "coverage": 225 },
+                  { "id": "head-o-7", "location": [24, -20], "type": "pendant", "kFactor": 5.6, "coverage": 130 }
+                ]
+              }
+            },
+
+            "lod400": {
+              "fabrication": {
+                "vavBoxes": [
+                  {
+                    "id": "vav-office-1",
+                    "manufacturer": "Trane",
+                    "model": "DERA Single Duct VAV",
+                    "controlType": "DDC",
+                    "actuator": "Belimo",
+                    "reheadCoil": false
+                  }
+                ],
+                "ducts": [
+                  {
+                    "id": "duct-office-main",
+                    "segments": [
+                      { "length": 28, "gauge": 24, "seams": "pittsburgh", "lining": "1in_fiberglass" },
+                      { "length": 20, "gauge": 24, "seams": "pittsburgh" }
+                    ],
+                    "fittings": [
+                      { "type": "90_elbow", "location": [0, 0], "radius": "1.5W" },
+                      { "type": "tap", "location": [0, -10], "branch": "vav-office-1" }
+                    ]
+                  }
+                ],
+                "floorBoxes": [
+                  {
+                    "id": "fb-1",
+                    "location": [-25, -25],
+                    "manufacturer": "Wiremold",
+                    "model": "RFB4",
+                    "services": ["power", "data", "phone"],
+                    "finish": "brass"
+                  }
+                ]
+              },
+              "installation": {
+                "sequence": ["slab_prep", "underfloor_conduit", "raised_floor_pedestals", "raised_floor_tiles", "rough_ceiling_mep", "ceiling_grid", "diffusers", "lights", "sprinklers"],
+                "inspections": ["underfloor_rough", "above_ceiling_rough", "fire_marshal", "final"]
+              }
+            }
+          },
+
+          {
+            "level": 6,
+            "name": "Levels 7-9 - Hotel",
+            "elevation": 25.0,
+            "height": 3.5,
+            "usage": "hotel",
+            "gfa": 3600,
+            "repeatCount": 3,
+
+            "lod200": {
+              "floorAssembly": "FLOOR-HOTEL-TYP",
+              "ceilingAssembly": "CEIL-GYP-FLAT",
+              "ceilingHeight": 2.7
+            },
+
+            "lod300": {
+              "rooms": [
+                {
+                  "id": "corridor",
+                  "name": "Corridor",
+                  "area": 200,
+                  "usage": "corridor",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-5, -28], [5, -28], [5, 28], [-5, 28], [-5, -28]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-CARPET-TILE",
+                    "ceiling": "CEIL-GYP-SOFFIT"
+                  }
+                },
+                {
+                  "id": "room-101",
+                  "name": "Guest Room 101",
+                  "area": 35,
+                  "usage": "hotel_room",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-28, -28], [-5, -28], [-5, -15], [-28, -15], [-28, -28]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-CARPET-TILE",
+                    "ceiling": "CEIL-GYP-FLAT"
+                  }
+                },
+                {
+                  "id": "room-102",
+                  "name": "Guest Room 102",
+                  "area": 35,
+                  "usage": "hotel_room",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[5, -28], [28, -28], [28, -15], [5, -15], [5, -28]]]
+                  }
+                }
+              ],
+
+              "walls": [
+                {
+                  "id": "wall-corridor-west",
+                  "assembly": "WALL-INT-2HR",
+                  "geometry": { "type": "LineString", "coordinates": [[-5, -28], [-5, 28]] },
+                  "height": 2.7,
+                  "fireRated": true
+                },
+                {
+                  "id": "wall-corridor-east",
+                  "assembly": "WALL-INT-2HR",
+                  "geometry": { "type": "LineString", "coordinates": [[5, -28], [5, 28]] },
+                  "height": 2.7,
+                  "fireRated": true
+                }
+              ]
+            },
+
+            "lod350": {
+              "hvac": {
+                "fcUnits": [
+                  { "id": "fcu-101", "location": [-15, -20], "type": "horizontal", "cfm": 200, "btuh": 12000 },
+                  { "id": "fcu-102", "location": [15, -20], "type": "horizontal", "cfm": 200, "btuh": 12000 }
+                ],
+                "ducts": [
+                  {
+                    "id": "duct-corridor-oa",
+                    "type": "outside_air",
+                    "path": [[0, -28], [0, 28]],
+                    "size": { "width": 0.3, "height": 0.2 },
+                    "elevation": 2.9
+                  }
+                ],
+                "exhaustFans": [
+                  { "id": "ef-bath-101", "location": [-20, -25], "cfm": 50 },
+                  { "id": "ef-bath-102", "location": [20, -25], "cfm": 50 }
+                ]
+              },
+              "plumbing": {
+                "risers": [
+                  { "id": "riser-cw", "location": [-3, 0], "type": "cold_water", "diameter": 0.075 },
+                  { "id": "riser-hw", "location": [-2, 0], "type": "hot_water", "diameter": 0.050 },
+                  { "id": "riser-hwc", "location": [-1, 0], "type": "hot_water_circ", "diameter": 0.025 },
+                  { "id": "riser-waste", "location": [1, 0], "type": "waste", "diameter": 0.100 },
+                  { "id": "riser-vent", "location": [2, 0], "type": "vent", "diameter": 0.075 }
+                ],
+                "branches": [
+                  {
+                    "id": "branch-101-cw",
+                    "riserId": "riser-cw",
+                    "path": [[-3, 0], [-3, -20], [-15, -20]],
+                    "diameter": 0.020,
+                    "elevation": 2.5
+                  },
+                  {
+                    "id": "branch-102-cw",
+                    "riserId": "riser-cw",
+                    "path": [[-3, 0], [3, 0], [3, -20], [15, -20]],
+                    "diameter": 0.020,
+                    "elevation": 2.5
+                  }
+                ]
+              },
+              "electrical": {
+                "panels": [
+                  { "id": "LP-H", "location": [0, 25], "capacity": 100, "voltage": "120/208V" }
+                ],
+                "circuits": [
+                  { "id": "ckt-101", "panel": "LP-H", "breaker": 20, "rooms": ["room-101"] },
+                  { "id": "ckt-102", "panel": "LP-H", "breaker": 20, "rooms": ["room-102"] }
+                ]
+              },
+              "fireProtection": {
+                "mains": [
+                  { "id": "fp-main-h", "path": [[0, -28], [0, 28]], "diameter": 0.065, "elevation": 2.95 }
+                ],
+                "branches": [
+                  { "id": "fp-branch-h1", "path": [[0, -20], [-28, -20]], "diameter": 0.025, "elevation": 2.9 },
+                  { "id": "fp-branch-h2", "path": [[0, -20], [28, -20]], "diameter": 0.025, "elevation": 2.9 },
+                  { "id": "fp-branch-h3", "path": [[0, 0], [-28, 0]], "diameter": 0.025, "elevation": 2.9 },
+                  { "id": "fp-branch-h4", "path": [[0, 0], [28, 0]], "diameter": 0.025, "elevation": 2.9 }
+                ],
+                "heads": [
+                  { "id": "head-h-1", "location": [-15, -20], "type": "concealed", "kFactor": 4.9, "coverage": 196 },
+                  { "id": "head-h-2", "location": [15, -20], "type": "concealed", "kFactor": 4.9, "coverage": 196 },
+                  { "id": "head-h-3", "location": [0, -20], "type": "sidewall", "kFactor": 4.2, "coverage": 120 },
+                  { "id": "head-h-4", "location": [-15, 0], "type": "concealed", "kFactor": 4.9, "coverage": 196 },
+                  { "id": "head-h-5", "location": [15, 0], "type": "concealed", "kFactor": 4.9, "coverage": 196 },
+                  { "id": "head-h-6", "location": [0, 0], "type": "sidewall", "kFactor": 4.2, "coverage": 120 }
+                ]
+              },
+              "fireAlarm": {
+                "devices": [
+                  { "id": "smoke-corr-1", "location": [0, -20], "type": "smoke_detector" },
+                  { "id": "smoke-corr-2", "location": [0, 0], "type": "smoke_detector" },
+                  { "id": "smoke-corr-3", "location": [0, 20], "type": "smoke_detector" },
+                  { "id": "horn-strobe-1", "location": [0, -10], "type": "horn_strobe" },
+                  { "id": "horn-strobe-2", "location": [0, 10], "type": "horn_strobe" }
+                ]
+              }
+            },
+
+            "lod400": {
+              "fabrication": {
+                "fcUnits": [
+                  {
+                    "id": "fcu-101",
+                    "manufacturer": "Carrier",
+                    "model": "42CE",
+                    "voltage": "208V",
+                    "refrigerant": "R-410A",
+                    "filter": "MERV-8",
+                    "drainPan": "stainless",
+                    "controls": "thermostat_wall"
+                  }
+                ],
+                "plumbingFixtures": [
+                  {
+                    "room": "room-101",
+                    "fixtures": [
+                      { "type": "water_closet", "manufacturer": "TOTO", "model": "CT708U", "flush": "1.28gpf" },
+                      { "type": "lavatory", "manufacturer": "Kohler", "model": "K-2035", "faucet": "K-10951" },
+                      { "type": "tub_shower", "manufacturer": "Kohler", "model": "K-838", "valve": "Moen_Posi-Temp" }
+                    ]
+                  }
+                ]
+              },
+              "installation": {
+                "sequence": ["corridor_rough_ceiling", "room_rough_ceiling", "bathroom_rough", "fcu_install", "corridor_ceiling_close", "room_ceiling_close", "fixtures", "trim"],
+                "inspections": ["rough_plumbing", "rough_electrical", "fire_marshal", "final"]
+              }
+            }
+          },
+
+          {
+            "level": 9,
+            "name": "Level 10 - Rooftop",
+            "elevation": 35.5,
+            "height": 4.5,
+            "usage": "mechanical",
+            "gfa": 3600,
+
+            "lod200": {
+              "floorAssembly": "FLOOR-MECH",
+              "ceilingAssembly": "CEIL-OPEN",
+              "roofAssembly": "ROOF-TPO"
+            },
+
+            "lod300": {
+              "rooms": [
+                {
+                  "id": "mech-room",
+                  "name": "Mechanical Room",
+                  "area": 800,
+                  "usage": "mechanical",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-28, -28], [0, -28], [0, 0], [-28, 0], [-28, -28]]]
+                  },
+                  "equipment": ["ahu-1", "ahu-2", "boiler", "chiller"]
+                },
+                {
+                  "id": "elec-room",
+                  "name": "Electrical Room",
+                  "area": 200,
+                  "usage": "electrical",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[0, -28], [28, -28], [28, -15], [0, -15], [0, -28]]]
+                  },
+                  "equipment": ["switchgear", "transformer", "generator"]
+                },
+                {
+                  "id": "roof-deck",
+                  "name": "Roof Deck",
+                  "area": 1200,
+                  "usage": "amenity",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-28, 0], [28, 0], [28, 28], [-28, 28], [-28, 0]]]
+                  },
+                  "finishes": {
+                    "floor": "MAT-PAVERS"
+                  },
+                  "features": ["seating", "planters", "pergola"]
+                }
+              ]
+            },
+
+            "lod350": {
+              "hvac": {
+                "equipment": [
+                  {
+                    "id": "ahu-1",
+                    "type": "air_handling_unit",
+                    "location": [-20, -20],
+                    "size": { "length": 6.0, "width": 2.5, "height": 2.0 },
+                    "capacity": { "cfm": 15000, "cooling": 60, "heating": 40 },
+                    "components": ["filters", "cooling_coil", "heating_coil", "supply_fan", "return_fan", "energy_wheel"]
+                  },
+                  {
+                    "id": "ahu-2",
+                    "type": "air_handling_unit",
+                    "location": [-20, -10],
+                    "size": { "length": 5.0, "width": 2.0, "height": 1.8 },
+                    "capacity": { "cfm": 10000, "cooling": 40, "heating": 25 }
+                  },
+                  {
+                    "id": "chiller-1",
+                    "type": "chiller",
+                    "location": [-10, -20],
+                    "size": { "length": 4.0, "width": 2.0, "height": 2.5 },
+                    "capacity": { "tons": 200 },
+                    "refrigerant": "R-134a"
+                  },
+                  {
+                    "id": "boiler-1",
+                    "type": "boiler",
+                    "location": [-10, -10],
+                    "size": { "length": 2.5, "width": 1.5, "height": 2.0 },
+                    "capacity": { "mbh": 2000 },
+                    "fuel": "natural_gas"
+                  },
+                  {
+                    "id": "cooling-tower",
+                    "type": "cooling_tower",
+                    "location": [20, -20],
+                    "size": { "length": 3.0, "width": 3.0, "height": 4.0 },
+                    "capacity": { "tons": 250 }
+                  }
+                ],
+                "ducts": [
+                  {
+                    "id": "duct-ahu1-supply",
+                    "type": "supply",
+                    "path": [[-14, -20], [0, -20], [0, -28]],
+                    "size": { "width": 1.2, "height": 0.8 },
+                    "elevation": 2.5
+                  },
+                  {
+                    "id": "duct-ahu1-return",
+                    "type": "return",
+                    "path": [[-26, -20], [-28, -20], [-28, -28]],
+                    "size": { "width": 1.0, "height": 0.7 },
+                    "elevation": 2.0
+                  }
+                ]
+              },
+              "plumbing": {
+                "pipes": [
+                  {
+                    "id": "chw-supply",
+                    "type": "chilled_water_supply",
+                    "path": [[-10, -18], [-10, -28]],
+                    "diameter": 0.150,
+                    "elevation": 1.5,
+                    "insulation": "2in_fiberglass"
+                  },
+                  {
+                    "id": "chw-return",
+                    "type": "chilled_water_return",
+                    "path": [[-8, -18], [-8, -28]],
+                    "diameter": 0.150,
+                    "elevation": 1.5
+                  },
+                  {
+                    "id": "hw-supply",
+                    "type": "hot_water_supply",
+                    "path": [[-10, -8], [-10, 0], [0, 0], [0, -28]],
+                    "diameter": 0.100,
+                    "elevation": 1.8
+                  },
+                  {
+                    "id": "hw-return",
+                    "type": "hot_water_return",
+                    "path": [[-8, -8], [-8, 0], [2, 0], [2, -28]],
+                    "diameter": 0.100,
+                    "elevation": 1.8
+                  },
+                  {
+                    "id": "condenser-supply",
+                    "type": "condenser_water",
+                    "path": [[-10, -20], [17, -20]],
+                    "diameter": 0.200,
+                    "elevation": 0.5
+                  }
+                ],
+                "pumps": [
+                  { "id": "pump-chw-1", "location": [-12, -22], "type": "chilled_water", "hp": 15, "gpm": 400 },
+                  { "id": "pump-chw-2", "location": [-12, -24], "type": "chilled_water", "hp": 15, "gpm": 400 },
+                  { "id": "pump-hw-1", "location": [-12, -8], "type": "hot_water", "hp": 7.5, "gpm": 150 },
+                  { "id": "pump-cw-1", "location": [15, -22], "type": "condenser_water", "hp": 20, "gpm": 600 }
+                ]
+              },
+              "electrical": {
+                "equipment": [
+                  {
+                    "id": "switchgear",
+                    "type": "main_switchgear",
+                    "location": [14, -22],
+                    "size": { "width": 3.0, "depth": 1.0, "height": 2.2 },
+                    "capacity": 2000,
+                    "voltage": "480V"
+                  },
+                  {
+                    "id": "transformer",
+                    "type": "dry_transformer",
+                    "location": [20, -22],
+                    "capacity": 1500,
+                    "voltageIn": "13.8kV",
+                    "voltageOut": "480V"
+                  },
+                  {
+                    "id": "generator",
+                    "type": "emergency_generator",
+                    "location": [24, -22],
+                    "size": { "length": 4.0, "width": 1.5, "height": 2.0 },
+                    "capacity": 500,
+                    "fuel": "diesel"
+                  },
+                  {
+                    "id": "ats",
+                    "type": "automatic_transfer_switch",
+                    "location": [18, -22],
+                    "capacity": 2000
+                  }
+                ],
+                "panels": [
+                  { "id": "MDP", "location": [14, -20], "capacity": 2000, "voltage": "480V" },
+                  { "id": "MCC-1", "location": [14, -18], "capacity": 800, "voltage": "480V", "use": "mechanical" }
+                ]
+              },
+              "fireProtection": {
+                "equipment": [
+                  { "id": "fire-pump", "location": [25, 25], "type": "fire_pump", "gpm": 500, "psi": 100 },
+                  { "id": "jockey-pump", "location": [23, 25], "type": "jockey_pump", "gpm": 10 }
+                ],
+                "mains": [
+                  { "id": "fp-riser", "path": [[25, 25], [25, -28]], "diameter": 0.150, "elevation": 0.5 }
+                ]
+              }
+            },
+
+            "lod400": {
+              "fabrication": {
+                "equipment": [
+                  {
+                    "id": "ahu-1",
+                    "manufacturer": "Trane",
+                    "model": "M-Series",
+                    "serialNumber": "AHU-2024-001",
+                    "weight": 4500,
+                    "electricalConnection": "480V/3ph/60Hz",
+                    "controlPoints": 24,
+                    "bmsIntegration": "BACnet",
+                    "warranty": "5_years",
+                    "serviceAccess": ["front", "top"],
+                    "vibrationIsolation": "spring_isolators"
+                  },
+                  {
+                    "id": "chiller-1",
+                    "manufacturer": "Carrier",
+                    "model": "AquaEdge 19DV",
+                    "serialNumber": "CH-2024-001",
+                    "weight": 8500,
+                    "refrigerantCharge": 350,
+                    "oilCharge": 45,
+                    "soundLevel": 82,
+                    "partLoadEfficiency": 0.45
+                  },
+                  {
+                    "id": "generator",
+                    "manufacturer": "Caterpillar",
+                    "model": "C15",
+                    "serialNumber": "GEN-2024-001",
+                    "fuelTank": 500,
+                    "runtime": 24,
+                    "exhaustSize": 0.200,
+                    "soundAttenuation": "critical_grade"
+                  }
+                ],
+                "rigging": [
+                  { "equipment": "ahu-1", "method": "crane", "weight": 4500, "riggingPoints": 4 },
+                  { "equipment": "chiller-1", "method": "crane", "weight": 8500, "riggingPoints": 4 },
+                  { "equipment": "cooling-tower", "method": "crane_assembled", "sections": 3 }
+                ],
+                "commissioning": {
+                  "sequence": ["electrical_energization", "pump_startup", "chiller_startup", "boiler_startup", "ahu_startup", "balancing", "controls_tuning"],
+                  "tests": ["pressure_test", "leak_test", "rotation_check", "vibration_analysis", "sound_level", "performance_verification"],
+                  "documentation": ["o&m_manuals", "as_builts", "test_reports", "training"]
+                }
+              },
+              "installation": {
+                "sequence": ["structural_steel", "equipment_pads", "rigging", "piping_mains", "piping_branches", "ductwork", "electrical_feeders", "controls", "insulation", "startup"],
+                "inspections": ["structural", "pressure_test", "electrical", "fire_marshal", "mechanical", "final"]
+              }
+            }
+          }
+        ]
+      },
+
+      "facade": {
+        "type": "curtain_wall",
+        "sides": {
+          "north": { "type": "curtain_wall", "assembly": "WALL-EXT-CW-01" },
+          "south": { "type": "curtain_wall", "assembly": "WALL-EXT-CW-01" },
+          "east": { "type": "curtain_wall", "assembly": "WALL-EXT-CW-01" },
+          "west": { "type": "curtain_wall", "assembly": "WALL-EXT-CW-01" }
+        },
+        "materials": {
+          "primary": {
+            "type": "glass",
+            "name": "Low-E Triple Glazing",
+            "color": "#A8C4D8",
+            "uValue": 0.9,
+            "shgc": 0.25
+          },
+          "secondary": {
+            "type": "metal",
+            "name": "Aluminum Mullions",
+            "color": "#333333"
+          }
+        },
+        "curtainWall": {
+          "mullionWidth": 0.075,
+          "mullionDepth": 0.150,
+          "transomHeight": 0.8,
+          "spandrelHeight": 0.4
+        },
+        "groundFloor": {
+          "height": 5.0,
+          "treatment": "storefront",
+          "storefrontHeight": 4.0,
+          "canopy": {
+            "type": "glass_steel",
+            "depth": 2.0,
+            "height": 4.0
+          }
+        }
+      },
+
+      "structure": {
+        "system": "concrete_frame",
+        "foundation": "mat_foundation",
+
+        "lod300": {
+          "grid": {
+            "xSpacing": 10,
+            "ySpacing": 10,
+            "gridLines": {
+              "x": ["A", "B", "C", "D", "E", "F", "G"],
+              "y": ["1", "2", "3", "4", "5", "6", "7"]
+            }
+          },
+          "columns": [
+            {
+              "id": "col-typ",
+              "gridLocation": ["B", "2"],
+              "shape": "rectangular",
+              "size": { "width": 0.6, "depth": 0.6 },
+              "material": "MAT-CONC-5000"
+            }
+          ],
+          "slabs": [
+            {
+              "id": "slab-typ",
+              "type": "post_tensioned",
+              "thickness": 0.250,
+              "material": "MAT-CONC-4000"
+            }
+          ],
+          "coreWalls": [
+            {
+              "id": "core-1",
+              "geometry": {
+                "type": "Polygon",
+                "coordinates": [[[-5, -5], [5, -5], [5, 5], [-5, 5], [-5, -5]]]
+              },
+              "thickness": 0.300,
+              "material": "MAT-CONC-5000"
+            }
+          ]
+        }
+      },
+
+      "circulation": {
+        "elevators": [
+          {
+            "id": "elev-pass",
+            "name": "Passenger Elevators",
+            "type": "passenger",
+            "count": 2,
+            "capacity": 1600,
+            "speed": 2.5,
+            "floors": { "from": -1, "to": 9 },
+            "location": { "x": 0, "y": 0 },
+
+            "lod300": {
+              "shaftSize": { "width": 2.2, "depth": 2.0 },
+              "cabSize": { "width": 1.8, "depth": 1.5 },
+              "doorType": "center_opening",
+              "doorWidth": 1.1
+            }
+          }
+        ],
+        "stairs": [
+          {
+            "id": "stair-1",
+            "name": "Stair A - Exit",
+            "type": "exit",
+            "width": 1.4,
+            "floors": { "from": -1, "to": 9 },
+            "location": { "x": -25, "y": 25 },
+            "pressurized": true,
+
+            "lod300": {
+              "enclosure": {
+                "wallAssembly": "WALL-INT-2HR",
+                "size": { "width": 3.0, "depth": 5.0 }
+              },
+              "geometry": {
+                "type": "scissor",
+                "riserHeight": 0.178,
+                "treadDepth": 0.280
+              }
+            }
+          },
+          {
+            "id": "stair-2",
+            "name": "Stair B - Exit",
+            "type": "exit",
+            "width": 1.4,
+            "floors": { "from": -1, "to": 9 },
+            "location": { "x": 25, "y": 25 },
+            "pressurized": true
+          }
+        ]
+      },
+
+      "mep": {
+        "hvac": {
+          "system": "vrf_with_doas",
+          "heatingCapacity": 500,
+          "coolingCapacity": 600,
+          "ventilationRate": 15
+        },
+        "electrical": {
+          "serviceSize": 2000,
+          "voltage": "480/277V",
+          "emergencyGenerator": true
+        },
+        "plumbing": {
+          "waterServiceSize": 150,
+          "fixtureCount": 120
+        },
+        "fireProtection": {
+          "system": "wet_sprinkler",
+          "classification": "Light Hazard"
+        }
+      },
+
+      "metrics": {
+        "gfa": 36000,
+        "nla": 28800,
+        "efficiency": 0.80,
+        "far": 4.0,
+        "coverage": 0.40,
+        "parkingSpaces": 40
+      },
+
+      "costs": {
+        "total": 45000000,
+        "breakdown": {
+          "structure": 9000000,
+          "envelope": 5400000,
+          "interiors": 11250000,
+          "mep": 13500000,
+          "softCosts": 5850000
+        },
+        "perSqm": 1250,
+        "currency": "USD"
+      },
+
+      "sustainability": {
+        "targetCertification": {
+          "system": "LEED",
+          "level": "Gold",
+          "points": 68
+        },
+        "energyUseIntensity": 95,
+        "embodiedCarbon": 420,
+        "features": [
+          "High-performance envelope",
+          "VRF HVAC system",
+          "LED lighting",
+          "Solar-ready roof"
+        ]
+      }
+    }
+  ],
+
+  "infrastructure": {
+    "roads": [
+      {
+        "id": "road-access",
+        "name": "Access Drive",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [[0, -50], [0, -35]]
+        },
+        "width": 6,
+        "surface": "asphalt"
+      }
+    ],
+    "parking": [
+      {
+        "id": "parking-surface",
+        "name": "Surface Parking",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[[-45, -45], [-35, -45], [-35, -35], [-45, -35], [-45, -45]]]
+        },
+        "spaces": 10,
+        "type": "surface"
+      }
+    ],
+    "landscaping": [
+      {
+        "id": "plaza",
+        "name": "Entry Plaza",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[[-20, -50], [20, -50], [20, -35], [-20, -35], [-20, -50]]]
+        },
+        "type": "hardscape",
+        "features": ["seating", "planters"]
+      }
+    ]
+  }
+}
